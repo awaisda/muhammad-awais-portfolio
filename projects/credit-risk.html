@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Credit Risk Scorecard — Case Study | Muhammad Awais</title>
+  <meta name="description" content="Credit Risk Scorecard: ML pipeline benchmarking Logistic Regression vs XGBoost with SHAP-based explainability and Power BI risk segmentation dashboard." />
+  <meta name="author" content="Muhammad Awais" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <meta property="og:title" content="Credit Risk Scorecard — Case Study | Muhammad Awais" />
+  <meta property="og:description" content="ML pipeline: Logistic Regression vs XGBoost, SHAP explainability, Power BI risk dashboard." />
+  <meta property="og:type" content="article" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "Credit Risk Scorecard",
+    "description": "ML pipeline for credit default probability prediction with SHAP explainability and Power BI dashboard",
+    "programmingLanguage": ["Python"],
+    "author": { "@type": "Person", "name": "Muhammad Awais" },
+    "codeRepository": "https://github.com/awaisda"
+  }
+  </script>
+</head>
+<body>
+
+  <nav class="nav" id="main-nav" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <div class="nav__inner">
+        <a href="../index.html" class="nav__logo" aria-label="Muhammad Awais home">
+          <img src="../assets/images/ma-logo.png" alt="" class="nav__logo-img" aria-hidden="true" />
+          <span class="nav__wordmark">M.AWAIS</span>
+        </a>
+        <ul class="nav__links" role="list">
+          <li><a href="../index.html" class="nav__link" id="nav-home">Home</a></li>
+          <li><a href="../about.html" class="nav__link" id="nav-about">About</a></li>
+          <li><a href="../resume.html" class="nav__link nav__link--primary" id="nav-resume">Resume</a></li>
+          <li><a href="../blog/index.html" class="nav__link" id="nav-writing">Writing</a></li>
+          <li><a href="../contact.html" class="nav__link" id="nav-contact">Contact</a></li>
+        </ul>
+        <button class="nav__hamburger" id="hamburger" aria-label="Toggle mobile menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+  <div class="nav__mobile" id="mobile-nav" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <div class="nav__mobile-brand" aria-hidden="true">
+      <img src="../assets/images/ma-logo.png" alt="" class="nav__logo-img nav__logo-img--sm" aria-hidden="true" />
+          <span class="nav__wordmark">M.AWAIS</span>
+    </div>
+    <a href="../index.html" class="nav__mobile-link">Home</a>
+    <a href="../about.html" class="nav__mobile-link">About</a>
+    <a href="../resume.html" class="nav__mobile-link nav__mobile-link--primary">Resume</a>
+    <a href="../blog/index.html" class="nav__mobile-link">Writing</a>
+    <a href="../contact.html" class="nav__mobile-link">Contact</a>
+  </div>
+
+  <main>
+
+    <section class="page-hero" aria-label="Project overview">
+      <div class="container container--narrow">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span class="breadcrumb__sep" aria-hidden="true">/</span>
+          <a href="../index.html#projects">Projects</a>
+          <span class="breadcrumb__sep" aria-hidden="true">/</span>
+          <span>Credit Risk Scorecard</span>
+        </nav>
+        <div class="project-hero__meta">
+          <span class="tag">ML Pipeline</span>
+          <span class="tag">Explainable AI</span>
+          <span class="tag">Fintech</span>
+        </div>
+        <h1 class="project-hero__title reveal">Credit Risk Scorecard</h1>
+        <p class="project-hero__subtitle reveal reveal--delay-1">
+          An ML pipeline for default probability prediction — benchmarking Logistic Regression against XGBoost on the accuracy/interpretability tradeoff, with a SHAP explainability layer that makes every prediction auditable by stakeholders.
+        </p>
+        <div class="project-hero__links reveal reveal--delay-2">
+          <a href="https://github.com/awaisda" class="btn btn--primary" target="_blank" rel="noopener noreferrer" id="credit-github-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            View on GitHub
+          </a>
+          <a href="../index.html#projects" class="btn btn--ghost" id="credit-back">← Back to Projects</a>
+        </div>
+        <div class="project-image-hero reveal reveal--delay-3">
+          <img src="../assets/images/credit-risk.png" alt="Credit Risk Scorecard — ROC curve, SHAP feature importance, risk segmentation dashboard" />
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-6);" class="reveal" role="list" aria-label="Technology stack">
+          <span class="badge badge--accent" role="listitem">Python</span>
+          <span class="badge badge--accent" role="listitem">Logistic Regression</span>
+          <span class="badge badge--accent" role="listitem">XGBoost</span>
+          <span class="badge badge--accent" role="listitem">SHAP</span>
+          <span class="badge badge--accent" role="listitem">scikit-learn</span>
+          <span class="badge badge--accent" role="listitem">Power BI</span>
+          <span class="badge badge--accent" role="listitem">Pandas</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: PROBLEM -->
+    <section class="cs-section" aria-labelledby="cs1-title">
+      <div class="container container--narrow">
+        <div class="cs-number">01 / PROBLEM</div>
+        <h2 class="cs-title reveal" id="cs1-title">The Problem</h2>
+        <p class="reveal">Financial institutions making credit decisions face a specific tension: better models (e.g., gradient-boosted ensembles) are less interpretable, while simpler models (logistic regression) are more explainable but may leave accuracy on the table. Regulatory environments often require that credit decisions be explainable to applicants — a black-box model that says "denied" without a reason is both legally problematic and trust-destroying.</p>
+        <div class="callout reveal" style="margin-top: var(--space-8);">
+          <div class="callout__label">Core Challenge</div>
+          <ul>
+            <li>Maximize predictive accuracy for default probability without sacrificing stakeholder explainability</li>
+            <li>Quantify the accuracy/interpretability tradeoff empirically — not as an assumption</li>
+            <li>Decompose individual predictions into per-feature contributions that a loan officer can audit</li>
+            <li>Surface risk segmentation patterns in a non-technical format accessible to business stakeholders</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: ARCHITECTURE DECISION -->
+    <section class="cs-section" aria-labelledby="cs2-title">
+      <div class="container container--narrow">
+        <div class="cs-number">02 / ARCHITECTURE DECISION</div>
+        <h2 class="cs-title reveal" id="cs2-title">Architecture Decisions</h2>
+
+        <div class="callout callout--decision reveal" style="margin-top: var(--space-8);">
+          <div class="callout__label">Decision 1 — Benchmark Both Models, Don't Assume</div>
+          <p>Rather than defaulting to one model, the pipeline trains both Logistic Regression and XGBoost on the same preprocessed dataset and evaluates on identical held-out test data. Metrics collected: accuracy, precision, recall, F1, AUC-ROC. The benchmark forces an empirical answer to the interpretability/accuracy tradeoff question specific to <em>this</em> dataset — not a theoretical one. It also demonstrates that the "simpler" model isn't always significantly worse, which matters for justifying interpretability choices to stakeholders.</p>
+        </div>
+
+        <div class="callout callout--decision reveal">
+          <div class="callout__label">Decision 2 — SHAP as the Explainability Layer</div>
+          <p>SHAP (SHapley Additive exPlanations) was chosen over simpler alternatives like feature importance scores because it provides per-prediction decomposition, not just global feature rankings. For each prediction, SHAP decomposes the model output into additive contributions from each feature — answering "why did this specific applicant get this score?" rather than just "which features matter in general?" This distinction matters for auditability: a loan officer reviewing an individual denial needs the per-prediction explanation, not the population-level feature rank. SHAP also works with both models, enabling side-by-side comparison of explanations.</p>
+        </div>
+
+        <div class="callout callout--decision reveal">
+          <div class="callout__label">Decision 3 — Power BI for Stakeholder-Facing Risk Dashboard</div>
+          <p>Model outputs (predicted probabilities, SHAP values, risk segments) are piped into a Power BI dashboard rather than displayed in a Jupyter notebook. This separates the data science environment (where models are trained and evaluated) from the business environment (where loan officers and risk managers operate). The dashboard includes risk segmentation by probability band, feature driver analysis using SHAP summary values, and cohort-level default rate visualization — all without requiring stakeholders to interact with Python.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: TRADEOFFS -->
+    <section class="cs-section" aria-labelledby="cs3-title">
+      <div class="container container--narrow">
+        <div class="cs-number">03 / TRADEOFFS</div>
+        <h2 class="cs-title reveal" id="cs3-title">Tradeoffs</h2>
+
+        <div class="callout callout--tradeoff reveal">
+          <div class="callout__label">XGBoost accuracy vs. Logistic Regression interpretability</div>
+          <ul>
+            <li><strong>Accepted (XGBoost):</strong> SHAP is needed to compensate for the black-box nature; higher computational cost</li>
+            <li><strong>Gained (XGBoost):</strong> Typically higher AUC-ROC on real-world credit datasets with non-linear feature interactions</li>
+            <li><strong>Judgment:</strong> SHAP makes XGBoost auditable enough for this use case; the accuracy gain justifies the complexity. In a regulated environment, Logistic Regression with coefficient interpretation may be legally required — the benchmark quantifies what that choice costs.</li>
+          </ul>
+        </div>
+
+        <div class="callout callout--tradeoff reveal">
+          <div class="callout__label">SHAP per-prediction vs. global feature importance</div>
+          <ul>
+            <li><strong>Accepted:</strong> SHAP computation is significantly more expensive than sklearn's <code>.feature_importances_</code></li>
+            <li><strong>Gained:</strong> Per-prediction explainability — actionable at the individual loan decision level, not just population level</li>
+            <li><strong>Judgment:</strong> The cost is paid at inference time in a batch context — acceptable. Would need caching strategy in a real-time production system.</li>
+          </ul>
+        </div>
+
+        <div class="callout callout--tradeoff reveal">
+          <div class="callout__label">Power BI dashboard vs. in-notebook visualization</div>
+          <ul>
+            <li><strong>Accepted:</strong> Requires exporting data to Power BI; adds a tooling dependency</li>
+            <li><strong>Gained:</strong> Stakeholders get an interactive, drill-able BI interface without Python; charts are presentation-quality</li>
+            <li><strong>Judgment:</strong> Correct for any project with non-technical stakeholders. The data science and business layers should be separated.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: RESULT -->
+    <section class="cs-section" aria-labelledby="cs4-title">
+      <div class="container container--narrow">
+        <div class="cs-number">04 / RESULT</div>
+        <h2 class="cs-title reveal" id="cs4-title">Result</h2>
+
+        <div class="callout callout--result reveal">
+          <div class="callout__label">Outcome</div>
+          <ul>
+            <li>End-to-end ML pipeline: data preprocessing → feature engineering → model training (LR + XGBoost) → evaluation → SHAP explainability → Power BI export</li>
+            <li>Empirical accuracy/interpretability benchmark across two model families</li>
+            <li>SHAP-based per-prediction decomposition: every model decision is auditable</li>
+            <li>Power BI dashboard with risk segmentation, driver analysis, and cohort-level default visualization</li>
+            <li>Full preprocessing pipeline: missing value handling, feature engineering, statistical analysis of feature distributions</li>
+          </ul>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-12); padding-top: var(--space-8); border-top: 1px solid var(--border);" class="reveal">
+          <a href="datalens.html" class="btn btn--ghost">← DataLens</a>
+          <a href="rsa.html" class="btn btn--primary" id="next-project-rsa">
+            Next: RSA
+            <svg class="btn__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__inner">
+        <p class="footer__copy">&copy; <span data-year></span> Muhammad Awais</p>
+        <nav class="footer__links" aria-label="Footer links">
+          <a href="../about.html" class="footer__link">About</a>
+          <a href="../resume.html" class="footer__link">Resume</a>
+          <a href="https://github.com/awaisda" class="footer__link" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/awais-niaz-da" class="footer__link" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DataLens — Case Study | Muhammad Awais</title>
+  <meta name="description" content="DataLens: A browser-based data analytics tool with a client-side statistics engine and hallucination-resistant AI features built on computed stats." />
+  <meta name="author" content="Muhammad Awais" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <meta property="og:title" content="DataLens — Case Study | Muhammad Awais" />
+  <meta property="og:description" content="Browser-based analytics with a statistics engine built from first principles and 4 grounded AI features." />
+  <meta property="og:type" content="article" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "DataLens",
+    "description": "Browser-based data analytics tool with client-side statistics engine and hallucination-resistant AI insights",
+    "programmingLanguage": ["JavaScript"],
+    "author": { "@type": "Person", "name": "Muhammad Awais" },
+    "codeRepository": "https://github.com/awaisda"
+  }
+  </script>
+</head>
+<body>
+
+  <nav class="nav" id="main-nav" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <div class="nav__inner">
+        <a href="../index.html" class="nav__logo" aria-label="Muhammad Awais home">
+          <img src="../assets/images/ma-logo.png" alt="" class="nav__logo-img" aria-hidden="true" />
+          <span class="nav__wordmark">M.AWAIS</span>
+        </a>
+        <ul class="nav__links" role="list">
+          <li><a href="../index.html" class="nav__link" id="nav-home">Home</a></li>
+          <li><a href="../about.html" class="nav__link" id="nav-about">About</a></li>
+          <li><a href="../resume.html" class="nav__link nav__link--primary" id="nav-resume">Resume</a></li>
+          <li><a href="../blog/index.html" class="nav__link" id="nav-writing">Writing</a></li>
+          <li><a href="../contact.html" class="nav__link" id="nav-contact">Contact</a></li>
+        </ul>
+        <button class="nav__hamburger" id="hamburger" aria-label="Toggle mobile menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+  <div class="nav__mobile" id="mobile-nav" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <div class="nav__mobile-brand" aria-hidden="true">
+      <img src="../assets/images/ma-logo.png" alt="" class="nav__logo-img nav__logo-img--sm" aria-hidden="true" />
+          <span class="nav__wordmark">M.AWAIS</span>
+    </div>
+    <a href="../index.html" class="nav__mobile-link">Home</a>
+    <a href="../about.html" class="nav__mobile-link">About</a>
+    <a href="../resume.html" class="nav__mobile-link nav__mobile-link--primary">Resume</a>
+    <a href="../blog/index.html" class="nav__mobile-link">Writing</a>
+    <a href="../contact.html" class="nav__mobile-link">Contact</a>
+  </div>
+
+  <main>
+
+    <section class="page-hero" aria-label="Project overview">
+      <div class="container container--narrow">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span class="breadcrumb__sep" aria-hidden="true">/</span>
+          <a href="../index.html#projects">Projects</a>
+          <span class="breadcrumb__sep" aria-hidden="true">/</span>
+          <span>DataLens</span>
+        </nav>
+        <div class="project-hero__meta">
+          <span class="tag">Browser-Native Tool</span>
+          <span class="tag">Data Analytics</span>
+          <span class="tag">AI-Grounded</span>
+        </div>
+        <h1 class="project-hero__title reveal">DataLens</h1>
+        <p class="project-hero__subtitle reveal reveal--delay-1">
+          A browser-based data analytics tool with a statistics engine built from first principles — and four AI features that are strictly grounded in computed statistics, never in model inference alone.
+        </p>
+        <div class="project-hero__links reveal reveal--delay-2">
+          <a href="https://github.com/awaisda" class="btn btn--primary" target="_blank" rel="noopener noreferrer" id="datalens-github-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            View on GitHub
+          </a>
+          <a href="../index.html#projects" class="btn btn--ghost" id="datalens-back">← Back to Projects</a>
+        </div>
+        <div class="project-image-hero reveal reveal--delay-3">
+          <img src="../assets/images/datalens.png" alt="DataLens analytics dashboard showing statistics, charts, and AI insights panel" />
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-6);" class="reveal" role="list" aria-label="Technology stack">
+          <span class="badge badge--accent" role="listitem">JavaScript</span>
+          <span class="badge badge--accent" role="listitem">Groq API</span>
+          <span class="badge badge--accent" role="listitem">Chart.js</span>
+          <span class="badge badge--accent" role="listitem">PapaParse</span>
+          <span class="badge badge--accent" role="listitem">SheetJS</span>
+          <span class="badge badge--accent" role="listitem">html2pdf.js</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: PROBLEM -->
+    <section class="cs-section" aria-labelledby="cs1-title">
+      <div class="container container--narrow">
+        <div class="cs-number">01 / PROBLEM</div>
+        <h2 class="cs-title reveal" id="cs1-title">The Problem</h2>
+        <p class="reveal">Data analysts and business users frequently upload datasets to AI chatbots and ask "what does this data mean?" — expecting insights. The problem: general-purpose LLMs don't compute statistics on uploaded files; they pattern-match on the data's visual appearance and frequently hallucinate plausible-sounding but incorrect values (wrong mean, fabricated correlation coefficients, invented trends). The insight is wrong, and worse — it looks right.</p>
+        <div class="callout reveal" style="margin-top: var(--space-8);">
+          <div class="callout__label">Core Challenge</div>
+          <ul>
+            <li>LLMs without tool-use cannot reliably compute mean/std dev/correlation on tabular data</li>
+            <li>Existing browser tools (e.g. Google Sheets) lack natural language insight generation</li>
+            <li>Python-based tools (Pandas) require technical setup — inaccessible to non-developers</li>
+            <li>No single browser-native tool combines rigorous computed statistics with grounded AI narration</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: ARCHITECTURE DECISION -->
+    <section class="cs-section" aria-labelledby="cs2-title">
+      <div class="container container--narrow">
+        <div class="cs-number">02 / ARCHITECTURE DECISION</div>
+        <h2 class="cs-title reveal" id="cs2-title">Architecture Decisions</h2>
+
+        <div class="callout callout--decision reveal" style="margin-top: var(--space-8);">
+          <div class="callout__label">Decision 1 — Compute First, Narrate Second</div>
+          <p>The core architectural principle: the statistics engine runs <em>before</em> the AI layer, not alongside it. Every AI feature (chat, insights, data story, chart explainer) receives a structured context payload containing computed values — mean, median, mode, standard deviation, quartiles, skewness, Pearson correlation coefficients, IQR outlier counts — calculated in JavaScript from the parsed CSV. The model is asked to <em>interpret</em> real numbers, not to produce them. This makes hallucination structurally impossible for statistical claims.</p>
+        </div>
+
+        <div class="callout callout--decision reveal">
+          <div class="callout__label">Decision 2 — First-Principles Statistics Engine</div>
+          <p>Rather than relying on a library (like math.js or simple-statistics), the statistics computations are implemented from scratch in vanilla JavaScript: running sum/mean, variance/std dev, sorted-array quartile extraction, Pearson correlation as sum of normalized products, IQR-based outlier detection. This ensures the computation is fully auditable, has no library dependencies, and the author understands every formula being applied. Automatic column-type inference (numeric vs. categorical) gates which computations are valid per column.</p>
+        </div>
+
+        <div class="callout callout--decision reveal">
+          <div class="callout__label">Decision 3 — Multi-Format Export with AI Narration</div>
+          <p>The export pipeline is layered: raw data exports as an Excel workbook via SheetJS (multiple sheets: data, statistics summary, outliers); the PDF report uses html2pdf.js to capture the rendered page — but the "Data Story" section of the PDF is AI-generated narration of the computed statistics, not a screenshot of raw numbers. This creates a professional deliverable: a report that reads like an analyst wrote it, backed by machine-computed values. Groq API was chosen for its speed (low latency for real-time chat), not for any capability advantage over other APIs.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: TRADEOFFS -->
+    <section class="cs-section" aria-labelledby="cs3-title">
+      <div class="container container--narrow">
+        <div class="cs-number">03 / TRADEOFFS</div>
+        <h2 class="cs-title reveal" id="cs3-title">Tradeoffs</h2>
+
+        <div class="callout callout--tradeoff reveal">
+          <div class="callout__label">First-principles implementation vs. using a stats library</div>
+          <ul>
+            <li><strong>Accepted:</strong> More implementation effort; risk of subtle bugs (e.g. Bessel's correction for std dev)</li>
+            <li><strong>Gained:</strong> No library dependencies, full auditability, demonstrates understanding of the underlying math</li>
+            <li><strong>Judgment:</strong> Worth it at this scale — performance is not a bottleneck at &lt;100k rows, and the auditability signal matters</li>
+          </ul>
+        </div>
+
+        <div class="callout callout--tradeoff reveal">
+          <div class="callout__label">Context payload to LLM vs. tool-use / function calling</div>
+          <ul>
+            <li><strong>Accepted:</strong> Context payload grows with dataset dimensionality; very wide datasets exceed token limits</li>
+            <li><strong>Gained:</strong> Simpler implementation (no tool-use API plumbing), works across any Groq-supported model, deterministic context contents</li>
+            <li><strong>Judgment:</strong> Appropriate for typical analytical datasets (&lt;50 columns). Tool-use would be the right path at scale.</li>
+          </ul>
+        </div>
+
+        <div class="callout callout--tradeoff reveal">
+          <div class="callout__label">Browser-native (no backend) vs. server-side computation</div>
+          <ul>
+            <li><strong>Accepted:</strong> Memory constraints for very large files (&gt;50MB); no persistent user accounts or history</li>
+            <li><strong>Gained:</strong> Instant deployment, no server cost, data never leaves the user's browser (privacy benefit), works offline for the stats layer</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: RESULT -->
+    <section class="cs-section" aria-labelledby="cs4-title">
+      <div class="container container--narrow">
+        <div class="cs-number">04 / RESULT</div>
+        <h2 class="cs-title reveal" id="cs4-title">Result</h2>
+
+        <div class="callout callout--result reveal">
+          <div class="callout__label">Outcome</div>
+          <ul>
+            <li>Complete browser-native analytics tool: upload CSV → computed statistics → AI-grounded insights → export</li>
+            <li>Statistics computed: mean, median, mode, std dev, quartiles, skewness, Pearson correlation, IQR outlier detection</li>
+            <li>4 AI features — all grounded in the computed context payload, not model inference alone</li>
+            <li>Automatic column-type inference gates valid computations per column</li>
+            <li>Multi-format export: Excel workbook (multi-sheet) + AI-narrated PDF report</li>
+            <li>Zero backend, zero library dependencies for the core stats engine</li>
+          </ul>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-12); padding-top: var(--space-8); border-top: 1px solid var(--border);" class="reveal">
+          <a href="dukaan-ai.html" class="btn btn--ghost">← Dukaan AI</a>
+          <a href="credit-risk.html" class="btn btn--primary" id="next-project-credit">
+            Next: Credit Risk Scorecard
+            <svg class="btn__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__inner">
+        <p class="footer__copy">&copy; <span data-year></span> Muhammad Awais</p>
+        <nav class="footer__links" aria-label="Footer links">
+          <a href="../about.html" class="footer__link">About</a>
+          <a href="../resume.html" class="footer__link">Resume</a>
+          <a href="https://github.com/awaisda" class="footer__link" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/awais-niaz-da" class="footer__link" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

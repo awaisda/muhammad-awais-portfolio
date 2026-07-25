@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Writing — Muhammad Awais</title>
+  <meta name="description" content="Engineering tradeoffs, AI/ML observations, and notes from the field. Technical writing by Muhammad Awais — AI/ML Engineer." />
+  <meta name="author" content="Muhammad Awais" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+
+  <meta property="og:title" content="Writing — Muhammad Awais" />
+  <meta property="og:description" content="Engineering tradeoffs, AI/ML observations, and notes from the field." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://muhammadawais.dev/blog/" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Writing — Muhammad Awais" />
+  <meta name="twitter:description" content="Engineering tradeoffs, AI/ML observations, and notes from the field." />
+
+  <!-- RSS autodiscovery -->
+  <link rel="alternate" type="application/rss+xml" title="Muhammad Awais — Writing" href="../rss.xml" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "Muhammad Awais — Writing",
+    "url": "https://muhammadawais.dev/blog/",
+    "description": "Engineering tradeoffs, AI/ML observations, and notes from the field.",
+    "author": {
+      "@type": "Person",
+      "name": "Muhammad Awais",
+      "url": "https://muhammadawais.dev"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <nav class="nav" id="main-nav" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <div class="nav__inner">
+        <a href="../index.html" class="nav__logo" aria-label="Muhammad Awais home">
+          <img src="../assets/images/ma-logo.png" alt="" class="nav__logo-img" aria-hidden="true" />
+          <span class="nav__wordmark">M.AWAIS</span>
+        </a>
+        <ul class="nav__links" role="list">
+          <li><a href="../index.html" class="nav__link" id="nav-home">Home</a></li>
+          <li><a href="../about.html" class="nav__link" id="nav-about">About</a></li>
+          <li><a href="../resume.html" class="nav__link nav__link--primary" id="nav-resume">Resume</a></li>
+          <li><a href="index.html" class="nav__link active" id="nav-writing">Writing</a></li>
+          <li><a href="../contact.html" class="nav__link" id="nav-contact">Contact</a></li>
+        </ul>
+        <button class="nav__hamburger" id="hamburger" aria-label="Toggle mobile menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+  <div class="nav__mobile" id="mobile-nav" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <div class="nav__mobile-brand" aria-hidden="true">
+      <img src="../assets/images/ma-logo.png" alt="" class="nav__logo-img nav__logo-img--sm" aria-hidden="true" />
+      <span class="nav__wordmark">M.AWAIS</span>
+    </div>
+    <a href="../index.html" class="nav__mobile-link">Home</a>
+    <a href="../about.html" class="nav__mobile-link">About</a>
+    <a href="../resume.html" class="nav__mobile-link nav__mobile-link--primary">Resume</a>
+    <a href="index.html" class="nav__mobile-link">Writing</a>
+    <a href="../contact.html" class="nav__mobile-link">Contact</a>
+  </div>
+
+  <main>
+
+    <!-- Page hero -->
+    <section class="post-hero" aria-label="Writing index">
+      <div class="container container--narrow">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span class="breadcrumb__sep" aria-hidden="true">/</span>
+          <span>Writing</span>
+        </nav>
+        <div class="section-label">Technical writing</div>
+        <h1 class="post-hero__title reveal">Writing</h1>
+        <p class="reveal reveal--delay-1" style="font-size: 1.05rem; color: var(--text-secondary); max-width: 560px; line-height: 1.8;">
+          Engineering tradeoffs, AI/ML observations, and notes from the field.
+          Each post expands on a real architectural decision or technical constraint from my projects.
+        </p>
+      </div>
+    </section>
+
+    <!-- Post list -->
+    <section class="section--sm" aria-labelledby="posts-heading">
+      <div class="container container--narrow">
+        <h2 class="visually-hidden" id="posts-heading">All posts</h2>
+
+        <div class="blog-list stagger-children" id="blog-list">
+
+          <!-- Post 4: RSA -->
+          <article class="blog-entry" id="entry-rsa-rules">
+            <div class="blog-entry__meta">
+              <time class="blog-entry__date" datetime="2025-07-24">Jul 24, 2025</time>
+              <span class="blog-entry__readtime">8 min read</span>
+              <span class="tag tag--engineering">Engineering</span>
+            </div>
+            <div class="blog-entry__content">
+              <a href="rsa-rules-over-ml.html" class="blog-entry__title" id="entry-rsa-link">
+                Rules over ML: why RSA's insights engine has zero external ML dependencies
+              </a>
+              <p class="blog-entry__summary">
+                Computing 11 live BI signals with a rule-based engine instead of a trained model was a deliberate choice — not a limitation. Deterministic behavior, no training-data cold-start, and full explainability without SHAP.
+              </p>
+            </div>
+          </article>
+
+          <!-- Post 3: Dukaan AI -->
+          <article class="blog-entry" id="entry-dukaan-context">
+            <div class="blog-entry__meta">
+              <time class="blog-entry__date" datetime="2025-07-23">Jul 23, 2025</time>
+              <span class="blog-entry__readtime">7 min read</span>
+              <span class="tag tag--engineering">Engineering</span>
+            </div>
+            <div class="blog-entry__content">
+              <a href="dukaan-ai-client-side-context-injection.html" class="blog-entry__title" id="entry-dukaan-link">
+                Zero-backend by design: how Dukaan AI handles context injection client-side
+              </a>
+              <p class="blog-entry__summary">
+                A retail intelligence tool with no server: client-side CSV parsing, localStorage persistence, and live inventory snapshots fed into every Claude API call. What this costs, and what it buys.
+              </p>
+            </div>
+          </article>
+
+          <!-- Post 2: Credit Risk -->
+          <article class="blog-entry" id="entry-credit-interp">
+            <div class="blog-entry__meta">
+              <time class="blog-entry__date" datetime="2025-07-22">Jul 22, 2025</time>
+              <span class="blog-entry__readtime">8 min read</span>
+              <span class="tag tag--engineering">Engineering</span>
+            </div>
+            <div class="blog-entry__content">
+              <a href="credit-risk-interpretability-tradeoff.html" class="blog-entry__title" id="entry-credit-link">
+                The interpretability tradeoff behind the Credit Risk Scorecard
+              </a>
+              <p class="blog-entry__summary">
+                Stakeholder auditability was the first-class constraint — not an afterthought. Why SHAP's per-prediction decomposition is the right tool, and what the LR vs. XGBoost benchmark actually measures.
+              </p>
+            </div>
+          </article>
+
+          <!-- Post 1: DataLens -->
+          <article class="blog-entry" id="entry-datalens-stats">
+            <div class="blog-entry__meta">
+              <time class="blog-entry__date" datetime="2025-07-21">Jul 21, 2025</time>
+              <span class="blog-entry__readtime">7 min read</span>
+              <span class="tag tag--engineering">Engineering</span>
+            </div>
+            <div class="blog-entry__content">
+              <a href="why-datalens-grounds-ai-in-stats.html" class="blog-entry__title" id="entry-datalens-link">
+                Why DataLens grounds AI features in computed stats, not model inference
+              </a>
+              <p class="blog-entry__summary">
+                LLMs can't reliably compute statistics over raw CSV data in a prompt. DataLens pre-computes everything client-side and injects it as grounding context. Here's the mechanism and the tradeoff it creates.
+              </p>
+            </div>
+          </article>
+
+        </div><!-- /blog-list -->
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__inner">
+        <p class="footer__copy">&copy; <span data-year></span> Muhammad Awais. Designed &amp; built by hand.</p>
+        <nav class="footer__links" aria-label="Footer links">
+          <a href="../about.html" class="footer__link">About</a>
+          <a href="../resume.html" class="footer__link">Resume</a>
+          <a href="https://github.com/awaisda" class="footer__link" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/awais-niaz-da" class="footer__link" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="../rss.xml" class="footer__link" aria-label="RSS feed">RSS</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

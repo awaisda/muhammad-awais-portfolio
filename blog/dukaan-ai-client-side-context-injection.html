@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zero-backend by design: how Dukaan AI handles context injection client-side — Muhammad Awais</title>
+  <meta name="description" content="A retail intelligence tool with no server: client-side CSV parsing, localStorage persistence, and live inventory snapshots fed into every Claude API call. What this costs, and what it buys." />
+  <meta name="author" content="Muhammad Awais" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+
+  <meta property="og:title" content="Zero-backend by design: how Dukaan AI handles context injection client-side" />
+  <meta property="og:description" content="A retail intelligence tool with no server: client-side CSV parsing, localStorage persistence, and live inventory snapshots fed into every Claude API call." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://muhammadawais.dev/blog/dukaan-ai-client-side-context-injection.html" />
+  <meta property="article:published_time" content="2025-07-23" />
+  <meta property="article:author" content="Muhammad Awais" />
+  <meta property="article:tag" content="Engineering" />
+
+  <link rel="alternate" type="application/rss+xml" title="Muhammad Awais — Writing" href="../rss.xml" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Zero-backend by design: how Dukaan AI handles context injection client-side",
+    "description": "A retail intelligence tool with no server: client-side CSV parsing, localStorage persistence, and live inventory snapshots fed into every Claude API call.",
+    "author": { "@type": "Person", "name": "Muhammad Awais", "url": "https://muhammadawais.dev" },
+    "datePublished": "2025-07-23",
+    "publisher": { "@type": "Person", "name": "Muhammad Awais" },
+    "url": "https://muhammadawais.dev/blog/dukaan-ai-client-side-context-injection.html"
+  }
+  </script>
+</head>
+<body>
+
+  <nav class="nav" id="main-nav" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <div class="nav__inner">
+        <a href="../index.html" class="nav__logo" aria-label="Muhammad Awais home">
+          <img src="../assets/images/ma-logo.png" alt="" class="nav__logo-img" aria-hidden="true" />
+          <span class="nav__wordmark">M.AWAIS</span>
+        </a>
+        <ul class="nav__links" role="list">
+          <li><a href="../index.html" class="nav__link" id="nav-home">Home</a></li>
+          <li><a href="../about.html" class="nav__link" id="nav-about">About</a></li>
+          <li><a href="../resume.html" class="nav__link nav__link--primary" id="nav-resume">Resume</a></li>
+          <li><a href="index.html" class="nav__link active" id="nav-writing">Writing</a></li>
+          <li><a href="../contact.html" class="nav__link" id="nav-contact">Contact</a></li>
+        </ul>
+        <button class="nav__hamburger" id="hamburger" aria-label="Toggle mobile menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+  <div class="nav__mobile" id="mobile-nav" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <div class="nav__mobile-brand" aria-hidden="true">
+          <span class="nav__wordmark">M.AWAIS</span>
+    </div>
+    <a href="../index.html" class="nav__mobile-link">Home</a>
+    <a href="../about.html" class="nav__mobile-link">About</a>
+    <a href="../resume.html" class="nav__mobile-link nav__mobile-link--primary">Resume</a>
+    <a href="index.html" class="nav__mobile-link">Writing</a>
+    <a href="../contact.html" class="nav__mobile-link">Contact</a>
+  </div>
+
+  <main>
+
+    <article>
+
+      <section class="post-hero" aria-label="Post header">
+        <div class="container container--narrow">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Home</a>
+            <span class="breadcrumb__sep" aria-hidden="true">/</span>
+            <a href="index.html">Writing</a>
+            <span class="breadcrumb__sep" aria-hidden="true">/</span>
+            <span>Dukaan AI</span>
+          </nav>
+
+          <div class="post-hero__meta reveal">
+            <time class="post-hero__date" datetime="2025-07-23">July 23, 2025</time>
+            <span class="post-hero__sep" aria-hidden="true">·</span>
+            <span class="tag tag--engineering">Engineering</span>
+            <span class="post-hero__sep" aria-hidden="true">·</span>
+            <span class="post-hero__readtime">7 min read</span>
+          </div>
+
+          <h1 class="post-hero__title reveal reveal--delay-1">
+            Zero-backend by design: how Dukaan AI handles context injection client-side
+          </h1>
+        </div>
+      </section>
+
+      <section class="section--sm" aria-label="Post content">
+        <div class="container container--narrow">
+          <div class="post-body reveal" id="post-content">
+            <!-- CONTENT — Part 2 (awaiting review) -->
+            <p><em>Content coming in Part 2 — to be reviewed before publishing.</em></p>
+          </div>
+
+          <nav class="post-nav reveal" aria-label="Post navigation">
+            <a href="credit-risk-interpretability-tradeoff.html" class="btn btn--ghost">← Previous post</a>
+            <a href="rsa-rules-over-ml.html" class="btn btn--primary" id="post-next-rsa">
+              Next post
+              <svg class="btn__arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </nav>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__inner">
+        <p class="footer__copy">&copy; <span data-year></span> Muhammad Awais.</p>
+        <nav class="footer__links" aria-label="Footer links">
+          <a href="../about.html" class="footer__link">About</a>
+          <a href="../resume.html" class="footer__link">Resume</a>
+          <a href="https://github.com/awaisda" class="footer__link" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="../rss.xml" class="footer__link" aria-label="RSS feed">RSS</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

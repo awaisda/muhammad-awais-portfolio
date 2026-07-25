@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dukaan AI — Case Study | Muhammad Awais</title>
+  <meta name="description" content="Dukaan AI: A Smart Retail Intelligence System with Claude API context injection, multiplier-based forecasting, and zero-backend architecture. Final Year Project by Muhammad Awais." />
+  <meta name="author" content="Muhammad Awais" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Dukaan AI — Case Study | Muhammad Awais" />
+  <meta property="og:description" content="Smart Retail Intelligence System: Claude API with dynamic context injection, custom forecasting engine, zero-backend architecture." />
+  <meta property="og:type" content="article" />
+
+  <!-- JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "Dukaan AI",
+    "description": "Smart Retail Intelligence System with Claude API context injection and custom forecasting engine",
+    "programmingLanguage": ["JavaScript", "HTML5", "CSS3"],
+    "author": { "@type": "Person", "name": "Muhammad Awais" },
+    "codeRepository": "https://github.com/awaisda"
+  }
+  </script>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="main-nav" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <div class="nav__inner">
+        <a href="../index.html" class="nav__logo" aria-label="Muhammad Awais home">
+          <img src="../assets/images/ma-logo.png" alt="" class="nav__logo-img" aria-hidden="true" />
+          <span class="nav__wordmark">M.AWAIS</span>
+        </a>
+        <ul class="nav__links" role="list">
+          <li><a href="../index.html" class="nav__link" id="nav-home">Home</a></li>
+          <li><a href="../about.html" class="nav__link" id="nav-about">About</a></li>
+          <li><a href="../resume.html" class="nav__link nav__link--primary" id="nav-resume">Resume</a></li>
+          <li><a href="../blog/index.html" class="nav__link" id="nav-writing">Writing</a></li>
+          <li><a href="../contact.html" class="nav__link" id="nav-contact">Contact</a></li>
+        </ul>
+        <button class="nav__hamburger" id="hamburger" aria-label="Toggle mobile menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+  <div class="nav__mobile" id="mobile-nav" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <div class="nav__mobile-brand" aria-hidden="true">
+      <img src="../assets/images/ma-logo.png" alt="" class="nav__logo-img nav__logo-img--sm" aria-hidden="true" />
+          <span class="nav__wordmark">M.AWAIS</span>
+    </div>
+    <a href="../index.html" class="nav__mobile-link">Home</a>
+    <a href="../about.html" class="nav__mobile-link">About</a>
+    <a href="../resume.html" class="nav__mobile-link nav__mobile-link--primary">Resume</a>
+    <a href="../blog/index.html" class="nav__mobile-link">Writing</a>
+    <a href="../contact.html" class="nav__mobile-link">Contact</a>
+  </div>
+
+  <main>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero" aria-label="Project overview">
+      <div class="container container--narrow">
+
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span class="breadcrumb__sep" aria-hidden="true">/</span>
+          <a href="../index.html#projects">Projects</a>
+          <span class="breadcrumb__sep" aria-hidden="true">/</span>
+          <span>Dukaan AI</span>
+        </nav>
+
+        <div class="project-hero__meta">
+          <span class="tag">Final Year Project</span>
+          <span class="tag">Retail AI</span>
+          <span class="tag">LLM Application</span>
+        </div>
+
+        <h1 class="project-hero__title reveal">Dukaan AI</h1>
+        <p class="project-hero__subtitle reveal reveal--delay-1">
+          A Smart Retail Intelligence System — 6-module full-stack platform built for Pakistani retail/grocery contexts, with Claude API context injection that keeps every AI response grounded in live inventory data.
+        </p>
+
+        <div class="project-hero__links reveal reveal--delay-2">
+          <a href="https://github.com/awaisda" class="btn btn--primary" target="_blank" rel="noopener noreferrer" id="dukaan-github-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            View on GitHub
+          </a>
+          <a href="../index.html#projects" class="btn btn--ghost" id="dukaan-back">
+            ← Back to Projects
+          </a>
+        </div>
+
+        <div class="project-image-hero reveal reveal--delay-3">
+          <img src="../assets/images/dukaan-ai.png" alt="Dukaan AI dashboard — revenue charts, inventory view, and AI insights panel" />
+        </div>
+
+        <!-- Stack row -->
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-6);" class="reveal" role="list" aria-label="Technology stack">
+          <span class="badge badge--accent" role="listitem">JavaScript</span>
+          <span class="badge badge--accent" role="listitem">Claude API</span>
+          <span class="badge badge--accent" role="listitem">Chart.js</span>
+          <span class="badge badge--accent" role="listitem">HTML5 / CSS3</span>
+          <span class="badge badge--accent" role="listitem">localStorage</span>
+          <span class="badge badge--accent" role="listitem">CSV Parsing</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────
+         SECTION 1: PROBLEM
+    ───────────────────────────────────────── -->
+    <section class="cs-section" aria-labelledby="cs1-title">
+      <div class="container container--narrow">
+        <div class="cs-number">01 / PROBLEM</div>
+        <h2 class="cs-title reveal" id="cs1-title">The Problem</h2>
+
+        <p class="reveal">Pakistani retail and grocery businesses — particularly small to mid-sized shop owners — operate on thin margins with little analytical tooling. Key decisions (restocking, pricing, promotions) are made on intuition rather than data. Existing retail analytics software is either enterprise-priced or built for Western supply chains with different seasonal dynamics.</p>
+
+        <div class="callout reveal" style="margin-top: var(--space-8);">
+          <div class="callout__label">Core Challenge</div>
+          <ul>
+            <li>No affordable, browser-accessible analytics tool for Pakistani retail contexts</li>
+            <li>Generic AI assistants give generic retail advice — not grounded in the shop's own inventory state</li>
+            <li>Forecasting tools don't account for local seasonality (Ramadan, Eid, weather patterns, day-of-week variation in Pakistani markets)</li>
+            <li>Most tools require a backend server, which is a deployment barrier for small operators</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────
+         SECTION 2: ARCHITECTURE DECISION
+    ───────────────────────────────────────── -->
+    <section class="cs-section" aria-labelledby="cs2-title">
+      <div class="container container--narrow">
+        <div class="cs-number">02 / ARCHITECTURE DECISION</div>
+        <h2 class="cs-title reveal" id="cs2-title">Architecture Decisions</h2>
+
+        <p class="reveal">Three non-obvious decisions shaped the system architecture:</p>
+
+        <div class="callout callout--decision reveal" style="margin-top: var(--space-8);">
+          <div class="callout__label">Decision 1 — Dynamic Context Injection over Static Prompts</div>
+          <p>Instead of asking Claude "what should a retail shop do to improve revenue?", every API call includes a live context snapshot: current inventory quantities, revenue figures, margin percentages, reorder points, and recent sales velocity — computed from the user's own CSV data. This forces the model to reason about the specific shop's situation rather than producing generic retail advice. The context is rebuilt fresh on each query from <code>localStorage</code>-persisted data.</p>
+        </div>
+
+        <div class="callout callout--decision reveal">
+          <div class="callout__label">Decision 2 — Custom Multiplier-Based Forecasting over ML Models</div>
+          <p>Rather than training a neural network (which would require historical data the average shop doesn't have), the forecasting engine uses a multiplier composition system: a base sales rate is adjusted by day-of-week factors, seasonal/holiday multipliers (Ramadan, Eid, local patterns), and weather factors. Each 7-day projection includes a confidence score derived from the multiplier variance — giving the user a signal about forecast reliability, not just a number.</p>
+        </div>
+
+        <div class="callout callout--decision reveal">
+          <div class="callout__label">Decision 3 — Zero-Backend Architecture</div>
+          <p>All data processing, statistics computation, CSV parsing, and state persistence runs client-side using <code>localStorage</code>. No server, no database, no auth system. This was a deliberate tradeoff: it eliminates the deployment barrier entirely (the app is a static HTML file) at the cost of no cross-device sync and a ~5MB localStorage cap. For the target user — a single shop owner using one device — this tradeoff was correct.</p>
+        </div>
+
+        <p class="reveal" style="margin-top: var(--space-6);">The system is organized into 6 modules: <code>Dashboard</code>, <code>Inventory Manager</code>, <code>Sales Tracker</code>, <code>AI Advisor</code>, <code>Forecasting Engine</code>, and <code>Reports</code>. Each module reads from the shared localStorage state, so data entered in the Inventory Manager is immediately available to the AI Advisor's context injection.</p>
+
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────
+         SECTION 3: TRADEOFFS
+    ───────────────────────────────────────── -->
+    <section class="cs-section" aria-labelledby="cs3-title">
+      <div class="container container--narrow">
+        <div class="cs-number">03 / TRADEOFFS</div>
+        <h2 class="cs-title reveal" id="cs3-title">Tradeoffs</h2>
+
+        <div class="callout callout--tradeoff reveal">
+          <div class="callout__label">localStorage vs. a backend database</div>
+          <ul>
+            <li><strong>Accepted:</strong> No cross-device sync, ~5MB cap, data lost if browser storage is cleared</li>
+            <li><strong>Gained:</strong> Zero deployment cost, zero server maintenance, works offline, no auth complexity, opens as a single HTML file</li>
+            <li><strong>Judgment:</strong> Correct for a single-device shop owner; wrong for multi-location retail chains</li>
+          </ul>
+        </div>
+
+        <div class="callout callout--tradeoff reveal">
+          <div class="callout__label">Multiplier forecasting vs. ML time-series models</div>
+          <ul>
+            <li><strong>Accepted:</strong> Less accurate than LSTM/Prophet on shops with 2+ years of clean historical data</li>
+            <li><strong>Gained:</strong> Works with days/weeks of data, fully explainable to the shop owner, no model training infrastructure needed, runs in the browser</li>
+            <li><strong>Judgment:</strong> Interpretability and low data requirements outweigh accuracy at this scale</li>
+          </ul>
+        </div>
+
+        <div class="callout callout--tradeoff reveal">
+          <div class="callout__label">Claude API dependency vs. local model</div>
+          <ul>
+            <li><strong>Accepted:</strong> Requires internet, API key, has per-token cost</li>
+            <li><strong>Gained:</strong> Significantly higher quality natural language reasoning than any model that runs in-browser; context window large enough to hold a full inventory snapshot</li>
+            <li><strong>Judgment:</strong> The grounding mechanism (context injection) is the actual innovation — the specific LLM could be swapped. Claude was chosen for instruction-following quality during development.</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────
+         SECTION 4: RESULT
+    ───────────────────────────────────────── -->
+    <section class="cs-section" aria-labelledby="cs4-title">
+      <div class="container container--narrow">
+        <div class="cs-number">04 / RESULT</div>
+        <h2 class="cs-title reveal" id="cs4-title">Result</h2>
+
+        <div class="callout callout--result reveal">
+          <div class="callout__label">Outcome</div>
+          <ul>
+            <li>Full-stack 6-module retail analytics platform delivered as a Final Year Project</li>
+            <li>Grounded AI advisor: responses are contextually specific to the shop's current inventory state, not generic retail advice</li>
+            <li>7-day demand forecasting with per-product confidence scoring</li>
+            <li>Zero-backend deployment — runs entirely from a single HTML file</li>
+            <li>Built specifically for Pakistani retail contexts: local seasonal patterns, local currency, local market dynamics</li>
+          </ul>
+        </div>
+
+        <p class="reveal" style="margin-top: var(--space-6);">The key architectural insight — that AI grounding is a data pipeline problem, not a model problem — is the principle I've carried into subsequent work on DataLens and my current LLM application development at IIFA Tech.</p>
+
+        <!-- Next project -->
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-12); padding-top: var(--space-8); border-top: 1px solid var(--border);" class="reveal">
+          <a href="../index.html#projects" class="btn btn--ghost">← All Projects</a>
+          <a href="datalens.html" class="btn btn--primary" id="next-project-datalens">
+            Next: DataLens
+            <svg class="btn__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__inner">
+        <p class="footer__copy">&copy; <span data-year></span> Muhammad Awais</p>
+        <nav class="footer__links" aria-label="Footer links">
+          <a href="../about.html" class="footer__link">About</a>
+          <a href="../resume.html" class="footer__link">Resume</a>
+          <a href="https://github.com/awaisda" class="footer__link" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/awais-niaz-da" class="footer__link" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

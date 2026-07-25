@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Muhammad Awais — Writing</title>
+    <link>https://muhammadawais.dev/blog/</link>
+    <description>Engineering tradeoffs, AI/ML observations, and notes from the field.</description>
+    <language>en-us</language>
+    <copyright>Muhammad Awais</copyright>
+    <atom:link href="https://muhammadawais.dev/rss.xml" rel="self" type="application/rss+xml" />
+
+    <item>
+      <title>Rules over ML: why RSA's insights engine has zero external ML dependencies</title>
+      <link>https://muhammadawais.dev/blog/rsa-rules-over-ml.html</link>
+      <guid isPermaLink="true">https://muhammadawais.dev/blog/rsa-rules-over-ml.html</guid>
+      <pubDate>Thu, 24 Jul 2025 00:00:00 +0500</pubDate>
+      <category>Engineering</category>
+      <description>Computing 11 live BI signals with a rule-based engine instead of a trained model was a deliberate choice — not a limitation. Deterministic behavior, no training-data cold-start, and full explainability without SHAP.</description>
+    </item>
+
+    <item>
+      <title>Zero-backend by design: how Dukaan AI handles context injection client-side</title>
+      <link>https://muhammadawais.dev/blog/dukaan-ai-client-side-context-injection.html</link>
+      <guid isPermaLink="true">https://muhammadawais.dev/blog/dukaan-ai-client-side-context-injection.html</guid>
+      <pubDate>Wed, 23 Jul 2025 00:00:00 +0500</pubDate>
+      <category>Engineering</category>
+      <description>A retail intelligence tool with no server: client-side CSV parsing, localStorage persistence, and live inventory snapshots fed into every Claude API call. What this costs, and what it buys.</description>
+    </item>
+
+    <item>
+      <title>The interpretability tradeoff behind the Credit Risk Scorecard</title>
+      <link>https://muhammadawais.dev/blog/credit-risk-interpretability-tradeoff.html</link>
+      <guid isPermaLink="true">https://muhammadawais.dev/blog/credit-risk-interpretability-tradeoff.html</guid>
+      <pubDate>Tue, 22 Jul 2025 00:00:00 +0500</pubDate>
+      <category>Engineering</category>
+      <description>Stakeholder auditability was the first-class constraint — not an afterthought. Why SHAP's per-prediction decomposition is the right tool, and what the LR vs. XGBoost benchmark actually measures.</description>
+    </item>
+
+    <item>
+      <title>Why DataLens grounds AI features in computed stats, not model inference</title>
+      <link>https://muhammadawais.dev/blog/why-datalens-grounds-ai-in-stats.html</link>
+      <guid isPermaLink="true">https://muhammadawais.dev/blog/why-datalens-grounds-ai-in-stats.html</guid>
+      <pubDate>Mon, 21 Jul 2025 00:00:00 +0500</pubDate>
+      <category>Engineering</category>
+      <description>LLMs can't reliably compute statistics over raw CSV data in a prompt. DataLens pre-computes everything client-side and injects it as grounding context. The mechanism and the tradeoff it creates.</description>
+    </item>
+
+  </channel>
+</rss>

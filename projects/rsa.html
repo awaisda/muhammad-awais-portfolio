@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RSA — Retail Sales App | Case Study | Muhammad Awais</title>
+  <meta name="description" content="RSA: A modular Django retail inventory and sales management system with 8 apps, role-based access control, a rule-based AI insights engine computing 11 live BI signals, and a full audit-trailed POS module." />
+  <meta name="author" content="Muhammad Awais" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <meta property="og:title" content="RSA — Retail Sales App | Muhammad Awais" />
+  <meta property="og:description" content="Modular Django app (8 apps) with rule-based AI insights engine computing 11 live BI signals — zero external ML dependencies." />
+  <meta property="og:type" content="article" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "RSA — Retail Sales App",
+    "description": "Modular Django retail inventory and sales management system with rule-based AI insights and REST API",
+    "programmingLanguage": ["Python", "Django"],
+    "author": { "@type": "Person", "name": "Muhammad Awais" },
+    "codeRepository": "https://github.com/awaisda"
+  }
+  </script>
+</head>
+<body>
+
+  <nav class="nav" id="main-nav" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <div class="nav__inner">
+        <a href="../index.html" class="nav__logo" aria-label="Muhammad Awais home">
+          <img src="../assets/images/ma-logo.png" alt="" class="nav__logo-img" aria-hidden="true" />
+          <span class="nav__wordmark">M.AWAIS</span>
+        </a>
+        <ul class="nav__links" role="list">
+          <li><a href="../index.html" class="nav__link" id="nav-home">Home</a></li>
+          <li><a href="../about.html" class="nav__link" id="nav-about">About</a></li>
+          <li><a href="../resume.html" class="nav__link nav__link--primary" id="nav-resume">Resume</a></li>
+          <li><a href="../blog/index.html" class="nav__link" id="nav-writing">Writing</a></li>
+          <li><a href="../contact.html" class="nav__link" id="nav-contact">Contact</a></li>
+        </ul>
+        <button class="nav__hamburger" id="hamburger" aria-label="Toggle mobile menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+  <div class="nav__mobile" id="mobile-nav" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <div class="nav__mobile-brand" aria-hidden="true">
+      <img src="../assets/images/ma-logo.png" alt="" class="nav__logo-img nav__logo-img--sm" aria-hidden="true" />
+          <span class="nav__wordmark">M.AWAIS</span>
+    </div>
+    <a href="../index.html" class="nav__mobile-link">Home</a>
+    <a href="../about.html" class="nav__mobile-link">About</a>
+    <a href="../resume.html" class="nav__mobile-link nav__mobile-link--primary">Resume</a>
+    <a href="../blog/index.html" class="nav__mobile-link">Writing</a>
+    <a href="../contact.html" class="nav__mobile-link">Contact</a>
+  </div>
+
+  <main>
+
+    <section class="page-hero" aria-label="Project overview">
+      <div class="container container--narrow">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span class="breadcrumb__sep" aria-hidden="true">/</span>
+          <a href="../index.html#projects">Projects</a>
+          <span class="breadcrumb__sep" aria-hidden="true">/</span>
+          <span>RSA</span>
+        </nav>
+        <div class="project-hero__meta">
+          <span class="tag">Full-Stack Django</span>
+          <span class="tag">REST API</span>
+          <span class="tag">Inventory Management</span>
+        </div>
+        <h1 class="project-hero__title reveal">RSA — Retail Sales App</h1>
+        <p class="project-hero__subtitle reveal reveal--delay-1">
+          A production-oriented Django application (8 apps, role-based access control) with a rule-based AI insights engine computing 11 live BI signals from live database state — no external ML dependencies, no API calls.
+        </p>
+        <div class="project-hero__links reveal reveal--delay-2">
+          <a href="https://github.com/awaisda" class="btn btn--primary" target="_blank" rel="noopener noreferrer" id="rsa-github-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            View on GitHub
+          </a>
+          <a href="../index.html#projects" class="btn btn--ghost" id="rsa-back">← Back to Projects</a>
+        </div>
+        <div class="project-image-hero reveal reveal--delay-3">
+          <img src="../assets/images/rsa.png" alt="RSA dashboard — inventory table, sales velocity metrics, and role-based navigation sidebar" />
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-6);" class="reveal" role="list" aria-label="Technology stack">
+          <span class="badge badge--accent" role="listitem">Python</span>
+          <span class="badge badge--accent" role="listitem">Django</span>
+          <span class="badge badge--accent" role="listitem">Django REST Framework</span>
+          <span class="badge badge--accent" role="listitem">Bootstrap 5</span>
+          <span class="badge badge--accent" role="listitem">SQLite / MySQL</span>
+          <span class="badge badge--accent" role="listitem">openpyxl</span>
+          <span class="badge badge--accent" role="listitem">WeasyPrint</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: PROBLEM -->
+    <section class="cs-section" aria-labelledby="cs1-title">
+      <div class="container container--narrow">
+        <div class="cs-number">01 / PROBLEM</div>
+        <h2 class="cs-title reveal" id="cs1-title">The Problem</h2>
+        <p class="reveal">Retail operations — even small ones — generate data across inventory, sales, returns, and reorders that is rarely analyzed systematically. Owners lose money to dead stock (items not moving) and stockouts (items running out). Point-of-sale systems exist, but most don't provide insight beyond raw transaction records. The gap is between <em>data collection</em> and <em>operational intelligence</em>.</p>
+        <div class="callout reveal" style="margin-top: var(--space-8);">
+          <div class="callout__label">Core Challenge</div>
+          <ul>
+            <li>Build a complete, production-structured Django application — not a prototype with one model and one view</li>
+            <li>Implement role-based access: what an Admin sees and can do should be strictly separated from a Sales Manager's access</li>
+            <li>Provide actionable business intelligence without external ML dependencies — insights from rules and live DB queries, not trained models</li>
+            <li>Full audit trail for every POS transaction — who did what, when, with what inventory state</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: ARCHITECTURE DECISION -->
+    <section class="cs-section" aria-labelledby="cs2-title">
+      <div class="container container--narrow">
+        <div class="cs-number">02 / ARCHITECTURE DECISION</div>
+        <h2 class="cs-title reveal" id="cs2-title">Architecture Decisions</h2>
+
+        <div class="callout callout--decision reveal" style="margin-top: var(--space-8);">
+          <div class="callout__label">Decision 1 — Modular App Architecture (8 Django Apps)</div>
+          <p>The project is structured as 8 independent Django apps rather than one monolithic app: <code>inventory</code>, <code>sales</code>, <code>pos</code>, <code>reports</code>, <code>insights</code>, <code>users</code>, <code>audit</code>, <code>api</code>. Each app owns its models, views, URLs, and templates. This separation means the POS module can be replaced or extended without touching the inventory module, and the REST API app exposes endpoints independently of the web interface. The modular structure also makes testing easier — each app can be tested in isolation.</p>
+        </div>
+
+        <div class="callout callout--decision reveal">
+          <div class="callout__label">Decision 2 — Rule-Based AI Insights Engine (Zero External Dependencies)</div>
+          <p>The insights engine computes 11 live BI signals directly from database queries: sales velocity (units/day over rolling windows), stock-out risk (days of stock remaining at current velocity), reorder suggestions, dead-stock detection (items with zero sales over N days), margin analysis (cost vs. sell price per product), demand trend (velocity acceleration/deceleration), and more. These are not ML model outputs — they are computed formulaically from live DB state, making them fully explainable and zero-cost to run. The design principle: insights should come from the data, not from a model that learned from other businesses' data.</p>
+        </div>
+
+        <div class="callout callout--decision reveal">
+          <div class="callout__label">Decision 3 — DRF REST API with Dual Export</div>
+          <p>A Django REST Framework API layer (<code>api</code> app) exposes the core data models as REST endpoints, enabling future mobile clients or third-party integrations without coupling them to the web interface. The export module implements two pathways: <code>openpyxl</code> for Excel workbook generation (multi-sheet: sales summary, inventory state, transaction log) and <code>WeasyPrint</code> for PDF generation from HTML templates. Having both formats — machine-readable Excel for further analysis and formatted PDF for management reporting — covers both downstream use cases without requiring a separate BI tool.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: TRADEOFFS -->
+    <section class="cs-section" aria-labelledby="cs3-title">
+      <div class="container container--narrow">
+        <div class="cs-number">03 / TRADEOFFS</div>
+        <h2 class="cs-title reveal" id="cs3-title">Tradeoffs</h2>
+
+        <div class="callout callout--tradeoff reveal">
+          <div class="callout__label">Rule-based insights vs. ML model predictions</div>
+          <ul>
+            <li><strong>Accepted:</strong> Rules can miss complex non-linear patterns (e.g. interaction effects between weather and product category)</li>
+            <li><strong>Gained:</strong> Zero training data required, fully explainable to any stakeholder, zero inference cost, no model drift, no external API dependency</li>
+            <li><strong>Judgment:</strong> At this scale (single retail location, hundreds of SKUs), rule-based signals are sufficient and more maintainable. ML would be appropriate for a multi-location chain with years of historical data.</li>
+          </ul>
+        </div>
+
+        <div class="callout callout--tradeoff reveal">
+          <div class="callout__label">8-app modular structure vs. single monolith</div>
+          <ul>
+            <li><strong>Accepted:</strong> More initial setup (each app needs its own models, views, URLs, tests); cross-app queries require careful ORM design</li>
+            <li><strong>Gained:</strong> Each concern is isolated and independently testable; future contributors can work on one app without understanding the whole system; Django's app architecture is the production-standard pattern</li>
+            <li><strong>Judgment:</strong> Correct for any application expected to grow. A monolith would have been faster to build but harder to maintain.</li>
+          </ul>
+        </div>
+
+        <div class="callout callout--tradeoff reveal">
+          <div class="callout__label">SQLite vs. PostgreSQL for production</div>
+          <ul>
+            <li><strong>Accepted:</strong> SQLite has concurrency limitations (write-lock contention at scale)</li>
+            <li><strong>Gained:</strong> Zero configuration, works out of the box, appropriate for single-server single-tenant deployment</li>
+            <li><strong>Judgment:</strong> The codebase uses Django ORM throughout — switching to PostgreSQL/MySQL requires only a settings change. The architecture is database-agnostic by design.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: RESULT -->
+    <section class="cs-section" aria-labelledby="cs4-title">
+      <div class="container container--narrow">
+        <div class="cs-number">04 / RESULT</div>
+        <h2 class="cs-title reveal" id="cs4-title">Result</h2>
+
+        <div class="callout callout--result reveal">
+          <div class="callout__label">Outcome</div>
+          <ul>
+            <li>Production-structured Django application: 8 independent apps, clean separation of concerns</li>
+            <li>Role-based access control: Admin and Sales Manager roles with strictly separated permissions</li>
+            <li>Rule-based AI insights engine: 11 live BI signals computed from live database queries</li>
+            <li>Full audit-trailed POS module: every transaction recorded with user, timestamp, and inventory state snapshot</li>
+            <li>DRF REST API: exposes core models for future mobile/integration use</li>
+            <li>Dual export: Excel workbook (openpyxl) and PDF report (WeasyPrint)</li>
+            <li>Database-agnostic via Django ORM: tested on SQLite, configurable for MySQL/PostgreSQL</li>
+          </ul>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-12); padding-top: var(--space-8); border-top: 1px solid var(--border);" class="reveal">
+          <a href="credit-risk.html" class="btn btn--ghost">← Credit Risk Scorecard</a>
+          <a href="../about.html" class="btn btn--primary" id="rsa-next-about">
+            About Me
+            <svg class="btn__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__inner">
+        <p class="footer__copy">&copy; <span data-year></span> Muhammad Awais</p>
+        <nav class="footer__links" aria-label="Footer links">
+          <a href="../about.html" class="footer__link">About</a>
+          <a href="../resume.html" class="footer__link">Resume</a>
+          <a href="https://github.com/awaisda" class="footer__link" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/awais-niaz-da" class="footer__link" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
