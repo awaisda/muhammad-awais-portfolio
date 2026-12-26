@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <meta http-equiv="Cache-Control" content="no-cache" />
-<!-- portfolio-live-v48 2026-12-26: equal Let's build characters, Skills and How-working cards 10% bigger again and equal, About unchanged -->
+<!-- portfolio-live-v49 2026-12-26: Skills and How-working cards width 10% wider only, height unchanged, About unchanged -->
 <link rel="icon" href="data:," />
 <title>Awais Niaz — AI/ML Engineer &amp; AI Automation Engineer in Pakistan | Python, Django, Machine Learning</title>
 <meta name="description" content="Awais Niaz is an AI/ML Engineer and AI Automation Engineer from Bahawalnagar, Punjab, Pakistan. He builds explainable AI systems, browser automation and websites with Python, Django, Machine Learning, Selenium, Playwright and DrissionPage. Projects: LeadPilot, NetSphere AI, LockOn Memory, SlotFinder, DataLens and RSA. Open to Lahore on-site and hybrid roles and client projects." />
@@ -4322,18 +4322,18 @@ loadContent().then(function(){
     .cb-logo{transition:none}
   }
 
-/* ===== v48: Skills + "How working with me" cards — 10% bigger again.
-     Jerry asked for both sections' cards to grow by 10% more: grid
-     max 828px to 911px (desktop card about 406px to about 446px),
-     gap 17px to 18.7px, shared minimum height 322px to 354px, and
-     padding, icon, type, chips and buttons all grow in proportion.
+/* ===== v49: Skills + "How working with me" cards — width 10% wider only.
+     Jerry asked to increase the width now by 10 percent: grid
+     71.9% / max 911px to 79.09% / max 1002px (desktop card about
+     446px to about 491px), phone column cap 475px to 523px.
+     Height, gap, padding, icon, type, chips and buttons stay as v48.
      Every card keeps one shared width, height, radius and type size,
      equally spaced. Scoped to #methods and #skills only — About me
      and everything else are untouched. ===== */
   #methods .stories,#skills .cards.two{
     grid-template-columns:repeat(2,minmax(0,1fr));
     grid-auto-rows:1fr;align-items:stretch;
-    width:71.9%;max-width:911px;margin-left:auto;margin-right:auto;
+    width:79.09%;max-width:1002px;margin-left:auto;margin-right:auto;
     padding:0;gap:18.7px}
   #skills .cards.two{margin-top:clamp(57px,8.6vh,92px)}
   #methods .story,#skills .card{
@@ -4356,7 +4356,7 @@ loadContent().then(function(){
   @media (max-width:900px){
     #methods .stories,#skills .cards.two{
       grid-template-columns:minmax(0,1fr);
-      width:95%;max-width:475px;gap:15px}
+      width:95%;max-width:523px;gap:15px}
     #methods .story,#skills .card{min-height:0}
   }
   @media (max-width:640px){
