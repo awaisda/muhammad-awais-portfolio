@@ -134,3 +134,23 @@ collections:
               - { label: Sawal, name: question, widget: string }
           - { label: "Let's build - heading", name: contact_heading, widget: string }
           - { label: "Let's build - note", name: contact_note, widget: text }
+          - label: "Research Papers - naye papers (add/remove)"
+            name: research_papers
+            widget: list
+            required: false
+            fields:
+              - { label: "Paper title", name: title, widget: string }
+              - { label: Status, name: status, widget: string, required: false }
+              - { label: Detail, name: body, widget: text, required: false }
+              - { label: "Paper PDF upload", name: pdf, widget: file, required: false }
+              - { label: "Ya paper link", name: link, widget: string, required: false }
+          - label: "Blog - posts (add/remove)"
+            name: blog_posts
+            widget: list
+            required: false
+            fields:
+              - { label: "Blog title", name: title, widget: string }
+              - { label: Date, name: date, widget: string, required: false }
+              - { label: "Blog detail", name: body, widget: text, required: false }
+              - { label: "Image upload", name: image, widget: image, required: false }
+              - { label: "Ya blog link", name: link, widget: string, required: false }

@@ -2488,7 +2488,7 @@
       <span class="dots-menu" id="dots-menu" role="menu">
         <a href="#contact" role="menuitem">Contact</a>
         <a href="#about" role="menuitem">About</a>
-        <a href="admin/" role="menuitem">Login</a>
+        <a href="#" id="insite-login" role="menuitem">Login</a>
       </span>
     </span>
   </nav>
@@ -2917,6 +2917,7 @@
       <h2>Research &amp; <span class="accent-word">writing</span></h2>
       <div class="sec-rule"></div>
     </div>
+    <div class="writing-sub"><h3>Research Papers</h3></div>
     <div class="writing-grid">
       <div class="reveal writing-left">
         <h3>Memory for vision-language agents</h3>
@@ -2947,7 +2948,10 @@
         </ul>
       </div>
     </div>
+      <div id="papers-list" class="papers-grid"></div>
+    <div class="writing-sub"><h3>Blog</h3><div id="blog-list"></div><p id="blog-empty">Blog posts coming soon.</p></div>
   </section>
+
 
   <!-- ============ CONTACT ============ -->
   <section id="contact" class="contact">
@@ -3514,7 +3518,7 @@
 /* CMS content: everything editable in /admin lives in content/site.json.
    Design stays as built; this only swaps text/cards/links/media in place,
    cloning a card when admin adds one and hiding cards admin removes. */
-fetch("content/site.json").then(function(r){return r.ok?r.json():null}).then(function(c){if(!c)return;
+(function(){try{var d=sessionStorage.getItem("insite-draft");if(d)return Promise.resolve(JSON.parse(d));}catch(e){}return fetch("content/site.json").then(function(r){return r.ok?r.json():null});})().then(function(c){if(!c)return;
   function norm(s){return (s||"").replace(/\s+/g," ").replace(/\s+([,.;:])/g,"$1").trim();}
   function setEl(el,val){if(el&&val!=null&&val!==""&&norm(el.textContent)!==norm(val))el.textContent=val;}
   function set(sel,val){setEl(document.querySelector(sel),val);}
@@ -3628,6 +3632,246 @@ fetch("content/site.json").then(function(r){return r.ok?r.json():null}).then(fun
   document.querySelectorAll("[data-asset-href]").forEach(function(el){var done=false;function go(){if(done)return;done=true;load(el.getAttribute("data-asset-href")).then(function(u){el.href=u;}).catch(function(){el.href=el.getAttribute("data-asset-href");});}
     el.addEventListener("pointerenter",go);el.addEventListener("focus",go);el.addEventListener("touchstart",go,{passive:true});});
 })();
+</script>
+<style>
+.writing-sub{margin-top:44px}.writing-sub h3{font-size:24px;font-weight:300;color:#f2f6fc}
+.papers-grid,#blog-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:16px}
+.paper-card,.blog-card{border:1px solid var(--hair,rgba(255,255,255,.14));border-radius:18px;padding:20px;background:rgba(16,35,63,.55)}
+.paper-card h4,.blog-card h4{margin:0 0 8px;color:#f2f6fc}.paper-status{opacity:.75;font-size:13px}
+.blog-card img{width:100%;border-radius:12px;margin-bottom:12px}
+#ie-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:200;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:94vw;padding:12px 16px;border-radius:18px;background:#0b1a30;color:#f2f6fc;border:1px solid rgba(255,255,255,.25);box-shadow:0 20px 60px rgba(0,0,0,.6);font-size:14px}
+#ie-bar button,.ie-add,.ie-tools button,#ie-panel button{cursor:pointer;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:#17365e;color:#fff;padding:8px 14px;font-family:inherit}
+#ie-save{background:#1d6f4a}
+.ie-add{display:block;margin:22px auto 4px}
+.ie-tools{position:absolute;top:8px;right:8px;z-index:50;display:flex;gap:5px}
+.ie-tools button{padding:4px 9px;font-size:11px;background:rgba(11,26,48,.92)}
+#ie-panel{position:fixed;top:0;right:0;height:100%;width:min(430px,94vw);z-index:210;background:#0b1a30;color:#f2f6fc;transform:translateX(105%);transition:transform .3s;overflow:auto;padding:22px;box-shadow:-20px 0 60px rgba(0,0,0,.55)}
+#ie-panel.open{transform:none}
+#ie-panel label{display:block;margin:14px 0;font-size:13px}
+#ie-panel input,#ie-panel textarea{display:block;width:100%;margin-top:6px;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:#10233f;color:#fff;font-family:inherit;box-sizing:border-box}
+.ie-row{display:flex;gap:10px;margin-top:18px}
+</style>
+<script>
+/* In-site visual editor: login + edit on this very page, no admin jump.
+   Auth is the real Decap Turbo login (popup only for sign-in); editing and
+   saving happen here. Save commits content/site.json (+ uploaded media)
+   to GitHub through Turbo's _content/commit endpoint. */
+(function(){
+"use strict";
+var SITE_ID="89a0210e-f81a-4cd7-92f4-741b4ec622ce";
+var TURBO="https://turbo.decapcms.org";
+var content=null, uploads=[], session=null, apiRoot=null, supa=null, editMode=false;
+try{session=JSON.parse(sessionStorage.getItem("insite-session")||"null");}catch(e){}
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return [].slice.call((r||document).querySelectorAll(s));}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");}
+function status(msg){var el=$("#ie-status");if(el)el.textContent=msg;}
+
+var LISTS={
+ methods_cards:{sel:"#methods .story",sec:"#methods",label:"How working with me card",fields:[["label","Label"],["title","Title"],["body","Detail","area"],["more","Tap detail","area"]]},
+ about_cards:{sel:"#about .card",sec:"#about",label:"About card",fields:[["title","Title"],["body","Detail","area"],["chips","Chips (comma)"],["used","Neeche wali line"]]},
+ about_facts:{sel:"#about .jnode",sec:"#about",label:"About fact",fields:[["label","Label"],["value","Value"]]},
+ skills_cards:{sel:"#skills .card",sec:"#skills",label:"Skill card",fields:[["title","Title"],["body","Detail","area"],["chips","Chips (comma)"],["used","Field / Used in"],["buttons","Buttons (har line: Label | link)","buttons"]]},
+ experience_cards:{sel:"#achievements .exp",sec:"#achievements",label:"Experience card",fields:[["when","Kab (when)"],["title","Title"],["body","Detail","area"]]},
+ certificates:{sel:"#achievements .cert",sec:"#achievements",label:"Certificate",fields:[["issuer","Issuer"],["title","Title"],["detail","Detail"]]},
+ work_cards:{sel:"#work .project",sec:"#work",label:"Selected work video card",fields:[["title","Title"],["tag","Tag"],["category","Category (ai, automation, websites, research, analytics)"],["demo_label","Video label"],["body","Detail","area"],["chips","Chips (comma)"],["video","Video file upload (mp4)","file"],["video_link","Ya video direct link (mp4 URL)"],["poster","Poster image upload","file"],["buttons","Buttons (har line: Label | link)","buttons"]]},
+ research_papers:{sel:"#papers-list .paper-card",sec:"#writing",label:"Research paper",fields:[["title","Paper title"],["status","Status (Version / Submitted / Published)"],["body","Detail","area"],["pdf","Paper PDF upload","file"],["link","Ya paper link (URL)"]]},
+ blog_posts:{sel:"#blog-list .blog-card",sec:"#writing",label:"Blog post",fields:[["title","Blog title"],["date","Date"],["body","Blog detail / post","area"],["image","Image upload","file"],["link","Ya blog link (URL)"]]}
+};
+var SCALARS=[["name","Naam"],["hero_title","Hero title"],["hero_line","Hero line","area"],["hero_stack","Hero stack"],["hero_button1_label","Button 1 label"],["hero_button1_link","Button 1 link"],["hero_button2_label","Button 2 label"],["hero_button2_link","Button 2 link"],["linkedin","LinkedIn URL"],["github","GitHub URL"],["whatsapp","WhatsApp URL"],["methods_heading","How working heading"],["methods_sub","How working sub","area"],["about_heading","About heading"],["about_sub","About sub","area"],["about_lead","About pehli line","area"],["about_body","About doosri line","area"],["skills_heading","Skills heading"],["skills_sub","Skills sub","area"],["experience_heading","Experience heading"],["experience_sub","Experience sub","area"],["work_heading","Selected work heading"],["work_sub","Selected work sub","area"],["research_heading","Writing heading"],["research_title","Paper title"],["research_status","Paper status"],["research_body","Paper detail","area"],["contact_heading","Let's build heading"],["contact_note","Let's build note","area"]];
+
+function renderWriting(){
+  if(!content)return;
+  var pl=$("#papers-list"),bl=$("#blog-list"),be=$("#blog-empty");
+  if(pl){pl.innerHTML=(content.research_papers||[]).map(function(p){
+    var link=p.link||p.pdf||"";
+    return '<article class="paper-card"><h4>'+esc(p.title)+'</h4>'+(p.status?'<p class="paper-status">'+esc(p.status)+'</p>':"")+'<p>'+esc(p.body)+'</p>'+(link?'<a class="mini-btn" href="'+esc(link)+'" target="_blank" rel="noopener">View paper <span class="arr">→</span></a>':"")+'</article>';}).join("");}
+  if(bl){bl.innerHTML=(content.blog_posts||[]).map(function(p){
+    return '<article class="blog-card">'+(p.image?'<img src="'+esc(p.image)+'" alt="'+esc(p.title)+'" loading="lazy">':"")+'<h4>'+esc(p.title)+'</h4>'+(p.date?'<p class="paper-status">'+esc(p.date)+'</p>':"")+'<p>'+esc(p.body)+'</p>'+(p.link?'<a class="mini-btn" href="'+esc(p.link)+'" target="_blank" rel="noopener">Read more <span class="arr">→</span></a>':"")+'</article>';}).join("");
+    if(be)be.style.display=(content.blog_posts||[]).length?"none":"";}
+}
+function loadContent(){
+  var draft=null;try{draft=sessionStorage.getItem("insite-draft");}catch(e){}
+  if(draft){content=JSON.parse(draft);renderWriting();return Promise.resolve();}
+  return fetch("content/site.json").then(function(r){return r.json();}).then(function(c){
+    content=c;content.research_papers=content.research_papers||[];content.blog_posts=content.blog_posts||[];renderWriting();});
+}
+
+/* ---------- auth ---------- */
+function saveSession(){try{sessionStorage.setItem("insite-session",JSON.stringify(session));}catch(e){}}
+window.addEventListener("message",function(e){
+  if(e.origin!==TURBO)return;
+  var d=e.data;if(!d||d.source!=="decap-turbo-login"||!d.credentials)return;
+  var c=d.credentials;if(!c.access_token)return;
+  session={access_token:c.access_token,refresh_token:c.refresh_token,expires_at:Number(c.expires_at)||0,email:c.user_email||""};
+  saveSession();status("Login ho gaya. Ab isi page par edit karo.");
+  enterEditMode();
+});
+function login(){
+  var redirect=location.origin+location.pathname+"?popup=1";
+  var url=TURBO+"/auth/decap-redirect?redirect_to="+encodeURIComponent(redirect)+"&site_id="+SITE_ID;
+  var pop=window.open(url,"decap-turbo-login","width=480,height=640");
+  if(!pop)status("Popup block ho gaya, browser mein popup allow karke dobara Login dabao.");
+  else status("Login popup khul gaya hai, wahan login karo, editing wapas isi page par hogi.");
+}
+function ensureConfig(){
+  if(apiRoot)return Promise.resolve();
+  return fetch("https://sb.decapcms.org/functions/v1/config?site_id="+SITE_ID)
+    .then(function(r){if(!r.ok)throw new Error("config "+r.status);return r.json();})
+    .then(function(cfg){
+      var b=cfg.backend||cfg;
+      apiRoot=b.api_root;supa={url:b.base_url,anon:b.supabase_anon_key};
+      if(!apiRoot)throw new Error("api_root nahi mila");
+    });
+}
+function refreshIfNeeded(){
+  if(!session||!session.expires_at||Date.now()/1000<session.expires_at-60)return Promise.resolve();
+  return ensureConfig().then(function(){
+    return fetch(supa.url+"/auth/v1/token?grant_type=refresh_token",{method:"POST",
+      headers:{"Content-Type":"application/json",apikey:supa.anon},
+      body:JSON.stringify({refresh_token:session.refresh_token})});
+  }).then(function(r){if(!r.ok)throw new Error("session khatam, dobara login karo");return r.json();})
+  .then(function(s){session.access_token=s.access_token;session.refresh_token=s.refresh_token;
+    session.expires_at=Math.floor(Date.now()/1000)+(s.expires_in||3600);saveSession();});
+}
+
+/* ---------- edit UI ---------- */
+function bar(){
+  if($("#ie-bar"))return;
+  var d=document.createElement("div");d.id="ie-bar";
+  d.innerHTML='<strong>Edit mode</strong><span id="ie-status">Har section mein Add / Edit / Delete hai.</span>'+
+   '<button type="button" id="ie-text">Site text</button>'+
+   '<button type="button" id="ie-save">Save / Publish</button>'+
+   '<button type="button" id="ie-exit">Exit</button>';
+  document.body.appendChild(d);
+  var p=document.createElement("div");p.id="ie-panel";p.innerHTML='<div id="ie-panel-body"></div>';
+  document.body.appendChild(p);
+  $("#ie-exit").onclick=function(){sessionStorage.removeItem("insite-draft");location.reload();};
+  $("#ie-save").onclick=save;
+  $("#ie-text").onclick=function(){openForm("Site text",SCALARS,content,function(vals){
+    Object.assign(content,vals);applyPreview();});};
+}
+function decorate(){
+  $$(".ie-tools,.ie-add").forEach(function(n){n.remove();});
+  Object.keys(LISTS).forEach(function(key){
+    var L=LISTS[key],sec=$(L.sec);if(!sec)return;
+    var add=document.createElement("button");add.type="button";add.className="ie-add";
+    add.textContent="+ Add "+L.label;
+    add.onclick=function(){openForm("New "+L.label,L.fields,{},function(vals){
+      content[key]=content[key]||[];content[key].push(cleanItem(key,vals));applyPreview();});};
+    sec.appendChild(add);
+    $$(L.sel).forEach(function(el,i){
+      if(el.style.display==="none")return;
+      el.style.position="relative";
+      var t=document.createElement("span");t.className="ie-tools";
+      t.innerHTML='<button type="button" data-a="edit">Edit</button><button type="button" data-a="up">↑</button><button type="button" data-a="down">↓</button><button type="button" data-a="del">Delete</button>';
+      t.addEventListener("click",function(ev){
+        var a=ev.target.getAttribute("data-a");if(!a)return;ev.preventDefault();ev.stopPropagation();
+        var arr=content[key]||[];
+        if(a==="del"){if(confirm("Ye card delete kar dun?")){arr.splice(i,1);applyPreview();}}
+        else if(a==="up"&&i>0){var x=arr[i-1];arr[i-1]=arr[i];arr[i]=x;applyPreview();}
+        else if(a==="down"&&i<arr.length-1){var y=arr[i+1];arr[i+1]=arr[i];arr[i]=y;applyPreview();}
+        else if(a==="edit"){openForm("Edit "+L.label,L.fields,arr[i]||{},function(vals){
+          arr[i]=Object.assign({},arr[i],cleanItem(key,vals));applyPreview();});}
+      },true);
+      el.appendChild(t);
+    });
+  });
+}
+function cleanItem(key,vals){
+  var out={};
+  LISTS[key].fields.forEach(function(f){
+    var v=vals[f[0]];
+    if(f[2]==="buttons"){out[f[0]]=String(v||"").split("\n").map(function(line){
+      var p=line.split("|");return p.length>1?{label:p[0].trim(),link:p.slice(1).join("|").trim()}:null;}).filter(Boolean);}
+    else if(f[0]==="category"){out[f[0]]=String(v||"").split(",").map(function(s){return s.trim();}).filter(Boolean);}
+    else out[f[0]]=v||"";
+  });
+  return out;
+}
+function fieldVal(item,f){
+  var v=item?item[f[0]]:"";
+  if(f[2]==="buttons")return (v||[]).map(function(b){return b.label+" | "+b.link;}).join("\n");
+  if(Array.isArray(v))return v.join(", ");
+  return v||"";
+}
+function openForm(title,fields,item,onApply){
+  var body=$("#ie-panel-body");
+  var html="<h3>"+esc(title)+"</h3>";
+  fields.forEach(function(f){
+    html+='<label>'+esc(f[1]);
+    if(f[2]==="area"||f[2]==="buttons")html+='<textarea name="'+f[0]+'" rows="4">'+esc(fieldVal(item,f))+"</textarea>";
+    else if(f[2]==="file")html+='<input type="file" name="'+f[0]+'"><small>'+esc(fieldVal(item,f)||"koi file nahi")+"</small>";
+    else html+='<input type="text" name="'+f[0]+'" value="'+esc(fieldVal(item,f))+'">';
+    html+="</label>";
+  });
+  html+='<div class="ie-row"><button type="button" id="ie-apply">Apply</button><button type="button" id="ie-cancel">Cancel</button></div>';
+  body.innerHTML=html;$("#ie-panel").classList.add("open");
+  $("#ie-cancel").onclick=function(){$("#ie-panel").classList.remove("open");};
+  $("#ie-apply").onclick=function(){
+    var vals={},pending=[];
+    fields.forEach(function(f){
+      var el=body.querySelector('[name="'+f[0]+'"]');
+      if(f[2]==="file"){
+        vals[f[0]]=fieldVal(item,f);
+        if(el.files&&el.files[0]){var file=el.files[0];
+          var path="assets/"+file.name.replace(/[^A-Za-z0-9._-]/g,"-");
+          vals[f[0]]=path;
+          pending.push(file.arrayBuffer().then(function(buf){
+            uploads.push({path:path,contents:b64(buf),asset:true});}));}
+      }else vals[f[0]]=el.value;
+    });
+    Promise.all(pending).then(function(){
+      $("#ie-panel").classList.remove("open");onApply(vals);});
+  };
+}
+function b64(buf){
+  var bytes=new Uint8Array(buf),bin="";
+  for(var i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));
+  return btoa(bin);
+}
+function applyPreview(){
+  renderWriting();
+  if(uploads.length){status("Change lag gaya hai. Video/file upload ke liye pehle Save / Publish dabao, phir page refresh hoga.");decorate();return;}
+  try{sessionStorage.setItem("insite-draft",JSON.stringify(content));}catch(e){}
+  sessionStorage.setItem("insite-edit","1");location.reload();
+}
+function enterEditMode(){
+  editMode=true;bar();decorate();
+  status("Edit mode on hai. Card par Edit/Delete, section ke neeche Add hai. Aakhir mein Save / Publish dabana hai.");
+}
+function save(){
+  if(!session){status("Pehle login karo.");login();return;}
+  status("Save ho raha hai...");
+  ensureConfig().then(refreshIfNeeded).then(function(){
+    var additions=uploads.slice();
+    additions.push({path:"content/site.json",
+      contents:b64(new TextEncoder().encode(JSON.stringify(content,null,2)+"\n").buffer)});
+    return fetch(apiRoot+"/_content/commit?site_id="+SITE_ID,{method:"POST",
+      headers:{"Content-Type":"application/json",Authorization:"Bearer "+session.access_token,"x-site-id":SITE_ID},
+      body:JSON.stringify({branch:"main",message:"Update portfolio content (in-site editor)",
+        entry_label:"Portfolio",entry_path:"content/site.json",additions:additions})});
+  }).then(function(r){return r.text().then(function(t){
+      if(!r.ok)throw new Error("Save fail ("+r.status+"): "+t.slice(0,300));return t;});})
+  .then(function(){
+    uploads=[];sessionStorage.removeItem("insite-draft");
+    status("Save / Publish ho gaya hai. Live site thodi dair mein update ho jayegi, page refresh karke dekho.");
+  }).catch(function(e){status(String(e.message||e));});
+}
+
+/* ---------- boot ---------- */
+loadContent().then(function(){
+  var link=$("#insite-login");
+  if(link)link.addEventListener("click",function(ev){
+    ev.preventDefault();
+    if(session)enterEditMode();else{bar();status("Login dabao, editing isi page par hogi.");login();}
+  });
+  if(sessionStorage.getItem("insite-edit")==="1"&&session){
+    sessionStorage.removeItem("insite-edit");enterEditMode();
+  }
+}).catch(function(){});
+})();
+
 </script>
 </body>
 </html>
