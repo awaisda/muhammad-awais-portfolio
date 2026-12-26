@@ -3873,5 +3873,86 @@ loadContent().then(function(){
 })();
 
 </script>
+
+<!-- pebble-characters-v31: Let's build characters, approved preview system -->
+<style id="pebble-characters-v31">
+#contact .moon-buddy{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+#contact .contact-btns{display:flex!important;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:18px 26px;position:relative;padding:10px 6px 64px}
+#contact .contact-btn{width:122px!important;height:154px!important;min-width:0!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;position:relative;display:block;padding:0!important;text-decoration:none;animation:pebble-play 14s ease-in-out infinite;transform-origin:50% 92%}
+#contact .contact-btn.wa{animation-delay:-4.6s}
+#contact .contact-btn.gh{animation-delay:-9.3s}
+#contact .contact-btn:hover,#contact .contact-btn:focus-visible{background:none!important;border:0!important;box-shadow:none!important;outline:none}
+#contact .contact-btn.chosen{animation-play-state:paused;transform:translateY(-6px) scale(1.04)}
+#contact .cb-body{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#contact .cb-arr{display:none!important}
+#contact .cb-visual{position:absolute;left:50%;top:58px;width:42px;height:42px;transform:translateX(-50%) scale(.7);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:3}
+#contact .cb-visual svg{width:100%;height:100%}
+#contact .contact-btn.chosen .cb-visual{opacity:1;transform:translateX(-50%) scale(.7)}
+#contact .cb-text{position:absolute;left:0;right:0;top:104px;text-align:center;z-index:3;transition:top .25s ease}
+#contact .contact-btn.chosen .cb-text{top:112px}
+#contact .cb-text strong{display:inline-block;background:rgba(255,255,255,.16);color:#fff;font-size:12px;font-weight:650;letter-spacing:.01em;padding:2px 9px;border-radius:999px}
+#contact .cb-text small{display:none!important}
+#contact .pebble-arm{transform-origin:18px 92px;transition:transform .3s ease}
+#contact .contact-btn.chosen .pebble-arm-r{transform:rotate(-38deg)}
+#contact .play-toys{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);display:flex;gap:14px;align-items:flex-end;pointer-events:none;opacity:.85}
+#contact .play-toys i{display:block}
+#contact .toy-ball{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3,#0000 45%),linear-gradient(135deg,#7fb2e5 50%,#e8b4b8 50%)}
+#contact .toy-block{width:16px;height:16px;border-radius:4px;background:#d9c7a7}
+#contact .toy-ring{width:20px;height:8px;border-radius:999px;background:#9fc5a8;box-shadow:0 -7px 0 -1px #b7d3c0,0 -13px 0 -3px #d7e8dc}
+#contact .play-hint{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);white-space:nowrap;font-size:12.5px;color:rgba(235,240,255,.72)}
+@keyframes pebble-play{0%,18%{transform:translate(0,0) rotate(0)}24%{transform:translate(14px,-4px) rotate(3deg)}30%,42%{transform:translate(20px,0) rotate(0)}48%{transform:translate(0,-9px) scale(1.02,.98)}54%,72%{transform:translate(0,4px) scale(1.03,.96)}78%{transform:translate(-12px,-4px) rotate(-3deg)}84%,100%{transform:translate(0,0) rotate(0)}}
+@media(max-width:560px){#contact .contact-btn{width:104px!important;height:136px!important}#contact .contact-btns{gap:10px 12px}#contact .cb-text{top:92px}#contact .contact-btn.chosen .cb-text{top:100px}#contact .cb-visual{top:50px}}
+@media(prefers-reduced-motion:reduce){#contact .contact-btn{animation:none!important}}
+</style>
+<script>
+(function(){
+"use strict";
+var fills={li:"#3b82c4",wa:"#3da873",gh:"#343a44"};
+var darks={li:"#173a5c",wa:"#173d2a",gh:"#101318"};
+function body(cls){
+ return '<svg class="cb-body" viewBox="0 0 122 154" aria-hidden="true" focusable="false">'
+ +'<ellipse cx="61" cy="146" rx="34" ry="6" fill="rgba(0,0,0,.28)"/>'
+ +'<path class="pebble-arm pebble-arm-l" d="M24 88 Q8 100 13 116 Q17 126 27 118 L34 102 Z" fill="'+fills[cls]+'"/>'
+ +'<path class="pebble-arm pebble-arm-r" d="M98 88 Q114 100 109 116 Q105 126 95 118 L88 102 Z" fill="'+fills[cls]+'"/>'
+ +'<path d="M61 8 C90 8 104 34 104 72 C104 108 96 134 78 140 L44 140 C26 134 18 108 18 72 C18 34 32 8 61 8 Z" fill="'+fills[cls]+'" stroke="rgba(255,255,255,.28)" stroke-width="1.5"/>'
+ +'<ellipse cx="61" cy="112" rx="30" ry="24" fill="rgba(255,255,255,.14)"/>'
+ +'<circle class="pebble-eye" cx="47" cy="58" r="4.2" fill="'+darks[cls]+'"/>'
+ +'<circle class="pebble-eye" cx="75" cy="58" r="4.2" fill="'+darks[cls]+'"/>'
+ +'<path class="pebble-mouth" d="M53 72 Q61 79 69 72" fill="none" stroke="'+darks[cls]+'" stroke-width="3" stroke-linecap="round"/>'
+ +'<ellipse cx="38" cy="70" rx="6" ry="3.6" fill="rgba(255,170,150,.35)"/>'
+ +'<ellipse cx="84" cy="70" rx="6" ry="3.6" fill="rgba(255,170,150,.35)"/>'
+ +'<ellipse cx="44" cy="142" rx="11" ry="5" fill="'+darks[cls]+'"/>'
+ +'<ellipse cx="78" cy="142" rx="11" ry="5" fill="'+darks[cls]+'"/></svg>';
+}
+var btns=[].slice.call(document.querySelectorAll("#contact .contact-btn"));
+btns.forEach(function(a){
+ var cls=a.classList.contains("li")?"li":(a.classList.contains("wa")?"wa":"gh");
+ var old=a.querySelector(".cb-body"); if(old) old.outerHTML=body(cls);
+ a.setAttribute("aria-label",(a.querySelector(".cb-text strong")||{}).textContent||cls);
+});
+var wrap=document.querySelector("#contact .contact-btns");
+if(wrap&&!wrap.querySelector(".play-toys")){
+ var toys=document.createElement("div");toys.className="play-toys";toys.setAttribute("aria-hidden","true");
+ toys.innerHTML='<i class="toy-ball"></i><i class="toy-block"></i><i class="toy-ring"></i>';wrap.appendChild(toys);
+ var hint=document.createElement("p");hint.className="play-hint";hint.textContent="Touch one to choose, touch again to open";wrap.appendChild(hint);
+}
+function choose(a){btns.forEach(function(b){b.classList.toggle("chosen",b===a);});}
+btns.forEach(function(a){
+ a.addEventListener("mouseenter",function(){choose(a);});
+ a.addEventListener("focus",function(){choose(a);});
+ a.addEventListener("click",function(ev){
+   if(!a.classList.contains("chosen")){ev.preventDefault();choose(a);}
+ });
+});
+/* cute expressions rotate with the play scenes */
+var mouths=["M53 72 Q61 79 69 72","M52 71 Q61 82 70 71","M56 74 Q61 70 66 74","M53 72 Q61 79 69 72"];
+var mi=0;
+if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+ setInterval(function(){mi=(mi+1)%mouths.length;
+  document.querySelectorAll("#contact .pebble-mouth").forEach(function(m,i){m.setAttribute("d",mouths[(mi+i)%mouths.length]);});
+ },3500);
+}
+})();
+</script>
 </body>
 </html>
