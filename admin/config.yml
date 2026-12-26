@@ -1,14 +1,12 @@
 # Admin account email: awaisniaz322@gmail.com (login is with Jerry's own GitHub account awaisda; no separate admin password)
-# Decap CMS backend for Awais Niaz portfolio.
-# Login route: Decap Turbo (hosted, no OAuth app / client secret to manage).
-# Jerry one-time step: sign up at Decap Turbo, install its GitHub App on ONLY
-# awaisda/muhammad-awais-portfolio, create the site (branch main,
-# config path admin/config.yml, admin URL
-# https://awaisda.github.io/muhammad-awais-portfolio/admin/),
-# then replace 89a0210e-f81a-4cd7-92f4-741b4ec622ce below with the Site ID from the
-# Turbo dashboard. Until that ID is filled, /admin login will not complete.
-# Alternative ready route: Pages CMS via .pages.yml in the repo root
-# (sign in with GitHub at app.pagescms.org, install its app on this repo only).
+# Decap CMS (Decap Turbo) for Awais Niaz portfolio.
+# Everything on the site is editable here: hero, every section heading,
+# cards (add/remove/reorder), certificates, project videos and links.
+# Saving commits content/site.json (and uploaded media in assets/) to main,
+# and GitHub Pages redeploys the live site.
+# Note: original demo videos/PDFs live in assets/ as .b64 files, so their
+# preview may not show in the media picker; they still play on the site.
+# New uploads are stored as normal files.
 backend:
   name: turbo-github
   turbo_site_id: 89a0210e-f81a-4cd7-92f4-741b4ec622ce
@@ -19,15 +17,120 @@ public_folder: assets
 
 collections:
   - name: site
-    label: Site content
+    label: Portfolio (sab kuch yahan se edit karo)
     files:
       - name: site
-        label: Hero and links
+        label: Poori site ka content
         file: content/site.json
         fields:
-          - { label: Name, name: name, widget: string }
-          - { label: Hero title, name: hero_title, widget: string }
-          - { label: Hero line (blank keeps the designed line), name: hero_line, widget: text, required: false }
-          - { label: LinkedIn URL, name: linkedin, widget: string }
-          - { label: GitHub URL, name: github, widget: string }
-          - { label: WhatsApp URL, name: whatsapp, widget: string }
+          - { label: "Naam (Name)", name: name, widget: string }
+          - { label: "Hero title", name: hero_title, widget: string }
+          - { label: "Hero line", name: hero_line, widget: text }
+          - { label: "Hero stack line", name: hero_stack, widget: string }
+          - { label: "Hero button 1 label", name: hero_button1_label, widget: string }
+          - { label: "Hero button 1 link", name: hero_button1_link, widget: string }
+          - { label: "Hero button 2 label", name: hero_button2_label, widget: string }
+          - { label: "Hero button 2 link", name: hero_button2_link, widget: string }
+          - { label: "LinkedIn URL", name: linkedin, widget: string }
+          - { label: "GitHub URL", name: github, widget: string }
+          - { label: "WhatsApp URL", name: whatsapp, widget: string }
+          - { label: "How working with me - heading", name: methods_heading, widget: string }
+          - { label: "How working with me - sub line", name: methods_sub, widget: text }
+          - label: "How working with me - cards (add/remove kar sakte ho)"
+            name: methods_cards
+            widget: list
+            fields:
+              - { label: "Upar wala label (Example ...)", name: label, widget: string }
+              - { label: Title, name: title, widget: string }
+              - { label: Detail, name: body, widget: text }
+              - { label: "Tap karne par khulne wali detail", name: more, widget: text, required: false }
+          - { label: "About - heading", name: about_heading, widget: string }
+          - { label: "About - sub line", name: about_sub, widget: text }
+          - { label: "About - pehli line", name: about_lead, widget: text }
+          - { label: "About - doosri line", name: about_body, widget: text }
+          - label: "About - cards"
+            name: about_cards
+            widget: list
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Detail, name: body, widget: text }
+              - { label: "Chips (comma se alag)", name: chips, widget: string, required: false }
+              - { label: "Neeche wali line (Proven in ...)", name: used, widget: string, required: false }
+          - label: "About - facts (Role / Study / Based / Open to)"
+            name: about_facts
+            widget: list
+            fields:
+              - { label: Label, name: label, widget: string }
+              - { label: Value, name: value, widget: string }
+          - { label: "Skills - heading", name: skills_heading, widget: string }
+          - { label: "Skills - sub line", name: skills_sub, widget: text }
+          - label: "Skills - cards"
+            name: skills_cards
+            widget: list
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Detail, name: body, widget: text }
+              - { label: "Chips (comma se alag)", name: chips, widget: string, required: false }
+              - { label: "Field / Used in line", name: used, widget: string, required: false }
+              - label: "Buttons (PDF / link)"
+                name: buttons
+                widget: list
+                required: false
+                fields:
+                  - { label: "Button label", name: label, widget: string }
+                  - { label: "Link ya upload file ka path (assets/...)", name: link, widget: string }
+          - { label: "Experience - heading", name: experience_heading, widget: string }
+          - { label: "Experience - sub line", name: experience_sub, widget: text }
+          - label: "Experience - cards"
+            name: experience_cards
+            widget: list
+            fields:
+              - { label: "Kab (when)", name: when, widget: string }
+              - { label: Title, name: title, widget: string }
+              - { label: Detail, name: body, widget: text }
+          - label: "Certificates - cards"
+            name: certificates
+            widget: list
+            fields:
+              - { label: "Issuer (dene wala)", name: issuer, widget: string }
+              - { label: Title, name: title, widget: string }
+              - { label: "Detail (Issued ...)", name: detail, widget: string }
+          - { label: "Field work chips (comma se alag)", name: field_chips, widget: string, required: false }
+          - { label: "Selected work - heading", name: work_heading, widget: string }
+          - { label: "Selected work - sub line", name: work_sub, widget: text }
+          - label: "Selected work - project cards (video ke saath)"
+            name: work_cards
+            widget: list
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: "Tag (AI / ML ...)", name: tag, widget: string, required: false }
+              - label: "Filter category"
+                name: category
+                widget: select
+                multiple: true
+                options: ["ai", "automation", "websites", "research", "analytics"]
+              - { label: "Video ke upar wala label", name: demo_label, widget: string, required: false }
+              - { label: Detail, name: body, widget: text }
+              - { label: "Chips (comma se alag)", name: chips, widget: string, required: false }
+              - { label: "Video file upload karo (mp4)", name: video, widget: file, required: false }
+              - { label: "Ya video ka direct link (mp4 URL)", name: video_link, widget: string, required: false }
+              - { label: "Poster image upload karo", name: poster, widget: image, required: false }
+              - label: "Buttons (GitHub / PDF link)"
+                name: buttons
+                widget: list
+                required: false
+                fields:
+                  - { label: "Button label", name: label, widget: string }
+                  - { label: "Link ya upload file ka path (assets/...)", name: link, widget: string }
+          - { label: "Research - heading", name: research_heading, widget: string }
+          - { label: "Research - paper title", name: research_title, widget: string }
+          - { label: "Research - status (Version 24)", name: research_status, widget: string }
+          - { label: "Research - detail (khaali line se naya paragraph)", name: research_body, widget: text }
+          - { label: "Research - paper PDF upload", name: research_pdf, widget: file, required: false }
+          - label: "Research - sawal (questions)"
+            name: research_questions
+            widget: list
+            fields:
+              - { label: Sawal, name: question, widget: string }
+          - { label: "Let's build - heading", name: contact_heading, widget: string }
+          - { label: "Let's build - note", name: contact_note, widget: text }

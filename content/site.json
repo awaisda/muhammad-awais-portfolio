@@ -1,1 +1,375 @@
-{"github":"https://github.com/awaisda","hero_line":"","hero_title":"AI Engineer & AI Automation Engineer","linkedin":"https://www.linkedin.com/in/awais-niaz-da","name":"Awais Niaz","whatsapp":"https://wa.me/923286820757"}
+{
+  "name": "Awais Niaz",
+  "hero_title": "AI Engineer & AI Automation Engineer",
+  "hero_line": "I build AI systems , automation systems and websites for real businesses — calm, clear, and checked at every step, so you always know what the system did and why.",
+  "hero_stack": "Python · Django · Machine Learning · Browser Automation",
+  "hero_button1_label": "View my work",
+  "hero_button1_link": "#work",
+  "hero_button2_label": "About me",
+  "hero_button2_link": "#about",
+  "linkedin": "https://www.linkedin.com/in/awais-niaz-da",
+  "github": "https://github.com/awaisda",
+  "whatsapp": "https://wa.me/923286820757",
+  "methods_heading": "How working with me helps your business",
+  "methods_sub": "No lectures, no jargon. Here is what you actually get, shown through real work I have already built.",
+  "methods_cards": [
+    {
+      "label": "Example · LeadPilot",
+      "title": "You see exactly why — before you decide",
+      "body": "When LeadPilot scores a lead, it does not hide behind a number. Intent, urgency, budget signal and property type are shown openly, so your team knows who to call first and why. That is how every system I build for you will behave: clear enough for a newcomer, honest enough for an expert.",
+      "more": "LeadPilot in practice: A property team receiving hundreds of messages a day cannot read them all. LeadPilot reads intent, urgency, budget signal and property type first, ranks the list 0–100, and shows the reason beside every score — so the first call of the morning goes to the lead most likely to buy, not the one who messaged last."
+    },
+    {
+      "label": "Example · SlotFinder & NetSphere AI",
+      "title": "Automation does the waiting, you keep the control",
+      "body": "SlotFinder watches for open slots so you do not have to. NetSphere AI investigates a network problem and proposes the fix. In both, the final step waits for a verified human to approve. You save the hours; you never lose the control.",
+      "more": "SlotFinder & NetSphere in practice: SlotFinder keeps checking booking centres and prepares everything up to the final click, then waits for your approval. NetSphere AI reads the network, finds the fault and proposes the fix — a different, MFA-verified human approves before it is applied. Hours saved, control kept."
+    },
+    {
+      "label": "Example · Client automation",
+      "title": "Checked before it acts, checked after",
+      "body": "In client automation work, a silent failure is the most expensive kind. My systems verify the state of the page before touching anything and confirm the result afterwards — so a booking, an order or a data run never quietly goes wrong on your business.",
+      "more": "Client automation in practice: Before touching a page, the system checks it is on the right screen, in the right state, with the right data. After acting, it confirms the result and reports it. If anything looks wrong, it stops and tells you instead of pushing through."
+    },
+    {
+      "label": "Example · RSA & e-commerce",
+      "title": "Built around how your business really runs",
+      "body": "RSA was shaped around real retail work — sales, stock and daily decisions in one place. E-commerce automation was shaped around real shopping flows. I start from your day-to-day, not from a template, so the result fits your business instead of forcing your business to fit it.",
+      "more": "RSA & e-commerce in practice: RSA follows a real shop day: sales, stock and decisions in one dashboard. E-commerce automation follows real shopping flows step by step, with careful human-like cursor movement. The system is shaped around your work, not the other way round."
+    }
+  ],
+  "about_heading": "About me",
+  "about_sub": "A developer who builds AI systems, automation systems and websites — for businesses that want work done properly, not just quickly.",
+  "about_lead": "I am Awais Niaz , an AI/ML Engineer and AI Automation Engineer. I help businesses turn slow, manual work into systems that run on their own — and I make sure those systems stay clear, checked and under human control.",
+  "about_body": "Whether it is a model that scores your leads, automation that watches and books for you, or a website your customers actually enjoy using, my way of working stays the same: understand the real problem first, build it cleanly, verify it before it acts, and show you the reasoning behind every result. That is how trust is built — and why clients come back.",
+  "about_cards": [
+    {
+      "title": "AI Systems & Machine Learning",
+      "body": "Models that score, predict and decide — with the reasoning shown, so your team can trust the answer and act on it with confidence.",
+      "chips": "Python, Machine Learning, Explainable AI",
+      "used": "Proven in LeadPilot and NetSphere AI"
+    },
+    {
+      "title": "AI Automation & Scraping",
+      "body": "Browser automation that watches, collects and prepares work for you — and always stops for your approval before the final step.",
+      "chips": "Selenium, Playwright, DrissionPage",
+      "used": "Proven in SlotFinder and e-commerce automation"
+    },
+    {
+      "title": "Websites & Web Apps",
+      "body": "Fast, clean business websites and Django web applications — dashboards, retail systems and tools your team will actually use.",
+      "chips": "Django, Python, SQL",
+      "used": "Proven in RSA — Retail Sales App"
+    },
+    {
+      "title": "Data Analytics",
+      "body": "Raw data turned into clear answers — reports and dashboards that show not just the number, but what it means for your business.",
+      "chips": "SQL, Power BI, Python",
+      "used": "Proven in DataLens"
+    }
+  ],
+  "about_facts": [
+    {
+      "label": "Role",
+      "value": "AI/ML Engineer & AI Automation Engineer"
+    },
+    {
+      "label": "Study",
+      "value": "Software Engineering, 7th semester The Islamia University of Bahawalpur"
+    },
+    {
+      "label": "Based",
+      "value": "Bahawalnagar, Punjab, Pakistan"
+    },
+    {
+      "label": "Open to",
+      "value": "Lahore on-site / Hybrid"
+    }
+  ],
+  "skills_heading": "Skills that earn their place",
+  "skills_sub": "If you are hiring, this is what you get: each skill below is tied to the field it serves and to a real project where it already did the work.",
+  "skills_cards": [
+    {
+      "title": "Python & Django",
+      "body": "The backbone of everything I ship — AI services, automation engines and complete business web applications, built clean and ready to grow.",
+      "chips": "Python, Django, SQL",
+      "used": "Field: AI products & web apps · Used in LeadPilot, RSA, SlotFinder",
+      "buttons": [
+        {
+          "label": "LeadPilot PDF",
+          "link": "assets/leadpilot.pdf"
+        },
+        {
+          "label": "SlotFinder PDF",
+          "link": "assets/slotfinder.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Machine Learning & Explainable AI",
+      "body": "Models that do not just give an answer — they show their reasoning, so your team can check it, trust it and defend the decision.",
+      "chips": "Machine Learning, Explainable AI, Vision-language agents",
+      "used": "Field: scoring, decisions & research · Used in LeadPilot, NetSphere AI, LockOn Memory",
+      "buttons": [
+        {
+          "label": "NetSphere AI PDF",
+          "link": "assets/netsphere-ai.pdf"
+        },
+        {
+          "label": "LockOn Memory PDF",
+          "link": "assets/lockon-memory.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Browser Automation & Scraping",
+      "body": "Automation that moves like a careful human — watching pages, collecting data and preparing bookings, with a human approval gate before anything final.",
+      "chips": "Selenium, Playwright, DrissionPage, Web scraping",
+      "used": "Field: automation & data collection · Used in SlotFinder, e-commerce & client automation",
+      "buttons": [
+        {
+          "label": "SlotFinder PDF",
+          "link": "assets/slotfinder.pdf"
+        },
+        {
+          "label": "Watch the demo video",
+          "link": "#work"
+        }
+      ]
+    },
+    {
+      "title": "Data Analytics",
+      "body": "Messy data cleaned, questioned and presented as dashboards and reports a manager can read in one sitting — and act on the same day.",
+      "chips": "SQL, Power BI, Python",
+      "used": "Field: reporting & business insight · Used in DataLens and data analyst work",
+      "buttons": [
+        {
+          "label": "DataLens on GitHub",
+          "link": "https://github.com/awaisda"
+        }
+      ]
+    }
+  ],
+  "experience_heading": "Experience & field work",
+  "experience_sub": "Training, employment, research and real client work — the path behind the systems above, in plain words.",
+  "experience_cards": [
+    {
+      "when": "Aug – Nov 2026 · Completed",
+      "title": "AI/ML Intern — IIFA Tech",
+      "body": "Hands-on AI/ML engineering inside a working team: building, testing and shipping model-driven features to a professional standard."
+    },
+    {
+      "when": "Feb – Jun 2026",
+      "title": "Data Analyst",
+      "body": "Turning business data into decisions with SQL, Power BI and Python — the reporting discipline behind every dashboard I build today."
+    },
+    {
+      "when": "Client & freelance work",
+      "title": "AI Automation & Scraping",
+      "body": "Real automation for real clients: e-commerce and shopping flows, booking automation and data collection — delivered with approval gates and verification, not shortcuts."
+    },
+    {
+      "when": "Now · 7th semester",
+      "title": "Software Engineering",
+      "body": "The Islamia University of Bahawalpur. Strong foundations in how software is designed, built and maintained — applied daily in client and product work."
+    },
+    {
+      "when": "Research · In preparation",
+      "title": "Memory for Vision-Language Agents",
+      "body": "A research paper at version 24, being prepared for publication, with LockOn Memory as its testing companion. Research depth behind the engineering."
+    },
+    {
+      "when": "Certificate",
+      "title": "DigiSkills — Artificial Intelligence",
+      "body": "Certified training in Artificial Intelligence from DigiSkills, alongside continuous project-based learning in AI, automation and data."
+    }
+  ],
+  "certificates": [
+    {
+      "issuer": "DigiSkills.pk, an online educational institute",
+      "title": "UI/UX &WEBFLOW",
+      "detail": "Issued Jul 2026"
+    },
+    {
+      "issuer": "DigiSkills.pk, an online educational institute",
+      "title": "Artificial Intelligence",
+      "detail": "Issued Jul 2026"
+    },
+    {
+      "issuer": "Certiport - A Pearson VUE Business",
+      "title": "Data Analytics",
+      "detail": "Issued May 2026 · Expires May 2031"
+    },
+    {
+      "issuer": "Simplilearn",
+      "title": "Flutter",
+      "detail": "Issued Jul 2025"
+    },
+    {
+      "issuer": "Cisco Networking Academy",
+      "title": "Python",
+      "detail": "Issued Jul 2025"
+    }
+  ],
+  "field_chips": "LeadPilot, RSA — Retail Sales App, E-commerce automation, Shopping automation, Client automation projects, NetSphere AI, SlotFinder",
+  "work_heading": "Selected work",
+  "work_sub": "Real systems, each built around one promise: the work gets done, and you can see how. Filter by the kind of system you need.",
+  "work_cards": [
+    {
+      "title": "LeadPilot",
+      "tag": "AI / ML · Explainable scoring",
+      "category": [
+        "ai"
+      ],
+      "demo_label": "Project demo",
+      "body": "Explainable lead scoring for Pakistani SMEs. Every lead earns a 0–100 score from visible signals, so your team knows who to call first — and exactly why.",
+      "chips": "Intent, Urgency, Budget signal, Property type",
+      "video": "assets/leadpilot-demo.mp4",
+      "video_link": "",
+      "poster": "assets/leadpilot-poster.jpg",
+      "buttons": [
+        {
+          "label": "LeadPilot on GitHub",
+          "link": "https://github.com/awaisda/leadpilot"
+        }
+      ]
+    },
+    {
+      "title": "NetSphere AI",
+      "tag": "AI / ML · Human approval",
+      "category": [
+        "ai",
+        "automation"
+      ],
+      "demo_label": "Project demo",
+      "body": "A network operations platform for MSPs and ISPs. The AI investigates and proposes a fix — then a different, MFA-verified human must approve before anything is applied.",
+      "chips": "AI proposes, MFA-verified approval, Network operations",
+      "video": "assets/netsphere-demo.mp4",
+      "video_link": "",
+      "poster": "assets/netsphere-poster.jpg",
+      "buttons": []
+    },
+    {
+      "title": "LockOn Memory",
+      "tag": "Research · Vision-language agents",
+      "category": [
+        "research",
+        "ai"
+      ],
+      "demo_label": "Memory test clip",
+      "body": "Memory tests for vision-language agents — the working companion to my research paper on how agents remember, and how that memory holds up when tested honestly.",
+      "chips": "Memory testing, Research companion, VLA agents",
+      "video": "assets/lockon-demo.mp4",
+      "video_link": "",
+      "poster": "assets/lockon-poster.jpg",
+      "buttons": [
+        {
+          "label": "LockOn on GitHub",
+          "link": "https://github.com/awaisda/lockon-memory"
+        }
+      ]
+    },
+    {
+      "title": "SlotFinder",
+      "tag": "Automation · Browser",
+      "category": [
+        "automation"
+      ],
+      "demo_label": "Live demo",
+      "body": "Browser automation that watches for open slots and prepares the booking for you — with a human approval gate before the final step is ever taken.",
+      "chips": "Browser automation, Human approval gate, Verify before acting",
+      "video": "assets/slotfinder-demo.mp4",
+      "video_link": "",
+      "poster": "assets/slotfinder-poster.jpg",
+      "buttons": []
+    },
+    {
+      "title": "RSA — Retail Sales App",
+      "tag": "Websites & Apps · Retail",
+      "category": [
+        "websites",
+        "analytics"
+      ],
+      "demo_label": "Project demo",
+      "body": "A Django retail system shaped around real shop work — sales, stock and daily decisions in one clean place, so the business runs from facts, not guesswork.",
+      "chips": "Django, Retail operations, Business dashboard",
+      "video": "assets/rsa-demo.mp4",
+      "video_link": "",
+      "poster": "assets/rsa-poster.jpg",
+      "buttons": [
+        {
+          "label": "RSA on GitHub",
+          "link": "https://github.com/awaisda/RSA"
+        }
+      ]
+    },
+    {
+      "title": "E-commerce & Shopping Automation",
+      "tag": "Automation · E-commerce",
+      "category": [
+        "automation",
+        "websites"
+      ],
+      "demo_label": "Live demo",
+      "body": "Automation for real shopping and e-commerce flows — careful, human-like browser movement, verified at each step, built for client work where mistakes cost money.",
+      "chips": "E-commerce, Shopping flows, Cursor movement automation",
+      "video": "assets/ecommerce-demo.mp4",
+      "video_link": "",
+      "poster": "assets/ecommerce-poster.jpg",
+      "buttons": []
+    },
+    {
+      "title": "DataLens",
+      "tag": "Analytics · Data",
+      "category": [
+        "analytics"
+      ],
+      "demo_label": "Project demo",
+      "body": "Analytics that turns raw data into readable answers — SQL, Python and Power BI working together, with the reasoning shown alongside every result.",
+      "chips": "SQL, Power BI, Python",
+      "video": "assets/datalens-demo.mp4",
+      "video_link": "",
+      "poster": "assets/datalens-poster.jpg",
+      "buttons": []
+    },
+    {
+      "title": "github.com/awaisda",
+      "tag": "More on GitHub",
+      "category": [
+        "ai",
+        "automation",
+        "websites",
+        "research",
+        "analytics"
+      ],
+      "demo_label": "Project demo",
+      "body": "Code, experiments and project repositories live on GitHub — the public work, shown as it is built, for anyone who wants to look closer.",
+      "chips": "",
+      "video": "assets/github-demo.mp4",
+      "video_link": "",
+      "poster": "assets/github-poster.jpg",
+      "buttons": []
+    }
+  ],
+  "research_heading": "Research & writing",
+  "research_title": "Memory for vision-language agents",
+  "research_status": "Version 24",
+  "research_body": "Vision-language agents can see a screen and act on it — but what they remember from one moment to the next is rarely tested honestly. An agent can look capable in a short demo and still forget what matters over a longer task. This paper studies that gap: what agent memory really is, where it breaks, and how to test it without fooling yourself.\n\nThe paper is complete at version 24 and is being prepared for publication. It has not been submitted yet — that status is stated plainly here, the same way the paper itself states its limits.\n\nLockOn Memory is its companion project, where the memory tests are built and run, so the claims in the paper can be checked against a working system rather than taken on trust.",
+  "research_pdf": "assets/research-paper-v24.pdf",
+  "research_questions": [
+    {
+      "question": "What should a vision-language agent actually remember?"
+    },
+    {
+      "question": "How long should that memory hold, and what makes it break?"
+    },
+    {
+      "question": "How do you test an agent's memory without fooling yourself?"
+    },
+    {
+      "question": "What should the agent do when its memory is uncertain?"
+    }
+  ],
+  "contact_heading": "Let's build something that works for your business.",
+  "contact_note": "I am open to AI/ML and AI automation roles in Lahore, on-site or hybrid , and to client projects in AI systems, automation and websites. Tell me what is slow, manual or unclear in your business — I will reply with a clear, honest way to fix it."
+}
