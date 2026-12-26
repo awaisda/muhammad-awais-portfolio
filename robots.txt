@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://muhammadawais.dev/sitemap.xml
+Disallow: /admin/
+Sitemap: https://awaisda.github.io/muhammad-awais-portfolio/sitemap.xml

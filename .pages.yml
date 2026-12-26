@@ -1,0 +1,20 @@
+# Admin account email: awaisniaz322@gmail.com (login is with Jerry's own GitHub account awaisda; no separate admin password)
+# Pages CMS config: sign in with GitHub at app.pagescms.org,
+# install the Pages CMS GitHub App on awaisda/muhammad-awais-portfolio only,
+# then edit the fields below. Every save commits to the main branch and
+# GitHub Pages redeploys the site.
+media:
+  input: assets
+  output: assets
+content:
+  - name: site
+    label: Site content
+    type: file
+    path: content/site.json
+    fields:
+      - { name: name, label: Name, type: string }
+      - { name: hero_title, label: Hero title, type: string }
+      - { name: hero_line, label: Hero line (blank keeps the designed line), type: text }
+      - { name: linkedin, label: LinkedIn URL, type: string }
+      - { name: github, label: GitHub URL, type: string }
+      - { name: whatsapp, label: WhatsApp URL, type: string }

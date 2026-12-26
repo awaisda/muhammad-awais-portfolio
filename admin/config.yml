@@ -1,0 +1,33 @@
+# Admin account email: awaisniaz322@gmail.com (login is with Jerry's own GitHub account awaisda; no separate admin password)
+# Decap CMS backend for Awais Niaz portfolio.
+# Login route: Decap Turbo (hosted, no OAuth app / client secret to manage).
+# Jerry one-time step: sign up at Decap Turbo, install its GitHub App on ONLY
+# awaisda/muhammad-awais-portfolio, create the site (branch main,
+# config path admin/config.yml, admin URL
+# https://awaisda.github.io/muhammad-awais-portfolio/admin/),
+# then replace REPLACE_WITH_TURBO_SITE_ID below with the Site ID from the
+# Turbo dashboard. Until that ID is filled, /admin login will not complete.
+# Alternative ready route: Pages CMS via .pages.yml in the repo root
+# (sign in with GitHub at app.pagescms.org, install its app on this repo only).
+backend:
+  name: turbo-github
+  turbo_site_id: REPLACE_WITH_TURBO_SITE_ID
+  branch: main
+
+media_folder: assets
+public_folder: assets
+
+collections:
+  - name: site
+    label: Site content
+    files:
+      - name: site
+        label: Hero and links
+        file: content/site.json
+        fields:
+          - { label: Name, name: name, widget: string }
+          - { label: Hero title, name: hero_title, widget: string }
+          - { label: Hero line (blank keeps the designed line), name: hero_line, widget: text, required: false }
+          - { label: LinkedIn URL, name: linkedin, widget: string }
+          - { label: GitHub URL, name: github, widget: string }
+          - { label: WhatsApp URL, name: whatsapp, widget: string }
