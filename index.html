@@ -4320,38 +4320,47 @@ loadContent().then(function(){
     .cb-logo{transition:none}
   }
 
-/* ===== v43: Skills + "How working with me" cards — about 30% more
-     room, exactly equal. Both grids take the full section width (was
-     capped at 1060px), the gap doubles, card padding grows, and every
-     card in both sections shares one size and shape: same width, same
-     height (equal rows), same radius, same type sizes. The closing
-     line of each card (tap hint / PDF buttons) sits on the bottom
-     edge, so the cards read as one matched set. Scoped to #methods
-     and #skills only — Hero and About are untouched. ===== */
+/* ===== v44: Skills + "How working with me" cards — 30% smaller
+     than v43, exactly equal. Both grids are 70% of the section width
+     (max 890px, centred), gap and padding scaled down in proportion,
+     and every card in both sections shares one size and shape: same
+     width, same height (equal rows, shared min-height), same radius,
+     same type sizes. The closing line of each card (tap hint / PDF
+     buttons) sits on the bottom edge. Scoped to #methods and
+     #skills only — Hero, About and characters are untouched. ===== */
   #methods .stories,#skills .cards.two{
     grid-template-columns:repeat(2,minmax(0,1fr));
     grid-auto-rows:1fr;align-items:stretch;
-    width:100%;max-width:none;margin-left:auto;margin-right:auto;
-    padding:0;gap:24px}
+    width:70%;max-width:890px;margin-left:auto;margin-right:auto;
+    padding:0;gap:17px}
   #skills .cards.two{margin-top:clamp(52px,7.8vh,84px)}
   #methods .story,#skills .card{
-    height:100%;display:flex;flex-direction:column;
-    padding:30px 32px 28px;border-radius:24px}
+    height:100%;min-height:318px;display:flex;flex-direction:column;
+    padding:21px 22px 20px;border-radius:17px}
   #methods .story .example{align-self:flex-start}
-  #methods .story h3,#skills .card h3{font-size:19px;line-height:1.35;margin-top:14px}
-  #methods .story p,#skills .card p{font-size:14.5px;line-height:1.65;margin-top:10px}
-  #methods .story .tap-hint{margin-top:auto;padding-top:20px}
-  #skills .card-btns{margin-top:auto;padding-top:20px}
+  #methods .story .card-icon,#skills .card-icon{width:42px;height:35px;margin:0 0 3px}
+  #methods .story .card-icon svg.card-char,#skills .card-char{width:26px !important;height:26px !important;left:0;bottom:0}
+  #methods .story .card-icon > svg:not(.card-char),#skills .card-icon > svg:not(.card-char){width:19px !important;height:19px !important;right:0;top:0}
+  #methods .story h3,#skills .card h3{font-size:16.5px;line-height:1.35;margin-top:10px}
+  #methods .story h3::after{font-size:21px;top:10px;right:13px}
+  #methods .story p,#skills .card p{font-size:13px;line-height:1.6;margin-top:7px}
+  #skills .chips{margin-top:8px;gap:5px}
+  #skills .chips li{font-size:10.5px;padding:2px 7px}
+  #skills .card .used{margin-top:8px;font-size:11.5px}
+  #methods .story .tap-hint{margin-top:auto;padding-top:14px}
+  #skills .card-btns{margin-top:auto;padding-top:14px;gap:7px}
+  #skills .mini-btn{min-height:28px;padding:4px 11px;font-size:11.5px;gap:5px}
   @media (max-width:900px){
     #methods .stories,#skills .cards.two{
       grid-template-columns:minmax(0,1fr);
-      max-width:640px;gap:20px}
+      width:82%;max-width:448px;gap:14px}
+    #methods .story,#skills .card{min-height:0}
   }
   @media (max-width:640px){
-    #methods .stories,#skills .cards.two{gap:18px}
-    #methods .story,#skills .card{padding:26px 24px 24px;border-radius:22px}
-    #methods .story h3,#skills .card h3{font-size:18px}
-    #methods .story p,#skills .card p{font-size:14px}
+    #methods .stories,#skills .cards.two{gap:13px}
+    #methods .story,#skills .card{padding:18px 18px 17px;border-radius:16px}
+    #methods .story h3,#skills .card h3{font-size:15.5px}
+    #methods .story p,#skills .card p{font-size:12.5px}
   }
 </style>
 <script>
