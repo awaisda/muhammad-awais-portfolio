@@ -2365,6 +2365,72 @@
     #methods .story .tap-hint{font-size:10px;letter-spacing:.1em;margin-top:9px}
     #methods .story.open .more{max-height:600px;margin-top:9px}
   }
+
+/* ===== v31: "How working with me" cards sized like the "Skills that
+     earn their place" cards — same grid width and gap, same card padding,
+     icon, heading and text sizes as #skills. Two cards in one line on
+     wide screens; on small screens one card per line at the same
+     max-width as the Skills cards, with space on both sides.
+     Scoped to #methods only. ===== */
+  #methods .stories{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    max-width:1060px;margin:0 auto;
+    padding:0 clamp(8px,1.5vw,20px);
+    gap:12px;
+  }
+  #methods .story{padding:19px 20px 17px;border-radius:20px}
+  #methods .story .card-icon{width:60px;height:50px;margin:0 0 4px}
+  #methods .story .card-icon svg.card-char{width:37px !important;height:37px !important}
+  #methods .story .card-icon > svg:not(.card-char){width:27px !important;height:27px !important}
+  #methods .story .example{font-size:10.5px;letter-spacing:.18em;padding:4px 12px;max-width:100%}
+  #methods .story h3{font-size:17.5px;line-height:1.32;margin-top:11px}
+  #methods .story h3::after{font-size:26px;top:14px;right:18px}
+  #methods .story p{font-size:13.5px;line-height:1.55;margin-top:7px}
+  #methods .story .tap-hint{font-size:11.5px;margin-top:10px}
+  #methods .story.open .more{max-height:440px;margin-top:10px}
+  @media (max-width:900px){
+    #methods .stories{
+      grid-template-columns:minmax(0,1fr);
+      max-width:560px;padding:0 10px;gap:12px;
+    }
+    #methods .story.open .more{max-height:600px}
+  }
+
+  /* ===== v32: Selected work — eight cards, four in the first line and
+     four in the second, with the card contents tightened to fit.
+     Smaller screens step down to two per line so the cards stay
+     readable. Scoped to #work only. ===== */
+  #work .work-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  #work .project-body{padding:16px 16px 18px}
+  #work .project .card-icon{width:52px;height:43px;margin:0 0 4px}
+  #work .project .card-icon svg.card-char{width:32px !important;height:32px !important}
+  #work .project .card-icon > svg:not(.card-char){width:23px !important;height:23px !important}
+  #work .project .tag{font-size:10px;letter-spacing:.16em;line-height:1.5}
+  #work .project h3{font-size:18px;line-height:1.3;margin-top:8px;overflow-wrap:break-word}
+  #work .project p{font-size:13px;line-height:1.55;margin-top:8px}
+  #work .project .chips{margin-top:11px;gap:6px}
+  #work .project .chips li{font-size:11px;padding:2px 9px}
+  #work .project .card-btns{margin-top:12px;gap:7px}
+  #work .project .mini-btn{min-height:32px;padding:5px 12px;font-size:12px}
+  #work .demo-tag{top:10px;left:10px;padding:4px 10px;font-size:9.5px;letter-spacing:.14em}
+  @media (max-width:1100px){
+    #work .work-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  }
+  @media (max-width:640px){
+    #work .work-grid{gap:10px}
+    #work .project-body{padding:12px 12px 14px}
+    #work .project .card-icon{width:44px;height:37px}
+    #work .project .card-icon svg.card-char{width:27px !important;height:27px !important}
+    #work .project .card-icon > svg:not(.card-char){width:20px !important;height:20px !important}
+    #work .project .tag{font-size:9px;letter-spacing:.12em}
+    #work .project h3{font-size:15.5px;margin-top:6px}
+    #work .project p{font-size:12px;line-height:1.5;margin-top:6px}
+    #work .project .chips{margin-top:9px;gap:5px}
+    #work .project .chips li{font-size:10px;padding:2px 8px}
+    #work .project .card-btns{margin-top:10px}
+    #work .project .mini-btn{min-height:30px;padding:4px 10px;font-size:11px}
+    #work .demo-tag{top:8px;left:8px;padding:3px 8px;font-size:8.5px;letter-spacing:.1em}
+  }
 </style>
 </head>
 <body>
