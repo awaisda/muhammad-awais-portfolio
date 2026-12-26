@@ -5,13 +5,13 @@
 # awaisda/muhammad-awais-portfolio, create the site (branch main,
 # config path admin/config.yml, admin URL
 # https://awaisda.github.io/muhammad-awais-portfolio/admin/),
-# then replace REPLACE_WITH_TURBO_SITE_ID below with the Site ID from the
+# then replace 89a0210e-f81a-4cd7-92f4-741b4ec622ce below with the Site ID from the
 # Turbo dashboard. Until that ID is filled, /admin login will not complete.
 # Alternative ready route: Pages CMS via .pages.yml in the repo root
 # (sign in with GitHub at app.pagescms.org, install its app on this repo only).
 backend:
   name: turbo-github
-  turbo_site_id: REPLACE_WITH_TURBO_SITE_ID
+  turbo_site_id: 89a0210e-f81a-4cd7-92f4-741b4ec622ce
   branch: main
 
 media_folder: assets
