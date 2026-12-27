@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <meta http-equiv="Cache-Control" content="no-cache" />
-<!-- portfolio-live-v49 2026-12-26: Skills and How-working cards width 10% wider only, height unchanged, About unchanged -->
+<!-- portfolio-live-v50 2026-12-27: About and Skills card symbol beside the moon with space; Selected work video opens full in a pop-up. Card sizes unchanged. -->
 <link rel="icon" href="data:," />
 <title>Awais Niaz — AI/ML Engineer &amp; AI Automation Engineer in Pakistan | Python, Django, Machine Learning</title>
 <meta name="description" content="Awais Niaz is an AI/ML Engineer and AI Automation Engineer from Bahawalnagar, Punjab, Pakistan. He builds explainable AI systems, browser automation and websites with Python, Django, Machine Learning, Selenium, Playwright and DrissionPage. Projects: LeadPilot, NetSphere AI, LockOn Memory, SlotFinder, DataLens and RSA. Open to Lahore on-site and hybrid roles and client projects." />
@@ -4715,6 +4715,117 @@ var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     });
 
   })();
+})();
+</script>
+
+<style id="v50-card-icons-video-popup">
+  /* ===== v50: About me + Skills cards — the topic symbol sits in front
+     of (beside) the moon in one line, with a little space between the
+     moon and the symbol and a clear gap before the title. Earlier
+     position rules stacked the symbol under the moon onto the title.
+     Card sizes are unchanged. Scoped to #about and #skills only. ===== */
+  #about .card-icon,#skills .card-icon{
+    display:flex;align-items:center;gap:10px;
+    width:max-content;max-width:100%;height:auto;margin:0 0 8px}
+  #about .card-icon svg.card-char,#skills .card-icon svg.card-char{
+    position:static;flex:none}
+  #about .card-icon > svg:not(.card-char),
+  #skills .card-icon > svg:not(.card-char){
+    position:static;flex:none}
+  #about .card h3{margin-top:12px}
+  #skills .card-icon{gap:9px;margin-bottom:8px}
+  #skills .card h3{margin-top:12px}
+
+  /* ===== v50: Selected work — clicking a project video opens it full
+     frame in a pop-up with controls. ===== */
+  #work .project-visual.has-video{cursor:pointer}
+  .video-popup{position:fixed;inset:0;z-index:300;display:none;
+    align-items:center;justify-content:center;padding:22px;
+    background:rgba(4,10,22,.86);backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px)}
+  .video-popup.open{display:flex}
+  .video-popup-box{position:relative;width:min(960px,94vw)}
+  .video-popup video{width:100%;max-height:84vh;display:block;
+    border-radius:18px;background:#000;
+    box-shadow:0 30px 80px rgba(0,0,0,.6)}
+  .video-popup-close{position:absolute;top:-16px;right:-16px;z-index:2;
+    width:40px;height:40px;border-radius:50%;cursor:pointer;
+    border:1px solid rgba(255,255,255,.4);background:#0b1a30;color:#fff;
+    font-size:18px;line-height:1;font-family:inherit}
+  .video-popup-close:hover,.video-popup-close:focus-visible{background:#17365e}
+  @media (max-width:640px){
+    .video-popup{padding:14px}
+    .video-popup-close{top:-12px;right:-6px;width:36px;height:36px}
+  }
+</style>
+<script>
+(function(){
+  "use strict";
+  var popup = null, popupVideo = null, lastFocus = null;
+  function build(){
+    popup = document.createElement("div");
+    popup.className = "video-popup";
+    popup.setAttribute("role", "dialog");
+    popup.setAttribute("aria-modal", "true");
+    popup.setAttribute("aria-label", "Project demo video");
+    popup.innerHTML = '<div class="video-popup-box">' +
+      '<button type="button" class="video-popup-close" aria-label="Close video">&times;</button>' +
+      '<video controls autoplay playsinline preload="auto"></video></div>';
+    document.body.appendChild(popup);
+    popupVideo = popup.querySelector("video");
+    popup.querySelector(".video-popup-close").addEventListener("click", close);
+    popup.addEventListener("click", function(e){ if (e.target === popup) close(); });
+    document.addEventListener("keydown", function(e){
+      if (e.key === "Escape" && popup.classList.contains("open")) close();
+    });
+  }
+  function close(){
+    if (!popup) return;
+    popup.classList.remove("open");
+    popupVideo.pause();
+    popupVideo.removeAttribute("src");
+    popupVideo.load();
+    document.body.style.overflow = "";
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function loadAsset(path){
+    return fetch(path + ".b64").then(function(r){
+      if (!r.ok) throw new Error("asset");
+      return r.text();
+    }).then(function(b){
+      var bin = atob(b.trim());
+      var arr = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return URL.createObjectURL(new Blob([arr], {type: "video/mp4"}));
+    });
+  }
+  function open(cardVideo){
+    if (!popup) build();
+    lastFocus = document.activeElement;
+    var label = cardVideo.getAttribute("aria-label");
+    if (label) popup.setAttribute("aria-label", label);
+    if (cardVideo.poster) popupVideo.poster = cardVideo.poster;
+    else popupVideo.removeAttribute("poster");
+    popup.classList.add("open");
+    document.body.style.overflow = "hidden";
+    popup.querySelector(".video-popup-close").focus();
+    function play(src){
+      popupVideo.src = src;
+      popupVideo.load();
+      var pr = popupVideo.play();
+      if (pr) pr.catch(function(){ popupVideo.muted = true; popupVideo.play().catch(function(){}); });
+    }
+    var current = cardVideo.currentSrc || cardVideo.getAttribute("src");
+    var asset = cardVideo.getAttribute("data-asset-src");
+    if (current) play(current);
+    else if (asset) loadAsset(asset).then(play).catch(function(){ play(asset); });
+  }
+  document.addEventListener("click", function(e){
+    var visual = e.target.closest ? e.target.closest("#work .project-visual.has-video") : null;
+    if (!visual) return;
+    var v = visual.querySelector("video");
+    if (v) open(v);
+  });
 })();
 </script>
 </body>
