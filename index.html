@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <meta http-equiv="Cache-Control" content="no-cache" />
-<!-- portfolio-live-v51 2026-12-28: Try how it thinks live interactive demo after hero, nav and hero button open it. Rest unchanged. -->
+<!-- portfolio-live-v52 2026-12-28: Live demo moved after How working with me, step-by-step clarity, Match strength label fix. Rest unchanged. -->
 <!-- portfolio-live-v50 2026-12-27: About and Skills card symbol beside the moon with space; Selected work video opens full in a pop-up. Card sizes unchanged. -->
 <link rel="icon" href="data:," />
 <title>Awais Niaz — AI/ML Engineer &amp; AI Automation Engineer in Pakistan | Python, Django, Machine Learning</title>
@@ -2537,79 +2537,6 @@
 </div>
 
 <main>
-  <!-- ============ LIVE DEMO ============ -->
-  <section id="live-demo" aria-labelledby="ld-title">
-    <div class="sec-head reveal">
-      <h2 id="ld-title">Don&rsquo;t just read my work. <span class="accent-word">Try how it thinks.</span></h2>
-      <p class="sec-sub">Pick one of my real systems, change the signals, and watch it decide. Every score shows its reasons, and nothing acts until a human approves it &mdash; that is the rule behind everything I build.</p>
-      <div class="sec-rule"></div>
-    </div>
-
-    <div class="ld-shell" id="ld-shell">
-      <div class="ld-tabs" role="tablist" aria-label="Choose a system to try">
-        <button type="button" class="ld-tab" role="tab" id="ld-tab-lead" aria-selected="true" data-ld="lead">
-          <b>LeadPilot</b><span>Explainable lead scoring</span>
-        </button>
-        <button type="button" class="ld-tab" role="tab" id="ld-tab-net" aria-selected="false" data-ld="net">
-          <b>NetSphere AI</b><span>Incident fix, human-approved</span>
-        </button>
-        <button type="button" class="ld-tab" role="tab" id="ld-tab-slot" aria-selected="false" data-ld="slot">
-          <b>SlotFinder</b><span>Slot watching &amp; booking</span>
-        </button>
-      </div>
-
-      <div class="ld-grid">
-        <div class="ld-left">
-          <p class="ld-kicker" id="ld-input-label">Incoming lead message</p>
-          <p class="ld-input" id="ld-input"></p>
-          <div id="ld-controls"></div>
-        </div>
-
-        <div class="ld-right" aria-live="polite">
-          <div class="ld-result-top">
-            <div class="ld-orb" aria-hidden="true">
-              <svg viewBox="0 0 128 128">
-                <defs>
-                  <linearGradient id="ld-grad" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stop-color="#e0786a"/>
-                    <stop offset=".55" stop-color="#a9c8f5"/>
-                    <stop offset="1" stop-color="#f4f1e6"/>
-                  </linearGradient>
-                </defs>
-                <circle class="track" cx="64" cy="64" r="54"/>
-                <circle class="ring" id="ld-ring" cx="64" cy="64" r="54"/>
-              </svg>
-              <div class="ld-moon">
-                <span class="ld-score"><span id="ld-score">0</span><small>/100</small></span>
-                <span class="ld-orb-label" id="ld-orb-label">Lead score</span>
-              </div>
-            </div>
-            <div>
-              <p class="ld-verdict" id="ld-verdict"></p>
-              <p class="ld-verdict-note" id="ld-verdict-note"></p>
-            </div>
-          </div>
-
-          <div class="ld-bars" id="ld-bars"></div>
-
-          <div class="ld-pipe" aria-hidden="true">
-            <span class="ld-step" data-step="0">Read signals</span>
-            <span class="ld-step" data-step="1">Score openly</span>
-            <span class="ld-step" data-step="2">Human approves</span>
-            <span class="ld-step" data-step="3">Action runs</span>
-          </div>
-
-          <div class="ld-approve-row">
-            <button type="button" class="ld-approve" id="ld-approve"></button>
-            <p class="ld-status" id="ld-status"></p>
-          </div>
-        </div>
-      </div>
-
-      <p class="ld-foot">Sample inputs, scored live in your browser &mdash; a small demonstration of the logic inside the real systems below. <a href="#work">See the full projects &rarr;</a></p>
-    </div>
-  </section>
-
   <!-- ============ HOW I BUILD ============ -->
   <section id="methods">
     <div class="sec-head reveal">
@@ -2650,6 +2577,88 @@
         <p class="more"><strong>RSA & e-commerce in practice:</strong> RSA follows a real shop day: sales, stock and decisions in one dashboard. E-commerce automation follows real shopping flows step by step, with careful human-like cursor movement. The system is shaped around your work, not the other way round.</p>
         <span class="tap-hint">Tap to see how <span class="chev">▾</span></span>
       </article>
+    </div>
+  </section>
+
+  <!-- ============ LIVE DEMO ============ -->
+  <section id="live-demo" aria-labelledby="ld-title">
+    <div class="sec-head reveal">
+      <h2 id="ld-title">Don&rsquo;t just read my work. <span class="accent-word">Try how it thinks.</span></h2>
+      <p class="sec-sub">Pick one of my real systems, change the signals, and watch it decide. Every score shows its reasons, and nothing acts until a human approves it &mdash; that is the rule behind everything I build.</p>
+      <div class="sec-rule"></div>
+    </div>
+
+    <div class="ld-shell" id="ld-shell">
+      <p class="ld-step-head"><span class="ld-step-num">Step 1</span> Choose a system to try</p>
+      <p class="ld-step-help">Pick one of my real systems below. You will see exactly how it reads a situation, scores it, and waits for a human before acting.</p>
+      <div class="ld-tabs" role="tablist" aria-label="Choose a system to try">
+        <button type="button" class="ld-tab" role="tab" id="ld-tab-lead" aria-selected="true" data-ld="lead">
+          <b>LeadPilot</b><span>Explainable lead scoring</span>
+        </button>
+        <button type="button" class="ld-tab" role="tab" id="ld-tab-net" aria-selected="false" data-ld="net">
+          <b>NetSphere AI</b><span>Incident fix, human-approved</span>
+        </button>
+        <button type="button" class="ld-tab" role="tab" id="ld-tab-slot" aria-selected="false" data-ld="slot">
+          <b>SlotFinder</b><span>Slot watching &amp; booking</span>
+        </button>
+      </div>
+
+      <div class="ld-grid">
+        <div class="ld-left">
+          <p class="ld-step-head"><span class="ld-step-num">Step 2</span> Change the answers</p>
+          <p class="ld-step-help">This is the situation the system received. Tap different answers and watch the score change. Under each answer, &ldquo;What this means&rdquo; explains it in plain words.</p>
+          <p class="ld-kicker" id="ld-input-label">Incoming lead message</p>
+          <p class="ld-input" id="ld-input"></p>
+          <div id="ld-controls"></div>
+        </div>
+
+        <div class="ld-right" aria-live="polite">
+          <p class="ld-step-head"><span class="ld-step-num">Step 3</span> See the score and recommendation</p>
+          <p class="ld-step-help">The moon shows the score out of 100. Below it, &ldquo;Why this score&rdquo; shows how many points each answer added, so nothing is hidden.</p>
+          <div class="ld-result-top">
+            <div class="ld-orb" aria-hidden="true">
+              <svg viewBox="0 0 128 128">
+                <defs>
+                  <linearGradient id="ld-grad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#e0786a"/>
+                    <stop offset=".55" stop-color="#a9c8f5"/>
+                    <stop offset="1" stop-color="#f4f1e6"/>
+                  </linearGradient>
+                </defs>
+                <circle class="track" cx="64" cy="64" r="54"/>
+                <circle class="ring" id="ld-ring" cx="64" cy="64" r="54"/>
+              </svg>
+              <div class="ld-moon">
+                <span class="ld-score"><span id="ld-score">0</span><small>/100</small></span>
+                <span class="ld-orb-label" id="ld-orb-label">Lead score</span>
+              </div>
+            </div>
+            <div>
+              <p class="ld-verdict" id="ld-verdict"></p>
+              <p class="ld-verdict-note" id="ld-verdict-note"></p>
+            </div>
+          </div>
+
+          <p class="ld-why-head">Why this score</p>
+          <div class="ld-bars" id="ld-bars"></div>
+
+          <div class="ld-pipe" aria-hidden="true">
+            <span class="ld-step" data-step="0">Read signals</span>
+            <span class="ld-step" data-step="1">Score openly</span>
+            <span class="ld-step" data-step="2">Human approves</span>
+            <span class="ld-step" data-step="3">Action runs</span>
+          </div>
+
+          <p class="ld-step-head ld-step4"><span class="ld-step-num">Step 4</span> A human approves before anything happens</p>
+          <p class="ld-step-help">The system never acts on its own. If the score is too low, approval stays locked. If it is strong enough, you decide.</p>
+          <div class="ld-approve-row">
+            <button type="button" class="ld-approve" id="ld-approve"></button>
+            <p class="ld-status" id="ld-status"></p>
+          </div>
+        </div>
+      </div>
+
+      <p class="ld-foot">Sample inputs, scored live in your browser &mdash; a small demonstration of the logic inside the real systems below. <a href="#work">See the full projects &rarr;</a></p>
     </div>
   </section>
 
@@ -5029,6 +5038,28 @@ var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     .ld-orb .ring,.ld-bar-fill,.ld-tab,.ld-opt,.ld-approve{transition:none}
     .btn .ld-live-dot{animation:none}
   }
+
+  /* v52: demo after How working, step-by-step clarity, orb label fix */
+  .ld-step-head{display:flex;align-items:center;gap:10px;margin:0;font-size:16px;font-weight:650;color:#f2f6fc;line-height:1.4}
+  .ld-shell>.ld-step-head{padding:24px 22px 0}
+  .ld-shell>.ld-step-help{padding:8px 22px 0}
+  .ld-step-num{flex:none;padding:4px 11px;border-radius:999px;background:rgba(140,180,245,.18);border:1px solid rgba(190,220,255,.45);color:#dbe9ff;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .ld-step-help{margin:8px 0 0;color:var(--ink-soft);font-size:14px;line-height:1.6}
+  .ld-left .ld-kicker{margin-top:22px}
+  .ld-means{margin:7px 0 0;color:var(--ink-dim);font-size:13.5px;line-height:1.55}
+  .ld-means b{color:var(--ink-soft);font-weight:650}
+  .ld-why-head{margin:26px 0 0;font-size:13px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+  .ld-bars{margin-top:14px}
+  .ld-step4{margin-top:28px}
+  .ld-approve-row{padding-top:18px}
+  .ld-moon{inset:15px;padding:6px 10px;box-sizing:border-box;text-align:center}
+  .ld-orb-label{max-width:100%;font-size:9px;letter-spacing:.12em;line-height:1.35;overflow-wrap:break-word}
+  @media (max-width:560px){
+    .ld-shell>.ld-step-head{padding:20px 16px 0}
+    .ld-shell>.ld-step-help{padding:8px 16px 0}
+    .ld-moon{inset:12px;padding:5px 7px}
+    .ld-orb-label{font-size:7.5px;letter-spacing:.08em}
+  }
 </style>
 <script>
 (function(){
@@ -5217,7 +5248,7 @@ var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       group.className = "ld-group";
       var picked = sig.options[picks[current][i]];
       group.innerHTML =
-        '<div class="ld-group-label"><span>' + sig.name + '</span><output>' + picked.why + "</output></div>" +
+        '<div class="ld-group-label"><span>' + sig.name + '</span></div><p class="ld-means"><b>What this means:</b> ' + picked.why + "</p>" +
         '<div class="ld-opts" role="group" aria-label="' + sig.name + '"></div>';
       var opts = group.querySelector(".ld-opts");
       sig.options.forEach(function(opt, j){
