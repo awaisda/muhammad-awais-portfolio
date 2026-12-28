@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <meta http-equiv="Cache-Control" content="no-cache" />
+<!-- portfolio-live-v51 2026-12-28: Try how it thinks live interactive demo after hero, nav and hero button open it. Rest unchanged. -->
 <!-- portfolio-live-v50 2026-12-27: About and Skills card symbol beside the moon with space; Selected work video opens full in a pop-up. Card sizes unchanged. -->
 <link rel="icon" href="data:," />
 <title>Awais Niaz — AI/ML Engineer &amp; AI Automation Engineer in Pakistan | Python, Django, Machine Learning</title>
@@ -2483,6 +2484,7 @@
     <span class="brand-name"><span>Awais</span> <span>Niaz</span></span>
   </a>
   <nav aria-label="Main">
+    <a href="#live-demo">Live demo</a>
     <a href="#work">Work</a>
     <a href="#writing">Writing</a>
     <span class="dots-wrap">
@@ -2517,6 +2519,7 @@
       <div class="hero-actions rise d4">
         <a class="btn primary magnetic" href="#work">View my work <span class="arr">→</span></a>
         <a class="btn magnetic" href="#about">About me</a>
+        <a class="btn magnetic" href="#live-demo"><span class="ld-live-dot" aria-hidden="true"></span>Try the live demo</a>
         <a class="btn wa-btn magnetic wa-link" href="https://wa.me/923286820757" target="_blank" rel="noopener" aria-label="Chat with Awais Niaz on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35zM12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.82 9.82 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 9.88 9.89c0 5.45-4.44 9.88-9.89 9.88zm8.42-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.47-8.41z"/></svg>WhatsApp</a>
         <span class="socials">
           <a class="magnetic" href="https://github.com/awaisda" target="_blank" rel="noopener" aria-label="Awais Niaz on GitHub">
@@ -2534,6 +2537,79 @@
 </div>
 
 <main>
+  <!-- ============ LIVE DEMO ============ -->
+  <section id="live-demo" aria-labelledby="ld-title">
+    <div class="sec-head reveal">
+      <h2 id="ld-title">Don&rsquo;t just read my work. <span class="accent-word">Try how it thinks.</span></h2>
+      <p class="sec-sub">Pick one of my real systems, change the signals, and watch it decide. Every score shows its reasons, and nothing acts until a human approves it &mdash; that is the rule behind everything I build.</p>
+      <div class="sec-rule"></div>
+    </div>
+
+    <div class="ld-shell" id="ld-shell">
+      <div class="ld-tabs" role="tablist" aria-label="Choose a system to try">
+        <button type="button" class="ld-tab" role="tab" id="ld-tab-lead" aria-selected="true" data-ld="lead">
+          <b>LeadPilot</b><span>Explainable lead scoring</span>
+        </button>
+        <button type="button" class="ld-tab" role="tab" id="ld-tab-net" aria-selected="false" data-ld="net">
+          <b>NetSphere AI</b><span>Incident fix, human-approved</span>
+        </button>
+        <button type="button" class="ld-tab" role="tab" id="ld-tab-slot" aria-selected="false" data-ld="slot">
+          <b>SlotFinder</b><span>Slot watching &amp; booking</span>
+        </button>
+      </div>
+
+      <div class="ld-grid">
+        <div class="ld-left">
+          <p class="ld-kicker" id="ld-input-label">Incoming lead message</p>
+          <p class="ld-input" id="ld-input"></p>
+          <div id="ld-controls"></div>
+        </div>
+
+        <div class="ld-right" aria-live="polite">
+          <div class="ld-result-top">
+            <div class="ld-orb" aria-hidden="true">
+              <svg viewBox="0 0 128 128">
+                <defs>
+                  <linearGradient id="ld-grad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#e0786a"/>
+                    <stop offset=".55" stop-color="#a9c8f5"/>
+                    <stop offset="1" stop-color="#f4f1e6"/>
+                  </linearGradient>
+                </defs>
+                <circle class="track" cx="64" cy="64" r="54"/>
+                <circle class="ring" id="ld-ring" cx="64" cy="64" r="54"/>
+              </svg>
+              <div class="ld-moon">
+                <span class="ld-score"><span id="ld-score">0</span><small>/100</small></span>
+                <span class="ld-orb-label" id="ld-orb-label">Lead score</span>
+              </div>
+            </div>
+            <div>
+              <p class="ld-verdict" id="ld-verdict"></p>
+              <p class="ld-verdict-note" id="ld-verdict-note"></p>
+            </div>
+          </div>
+
+          <div class="ld-bars" id="ld-bars"></div>
+
+          <div class="ld-pipe" aria-hidden="true">
+            <span class="ld-step" data-step="0">Read signals</span>
+            <span class="ld-step" data-step="1">Score openly</span>
+            <span class="ld-step" data-step="2">Human approves</span>
+            <span class="ld-step" data-step="3">Action runs</span>
+          </div>
+
+          <div class="ld-approve-row">
+            <button type="button" class="ld-approve" id="ld-approve"></button>
+            <p class="ld-status" id="ld-status"></p>
+          </div>
+        </div>
+      </div>
+
+      <p class="ld-foot">Sample inputs, scored live in your browser &mdash; a small demonstration of the logic inside the real systems below. <a href="#work">See the full projects &rarr;</a></p>
+    </div>
+  </section>
+
   <!-- ============ HOW I BUILD ============ -->
   <section id="methods">
     <div class="sec-head reveal">
@@ -4826,6 +4902,405 @@ var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var v = visual.querySelector("video");
     if (v) open(v);
   });
+})();
+</script>
+<style id="v51-live-demo">
+  /* ===== Live demo: try how my systems think ===== */
+  #live-demo{padding-top:clamp(64px,9vh,104px)}
+  .ld-shell{
+    position:relative;overflow:hidden;border:1px solid rgba(170,205,255,.24);border-radius:28px;
+    background:
+      radial-gradient(52% 60% at 86% 8%,rgba(190,215,255,.13),transparent 70%),
+      radial-gradient(38% 46% at 4% 96%,rgba(224,120,106,.07),transparent 72%),
+      linear-gradient(165deg,rgba(19,37,63,.72),rgba(7,17,32,.82));
+    box-shadow:0 34px 80px rgba(0,0,0,.46),0 0 0 1px rgba(255,255,255,.03) inset;
+  }
+  .ld-shell::before{content:"";position:absolute;top:0;left:8%;right:8%;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(215,235,255,.65),transparent)}
+  .ld-tabs{display:flex;flex-wrap:wrap;gap:10px;padding:22px 22px 0}
+  .ld-tab{
+    flex:1 1 180px;min-height:58px;padding:11px 16px;border-radius:16px;cursor:pointer;text-align:left;
+    border:1px solid var(--hair-soft);background:rgba(8,18,34,.5);color:var(--ink-soft);
+    font-family:inherit;transition:border-color .35s ease,background .35s ease,color .35s ease,transform .35s ease;
+  }
+  .ld-tab b{display:block;font-size:15.5px;font-weight:650;color:var(--ink);line-height:1.3}
+  .ld-tab span{display:block;margin-top:3px;font-size:12.5px;line-height:1.4;color:var(--ink-dim)}
+  .ld-tab:hover{transform:translateY(-2px);border-color:rgba(170,205,255,.5);color:#fff}
+  .ld-tab[aria-selected="true"]{background:rgba(232,238,247,.96);border-color:transparent;color:#33465f;box-shadow:0 14px 34px rgba(160,195,245,.22)}
+  .ld-tab[aria-selected="true"] b{color:#0a1526}
+  .ld-tab[aria-selected="true"] span{color:#51657f}
+  .ld-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:0}
+  .ld-left{padding:28px 30px 32px;border-right:1px solid var(--hair-soft)}
+  .ld-right{padding:28px 30px 32px;display:flex;flex-direction:column}
+  .ld-kicker{font-size:11.5px;font-weight:650;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
+  .ld-input{
+    margin:14px 0 0;padding:18px 20px;border-radius:16px;border:1px solid var(--hair-soft);
+    background:rgba(4,11,22,.55);color:var(--ink);font-size:16px;line-height:1.6;font-weight:350;
+  }
+  .ld-input::before{content:"“";color:var(--accent);font-weight:700}
+  .ld-input::after{content:"”";color:var(--accent);font-weight:700}
+  .ld-group{margin-top:24px}
+  .ld-group-label{display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+    font-size:13px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+  .ld-group-label output{font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--moon);text-align:right}
+  .ld-opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+  .ld-opt{
+    min-height:42px;padding:9px 16px;border-radius:999px;cursor:pointer;font-family:inherit;
+    border:1px solid var(--hair);background:rgba(10,22,40,.5);color:var(--ink-soft);
+    font-size:13.5px;font-weight:550;transition:all .3s ease;
+  }
+  .ld-opt:hover{color:#fff;border-color:rgba(170,205,255,.65);transform:translateY(-2px)}
+  .ld-opt[aria-pressed="true"]{background:rgba(140,180,245,.2);border-color:rgba(190,220,255,.85);color:#fff;
+    box-shadow:0 0 0 1px rgba(190,220,255,.25),0 8px 22px rgba(0,0,0,.32)}
+  .ld-result-top{display:flex;align-items:center;gap:22px}
+  .ld-orb{position:relative;flex:none;width:128px;height:128px}
+  .ld-orb svg{width:128px;height:128px;transform:rotate(-90deg)}
+  .ld-orb .track{fill:none;stroke:rgba(158,186,226,.16);stroke-width:5}
+  .ld-orb .ring{fill:none;stroke:url(#ld-grad);stroke-width:5;stroke-linecap:round;
+    stroke-dasharray:339.3;stroke-dashoffset:339.3;transition:stroke-dashoffset .9s var(--ease)}
+  .ld-moon{
+    position:absolute;inset:17px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 42% 36%,#fdfbf2,#efe9d8 58%,#d9d2bd 100%);
+    box-shadow:0 0 30px 8px rgba(240,238,220,.3),0 0 70px 24px rgba(190,210,245,.16);
+    color:#16263f;transition:box-shadow .6s ease;
+  }
+  .ld-shell.approved .ld-moon{box-shadow:0 0 44px 15px rgba(240,238,220,.55),0 0 105px 40px rgba(190,210,245,.32)}
+  .ld-score{font-size:37px;font-weight:250;line-height:1;letter-spacing:-.02em}
+  .ld-score small{font-size:15px;color:#5a6b82;font-weight:500}
+  .ld-orb-label{margin-top:4px;font-size:9.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#5a6b82}
+  .ld-verdict{margin:0;font-size:clamp(22px,2.4vw,28px);font-weight:350;line-height:1.3;color:#f2f6fc}
+  .ld-verdict-note{margin:9px 0 0;color:var(--ink-soft);font-size:14.5px;line-height:1.6}
+  .ld-bars{margin-top:26px;display:grid;gap:13px}
+  .ld-bar-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:baseline}
+  .ld-bar-name{font-size:13px;color:var(--ink-soft);font-weight:550}
+  .ld-bar-pts{font-size:12.5px;color:var(--ink-dim);font-variant-numeric:tabular-nums}
+  .ld-bar-track{grid-column:1/-1;height:5px;border-radius:99px;background:rgba(158,186,226,.14);overflow:hidden}
+  .ld-bar-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#7fb0ef,#dbe9ff);
+    transition:width .85s var(--ease)}
+  .ld-bar-row.top .ld-bar-fill{background:linear-gradient(90deg,var(--accent),#f2b8ae)}
+  .ld-bar-row.top .ld-bar-name{color:#fff}
+  .ld-pipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:28px}
+  .ld-step{position:relative;padding:14px 6px 0;text-align:center;font-size:11.5px;font-weight:600;
+    letter-spacing:.05em;color:var(--ink-dim);line-height:1.45;transition:color .4s ease}
+  .ld-step::before{content:"";position:absolute;top:4px;left:50%;width:9px;height:9px;border-radius:50%;
+    transform:translateX(-50%);background:var(--bg);border:2px solid rgba(158,186,226,.45);transition:all .4s ease}
+  .ld-step::after{content:"";position:absolute;top:8px;left:calc(-50% + 9px);right:calc(50% + 9px);height:1px;
+    background:rgba(158,186,226,.2)}
+  .ld-step:first-child::after{display:none}
+  .ld-step.on{color:var(--ink)}
+  .ld-step.on::before{background:var(--moon);border-color:var(--moon);box-shadow:0 0 14px 3px rgba(244,241,230,.65)}
+  .ld-step.done{color:#b9f4cd}
+  .ld-step.done::before{background:#4ade80;border-color:#4ade80;box-shadow:0 0 14px 3px rgba(74,222,128,.5)}
+  .ld-approve-row{margin-top:auto;padding-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+  .ld-approve{
+    min-height:50px;padding:12px 26px;border-radius:999px;cursor:pointer;font-family:inherit;
+    border:1px solid transparent;background:rgba(232,238,247,.96);color:#0a1526;
+    font-size:14.5px;font-weight:700;letter-spacing:.03em;transition:all .35s ease;
+  }
+  .ld-approve:hover:not(:disabled){background:#fff;transform:translateY(-2px);box-shadow:0 12px 32px rgba(200,222,255,.32)}
+  .ld-approve:disabled{cursor:not-allowed;opacity:.55}
+  .ld-shell.approved .ld-approve,.ld-shell.approved .ld-approve:disabled{background:rgba(37,211,102,.22);border-color:rgba(37,211,102,.7);color:#d9ffe6;opacity:1}
+  .ld-status{flex:1 1 210px;margin:0;font-size:13.5px;line-height:1.55;color:var(--ink-dim)}
+  .ld-status b{color:var(--ink-soft)}
+  .ld-foot{padding:0 30px 24px;color:var(--ink-dim);font-size:13px;line-height:1.6}
+  .ld-foot a{color:var(--ink-soft);border-bottom:1px solid var(--hair);padding:4px 0}
+  .ld-foot a:hover{color:#fff}
+  .btn .ld-live-dot{flex:none;width:8px;height:8px;border-radius:50%;background:#4ade80;
+    box-shadow:0 0 0 0 rgba(74,222,128,.55);animation:pulse-dot 2.2s ease-out infinite}
+  @media (max-width:920px){
+    .ld-grid{grid-template-columns:1fr}
+    .ld-left{border-right:0;border-bottom:1px solid var(--hair-soft)}
+  }
+  @media (max-width:560px){
+    .ld-tabs{padding:16px 16px 0}
+    .ld-tab{flex-basis:100%;min-height:52px}
+    .ld-left,.ld-right{padding:24px 20px 26px}
+    .ld-foot{padding:0 20px 22px}
+    .ld-result-top{gap:16px}
+    .ld-orb,.ld-orb svg{width:104px;height:104px}
+    .ld-moon{inset:14px}
+    .ld-score{font-size:30px}
+    .ld-orb-label{font-size:8px;letter-spacing:.11em}
+    .ld-pipe{gap:4px}
+    .ld-step{font-size:10.5px}
+    .ld-approve{width:100%}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .ld-orb .ring,.ld-bar-fill,.ld-tab,.ld-opt,.ld-approve{transition:none}
+    .btn .ld-live-dot{animation:none}
+  }
+</style>
+<script>
+(function(){
+  "use strict";
+  var shell = document.getElementById("ld-shell");
+  if (!shell) return;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var SCENARIOS = {
+    lead: {
+      inputLabel: "Incoming lead message",
+      input: "Assalamualaikum, 10 marla plot chahiye DHA mein. Budget ready hai, is week visit bhi kar sakta hoon.",
+      orbLabel: "Lead score",
+      action: "Approve: call this lead first",
+      approvedStatus: "<b>Approved by you.</b> In the real LeadPilot this lead now sits at the top of the call list, with its reasons attached. (Demo only — nothing was sent.)",
+      signals: [
+        { name: "Intent", weight: 35, options: [
+          { label: "Just browsing", value: 25, why: "Weak intent — early research stage" },
+          { label: "Comparing options", value: 62, why: "Comparing options — getting serious" },
+          { label: "Ready to buy", value: 96, why: "Ready to buy — clear buying intent" } ], start: 2 },
+        { name: "Urgency", weight: 25, options: [
+          { label: "No rush", value: 20, why: "No timeline given" },
+          { label: "This month", value: 65, why: "Wants to move this month" },
+          { label: "This week", value: 95, why: "Can visit this week — act fast" } ], start: 2 },
+        { name: "Budget signal", weight: 25, options: [
+          { label: "Not mentioned", value: 30, why: "Budget unknown — needs a question" },
+          { label: "Range given", value: 70, why: "Budget range shared" },
+          { label: "Budget ready", value: 94, why: "Budget ready — no financing wait" } ], start: 2 },
+        { name: "Property match", weight: 15, options: [
+          { label: "Vague area", value: 35, why: "Area still vague" },
+          { label: "Area named", value: 72, why: "Area named, size flexible" },
+          { label: "Exact match", value: 95, why: "Exact size and area match" } ], start: 1 }
+      ],
+      verdicts: [
+        { min: 75, title: "Call this lead first.", note: "Strong on every signal that matters. Your team calls with confidence — and can see exactly why this lead jumped the queue." },
+        { min: 50, title: "Follow up within 24 hours.", note: "Real interest, but something is missing. A short, helpful follow-up now beats a hard sell later." },
+        { min: 0, title: "Nurture — don\u2019t disturb.", note: "Too early to call. The system keeps this lead warm quietly instead of wasting your team\u2019s time." }
+      ]
+    },
+    net: {
+      inputLabel: "Network alert, 2:14 AM",
+      input: "Core switch latency rising. Three client sites affected, packet loss at 8% and climbing.",
+      orbLabel: "Fix readiness",
+      action: "Approve the proposed fix",
+      approvedStatus: "<b>Approved by you.</b> Only now would NetSphere apply the fix — the AI proposed it, a verified human released it. (Demo only — nothing was changed.)",
+      signals: [
+        { name: "Client impact", weight: 30, options: [
+          { label: "One user", value: 30, why: "Single user affected" },
+          { label: "One site", value: 65, why: "A whole site is affected" },
+          { label: "Three sites", value: 96, why: "Three client sites down — urgent" } ], start: 2 },
+        { name: "Evidence confidence", weight: 35, options: [
+          { label: "A hunch", value: 22, why: "Root cause is still a guess" },
+          { label: "Likely cause", value: 64, why: "Likely cause, some doubt remains" },
+          { label: "Proven cause", value: 95, why: "Logs prove the root cause" } ], start: 1 },
+        { name: "Risk of the fix", weight: 20, options: [
+          { label: "High risk", value: 15, why: "Fix could take more sites down" },
+          { label: "Medium risk", value: 58, why: "Fix is contained but not trivial" },
+          { label: "Low risk", value: 92, why: "Fix is narrow and well understood" } ], start: 2 },
+        { name: "Reversibility", weight: 15, options: [
+          { label: "No way back", value: 12, why: "Change cannot be undone" },
+          { label: "Slow rollback", value: 55, why: "Rollback possible, but slow" },
+          { label: "One-click rollback", value: 94, why: "One-click rollback ready" } ], start: 2 }
+      ],
+      verdicts: [
+        { min: 75, title: "Safe to propose the fix.", note: "The AI has done the investigation. The fix is ready, the evidence is shown — a human still gives the final yes." },
+        { min: 50, title: "Investigate a little more.", note: "Close, but not proven. The system gathers more evidence instead of gambling with a client\u2019s network." },
+        { min: 0, title: "Do not apply any change.", note: "Too risky or too uncertain. The system says so plainly and keeps watching — that honesty is the feature." }
+      ]
+    },
+    slot: {
+      inputLabel: "Slot request",
+      input: "Driving test slot chahiye — preferred centre, morning time, agle 14 din ke andar koi bhi date chalegi.",
+      orbLabel: "Match strength",
+      action: "Approve: book it when found",
+      approvedStatus: "<b>Approved by you.</b> SlotFinder may now book the first matching slot the moment it appears — and reports back instantly. (Demo only — nothing was booked.)",
+      signals: [
+        { name: "Centre preference", weight: 30, options: [
+          { label: "Any centre", value: 45, why: "Any centre works — wide net" },
+          { label: "Two centres", value: 74, why: "Two acceptable centres" },
+          { label: "Preferred centre", value: 95, why: "Preferred centre has openings" } ], start: 2 },
+        { name: "Time fit", weight: 25, options: [
+          { label: "Wrong time", value: 25, why: "Only late-evening slots appear" },
+          { label: "Acceptable", value: 66, why: "Afternoon slot — workable" },
+          { label: "Morning, as asked", value: 96, why: "Morning slot, exactly as requested" } ], start: 1 },
+        { name: "Date window", weight: 25, options: [
+          { label: "Too far out", value: 30, why: "Next opening is beyond 14 days" },
+          { label: "Within window", value: 72, why: "Inside the 14-day window" },
+          { label: "This week", value: 95, why: "Opening this week" } ], start: 1 },
+        { name: "Booking readiness", weight: 20, options: [
+          { label: "Details missing", value: 18, why: "Booking details incomplete" },
+          { label: "Mostly ready", value: 62, why: "One detail still to confirm" },
+          { label: "All details ready", value: 96, why: "Every detail ready to submit" } ], start: 2 }
+      ],
+      verdicts: [
+        { min: 75, title: "Book it the moment it appears.", note: "A strong match on centre, time and date. With your approval, the watcher books instantly — slots like this vanish in seconds." },
+        { min: 50, title: "Keep watching closely.", note: "Close to what was asked. The watcher stays on it and alerts you the moment a better slot opens." },
+        { min: 0, title: "Widen the preferences.", note: "This combination rarely opens up. The system suggests widening the centre or date range instead of silently failing." }
+      ]
+    }
+  };
+
+  var current = "lead";
+  var picks = {};
+  var approved = false;
+  var shownScore = 0;
+  var scoreAnim = null;
+  var pipeTimers = [];
+
+  var el = {
+    inputLabel: document.getElementById("ld-input-label"),
+    input: document.getElementById("ld-input"),
+    controls: document.getElementById("ld-controls"),
+    orbLabel: document.getElementById("ld-orb-label"),
+    score: document.getElementById("ld-score"),
+    ring: document.getElementById("ld-ring"),
+    verdict: document.getElementById("ld-verdict"),
+    verdictNote: document.getElementById("ld-verdict-note"),
+    bars: document.getElementById("ld-bars"),
+    approve: document.getElementById("ld-approve"),
+    status: document.getElementById("ld-status"),
+    steps: Array.prototype.slice.call(shell.querySelectorAll(".ld-step")),
+    tabs: Array.prototype.slice.call(shell.querySelectorAll(".ld-tab"))
+  };
+  var RING = 339.3;
+
+  function scenario(){ return SCENARIOS[current]; }
+
+  function compute(){
+    var sc = scenario(), total = 0, parts = [];
+    sc.signals.forEach(function(sig, i){
+      var opt = sig.options[picks[current][i]];
+      var pts = opt.value * sig.weight / 100;
+      total += pts;
+      parts.push({ name: sig.name, why: opt.why, pts: pts, max: sig.weight, value: opt.value });
+    });
+    return { score: Math.round(total), parts: parts };
+  }
+
+  function verdictFor(score){
+    var vs = scenario().verdicts;
+    for (var i = 0; i < vs.length; i++) if (score >= vs[i].min) return vs[i];
+    return vs[vs.length - 1];
+  }
+
+  function animateScore(to){
+    if (scoreAnim) cancelAnimationFrame(scoreAnim);
+    if (reduced){ shownScore = to; el.score.textContent = to; return; }
+    var from = shownScore, start = null;
+    function frame(t){
+      if (!start) start = t;
+      var p = Math.min(1, (t - start) / 750);
+      var eased = 1 - Math.pow(1 - p, 3);
+      shownScore = Math.round(from + (to - from) * eased);
+      el.score.textContent = shownScore;
+      if (p < 1) scoreAnim = requestAnimationFrame(frame);
+    }
+    scoreAnim = requestAnimationFrame(frame);
+  }
+
+  function lightPipeline(upto, doneLast){
+    pipeTimers.forEach(clearTimeout); pipeTimers = [];
+    el.steps.forEach(function(step, i){
+      step.classList.remove("on", "done");
+      var apply = function(){
+        if (i < upto) step.classList.add("on");
+        if (doneLast && i === 3){ step.classList.remove("on"); step.classList.add("done"); }
+      };
+      if (reduced || doneLast || i === 0) apply();
+      else pipeTimers.push(setTimeout(apply, i * 260));
+    });
+  }
+
+  function render(keepApproval){
+    var sc = scenario();
+    if (!keepApproval) approved = false;
+    shell.classList.toggle("approved", approved);
+
+    el.inputLabel.textContent = sc.inputLabel;
+    el.input.textContent = sc.input;
+    el.orbLabel.textContent = sc.orbLabel;
+
+    /* controls */
+    el.controls.innerHTML = "";
+    sc.signals.forEach(function(sig, i){
+      var group = document.createElement("div");
+      group.className = "ld-group";
+      var picked = sig.options[picks[current][i]];
+      group.innerHTML =
+        '<div class="ld-group-label"><span>' + sig.name + '</span><output>' + picked.why + "</output></div>" +
+        '<div class="ld-opts" role="group" aria-label="' + sig.name + '"></div>';
+      var opts = group.querySelector(".ld-opts");
+      sig.options.forEach(function(opt, j){
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "ld-opt";
+        btn.textContent = opt.label;
+        btn.setAttribute("aria-pressed", j === picks[current][i] ? "true" : "false");
+        btn.addEventListener("click", function(){
+          if (picks[current][i] === j) return;
+          picks[current][i] = j;
+          render(false);
+        });
+        opts.appendChild(btn);
+      });
+      el.controls.appendChild(group);
+    });
+
+    /* result */
+    var res = compute();
+    var verdict = verdictFor(res.score);
+    animateScore(res.score);
+    el.ring.style.strokeDashoffset = String(RING * (1 - res.score / 100));
+    el.verdict.textContent = verdict.title;
+    el.verdictNote.textContent = verdict.note;
+
+    var topIdx = 0;
+    res.parts.forEach(function(part, i){ if (part.pts > res.parts[topIdx].pts) topIdx = i; });
+    el.bars.innerHTML = "";
+    res.parts.forEach(function(part, i){
+      var row = document.createElement("div");
+      row.className = "ld-bar-row" + (i === topIdx ? " top" : "");
+      row.innerHTML =
+        '<span class="ld-bar-name">' + part.name + (i === topIdx ? " — strongest signal" : "") + "</span>" +
+        '<span class="ld-bar-pts">+' + part.pts.toFixed(1) + " of " + part.max + "</span>" +
+        '<span class="ld-bar-track"><span class="ld-bar-fill" style="display:block"></span></span>';
+      el.bars.appendChild(row);
+      var fill = row.querySelector(".ld-bar-fill");
+      var w = part.value + "%";
+      if (reduced || keepApproval) fill.style.width = w;
+      else requestAnimationFrame(function(){ requestAnimationFrame(function(){ fill.style.width = w; }); });
+    });
+
+    /* approval gate */
+    if (approved){
+      el.approve.disabled = true;
+      el.approve.textContent = "Approved \u2713";
+      el.status.innerHTML = sc.approvedStatus;
+      lightPipeline(3, true);
+    } else if (res.score < 50){
+      el.approve.disabled = true;
+      el.approve.textContent = "Approval locked — score too low";
+      el.status.innerHTML = "<b>The gate stays shut.</b> Below 50, the system will not act even if asked. Raise the signals above and watch it unlock.";
+      lightPipeline(2, false);
+    } else {
+      el.approve.disabled = false;
+      el.approve.textContent = sc.action;
+      el.status.innerHTML = res.score >= 75
+        ? "<b>Waiting on you.</b> The system is confident, but it still does nothing until a human says go."
+        : "<b>Waiting on you.</b> Workable, not perfect — the final call is yours, with the reasons in front of you.";
+      lightPipeline(2, false);
+    }
+  }
+
+  el.approve.addEventListener("click", function(){
+    if (el.approve.disabled) return;
+    approved = true;
+    render(true);
+  });
+
+  el.tabs.forEach(function(tab){
+    tab.addEventListener("click", function(){
+      if (current === tab.getAttribute("data-ld")) return;
+      current = tab.getAttribute("data-ld");
+      el.tabs.forEach(function(t){ t.setAttribute("aria-selected", t === tab ? "true" : "false"); });
+      render(false);
+    });
+  });
+
+  Object.keys(SCENARIOS).forEach(function(key){
+    picks[key] = SCENARIOS[key].signals.map(function(sig){ return sig.start; });
+  });
+  render(false);
 })();
 </script>
 </body>
