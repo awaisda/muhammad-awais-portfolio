@@ -70,20 +70,18 @@ tr.hl td{color:var(--ink);background:rgba(224,120,106,.08)}
 <p class="kicker">Blog · Vision-language agents</p>
 <h1>Vision-Language Agent Memory: I Built One and Simple History Beat It</h1>
 <p class="byline">By <b>Awais Niaz</b> · <time datetime="2026-12-30">30 Dec 2026</time></p>
-<p class="lead">I recorded two identical mugs and asked my system which was which.</p>
-<p>It could not tell me. Not reliably, anyway.</p>
-<p>That one failure is the honest summary of <a href="../../#work">LockOn Memory</a>, the small project I built beside my research paper on memory for vision-language agents. I wanted an agent that does not just look at what is in front of it right now. I wanted it to remember what it saw a moment ago, and to show its working when it answered.</p>
-<h2>The problem I kept coming back to</h2>
-<p>A vision-language agent can look very capable in a short demo. Give it a longer task and a different question shows up: what does it still know from earlier, and what has it quietly forgotten?</p>
-<p>Most demos do not answer that. They show the good run. I wanted a test where forgetting would be visible, and where a wrong answer could be traced back to something specific instead of a shrug.</p>
-<h2>What I built</h2>
-<p>LockOn Memory is a small, checkable memory. That word, checkable, was the whole point.</p>
-<p>Before anything is written into memory, it is verified. Every entry keeps its evidence with it, so you can see why the system believes what it believes. If a new observation contradicts an old one, that contradiction is recorded instead of being smoothed over. And when the system does not have enough to answer, it is allowed to say the most useful sentence in this whole project: I don't know.</p>
-<p>The camera side is only an input adapter. It feeds observations in. It is not the interesting part, and I am not going to pretend otherwise. This is not a trained model. It is not a robot. It does not act on the world. It remembers, it answers questions about what it saw, and it can be checked.</p>
-<h2>How I tested it</h2>
-<p>I froze the test protocol before running the counted clips, so I could not quietly move the goalposts after seeing the results. Then I recorded 40 clips in four types, 10 of each: moved, returned, removed, and twins. After every clip, the system had to answer 9 questions. That gave me 360 questions in total.</p>
-<p>I did not only test my own memory design. I ran the same questions against simpler options too, because a number on its own means very little. What does the full memory score? What if you keep a plain history of observations and skip the memory structure altogether? What if the system only sees the current frame? And the uncomfortable one: what if it guesses without seeing anything at all?</p>
-<h2>The result I did not want, and kept anyway</h2>
+<p class="lead">Two mugs. Same colour, same shape. I moved one of them while the camera was running, then asked my system which was which.</p>
+<p>It guessed. Sometimes it got it right. Sometimes it got it wrong and still answered like nothing was wrong, and honestly that second part stayed with me longer than the mistake itself.</p>
+<p>That is basically where <a href="../../#work">LockOn Memory</a> came from. I was already working on a research paper about memory for vision-language agents, and I kept hitting the same gap between what I was writing and what I could actually show. A paper can say an agent should remember. I wanted to sit in front of something, move an object, ask a question, and watch it either remember or fail right there in front of me.</p>
+<h2>Why I built it at all</h2>
+<p>Short demos are kind to agents. Everything is on screen, the task ends before anything has a chance to be forgotten, and the one good run is the run you show people. I have seen enough of those. What I wanted to know was uglier and simpler: after things have been moving around for a while, what does the system still know, and when it answers wrong, can I point at the exact place where it went wrong?</p>
+<p>So the memory I built is small on purpose. Nothing gets stored until it has been checked. Every entry keeps the evidence it came from, so if the system says the mug is on the left, I can open it up and see why it thinks that. When a new observation disagrees with an old one, I do not let it quietly overwrite the past. The disagreement gets written down too. And if there is not enough to answer, the system is allowed to say "I don't know", which turned out to be one of my favourite features, because a system that admits that is easier to trust than one that fills every silence with a guess.</p>
+<p>The camera is just how observations get in. I should say this clearly before the numbers: there is no trained model here, and there is no robot. Nothing picks anything up. It watches, it writes things down, it answers questions, and I can check its working. That is the whole thing.</p>
+<h2>40 clips, 360 questions</h2>
+<p>Before I recorded the clips that would count, I froze the test protocol. I did that because I know myself. If the results had come out badly and the rules were still soft, I would have found a reason to adjust them, and then the numbers would have meant nothing.</p>
+<p>Then I recorded 40 clips. Four kinds, 10 of each: something moved, something came back, something was removed, and the twins, where two objects look the same. After each clip the system had to answer 9 questions, so 360 questions in total, and I ran those same 360 questions four different ways. Once with the full memory. Once with nothing but a plain history of observations, no memory structure at all. Once with only the current frame, so no past whatsoever. And once blind, no observation, just guessing.</p>
+<p>That last one felt silly to include. It was not.</p>
+<h2>The table I did not enjoy reading</h2>
 <div class="table-wrap"><table>
 <thead><tr><th scope="col">Condition</th><th scope="col" class="num">Correct</th><th scope="col" class="num">Accuracy</th></tr></thead>
 <tbody>
@@ -93,20 +91,18 @@ tr.hl td{color:var(--ink);background:rgba(224,120,106,.08)}
 <tr><td>Blind guess, no observation</td><td class="num">221/360</td><td class="num">61.4%</td></tr>
 </tbody>
 </table></div>
-<p>Read that table the way I had to. My full memory, the thing I designed and built, scored 75.6%. Plain observation history scored 76.4%. My memory did not beat the simple option. It came close, and close is not the same as better.</p>
-<p>The other rows matter too. With only the current frame, the score fell to 53.1%, so remembering something clearly helps. But a blind guess, with no observation at all, still reached 61.4%. That tells me some of my questions could be answered by guessing the common case, and any honest reading of these numbers has to carry that warning with it.</p>
-<h2>Where it broke: two identical mugs</h2>
-<p>The twins clips were the worst of it. Two objects that look the same, and the system has to keep track of which one is which as things move. On those questions the full memory got 32/90.</p>
-<p>That is the part I keep thinking about. Colour and position can carry you a long way when objects look different. When they do not, identity becomes the real problem. A memory that cannot tell two identical mugs apart is not remembering the objects. It is remembering a description, and hoping.</p>
-<p>I would rather know that now, from my own test, than find it out later from somebody else's.</p>
-<h2>What this is not</h2>
-<p>LockOn Memory is a companion to my <a href="../../#writing">research paper on memory for vision-language agents</a>. That paper is at version 24, still in preparation, and it has not been submitted yet. I am saying that plainly here for the same reason I kept the losing number in the table.</p>
-<p>This project is not evidence that my memory design is better than other approaches. The test says the opposite, at least against plain history. It is not a trained model, not a robot, and not a finished agent. The repository is private for now, so there is no public code link in this post and no clip footage either. What I can show you is the method, the numbers, and where it failed.</p>
-<h2>What I learned</h2>
-<p>I started this wanting a smarter memory. I ended it respecting a dumber baseline.</p>
-<p>Plain history is hard to beat when the history is short and the questions are kind. A structured memory has to earn its place against that baseline, on the same clips and the same questions, or it is decoration. Mine has not earned it yet.</p>
-<p>The twins result gave me the next real question, though. Identity, not storage. How does a system keep hold of which object is which when the objects refuse to look different? That is a better question than the one I started with, and I only got to it because the test was allowed to embarrass the design.</p>
-<p>If you build agents that remember, how do you test whether the memory is actually helping, and not just along for the ride?</p>
+<p>There it is. My full memory got 272 out of 360, which is 75.6%. Plain history got 275 out of 360. 76.4%. Three questions. That is the whole gap, and it is on the wrong side.</p>
+<p>I stared at that for a while, because my first instinct was to explain it away. Maybe the questions were too easy. Maybe the clips were too short. Both of those might even be true, but they do not change what the test said, and I had frozen the protocol precisely so I could not talk my way out of a result like this.</p>
+<p>The rest of the table taught me things too. Current frame only dropped to 191 out of 360, 53.1%, so remembering something, anything, clearly helps. But blind guessing reached 221 out of 360, 61.4%, with no observation at all. That one stings in a different way. It means a good chunk of my questions could be answered by picking the common case, so my 75.6% is not as far above guessing as I would like it to be. Anyone reading these numbers should know that, so I am writing it here instead of leaving it out.</p>
+<h2>Two mugs again</h2>
+<p>The twins clips were where it really fell apart. Two objects that look identical, moving around, and the system has to keep hold of which one is which. On those questions the full memory scored 32 out of 90.</p>
+<p>Think about why. If one mug is red and the other is blue, colour does most of the work for you. Position helps too. Take those away and the system is left holding a description, something like "a mug, near the middle", and there are two things in the world that fit that description. It was not remembering two mugs. It was remembering one description and hoping it still pointed at the right mug.</p>
+<p>I would rather find that out from my own 40 clips than from someone else reading my paper and asking the obvious question.</p>
+<h2>So what do I actually have?</h2>
+<p>Not a finished agent, that is for sure. LockOn Memory sits next to my <a href="../../#writing">research paper on memory for vision-language agents</a>. The paper is at version 24, still in preparation, and I have not submitted it anywhere. The repository for this project is private for now, so there is no code link in this post and no clip footage either. What I can put in front of you is the method, the numbers, and the place where it broke.</p>
+<p>And the numbers say my design has not beaten the simple option yet. Plain history is hard to beat when the history is short and the questions are not cruel, and a structured memory like mine has to earn its place against that baseline on the same clips, or it is just decoration with extra steps. Mine has not earned it. Yet, anyway. I am keeping that word.</p>
+<p>What I got out of this is a better question than the one I started with. I started asking how an agent should store what it sees. The twins pushed me somewhere else: how does it keep hold of which object is which when the objects refuse to look different? Storage was never the hard part. Identity is.</p>
+<p>If you are building agents that remember things, I would genuinely like to know how you test yours. Not whether the answers sound good. Whether the memory is actually doing anything, or just sitting there while a plain history quietly does the work.</p>
 </article>
 <footer class="foot">
 <p><a href="../../#work">LockOn Memory project</a><a href="../../#writing">Research paper</a><a href="../../#contact">Contact Awais Niaz</a></p>
