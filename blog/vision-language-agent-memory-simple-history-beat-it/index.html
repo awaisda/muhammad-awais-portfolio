@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Vision-Language Agent Memory: I Built One and Simple History Beat It | Awais Niaz</title>
+<meta name="description" content="I tested a small, checkable memory for vision-language agents on 40 clips and 360 questions. It scored 75.6%. Plain observation history scored 76.4%. Here is what that taught me." />
+<meta name="author" content="Awais Niaz" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+<link rel="canonical" href="https://awaisda.github.io/muhammad-awais-portfolio/blog/vision-language-agent-memory-simple-history-beat-it/" />
+<meta name="theme-color" content="#060d18" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Awais Niaz Portfolio" />
+<meta property="og:title" content="Vision-Language Agent Memory: I Built One and Simple History Beat It" />
+<meta property="og:description" content="I tested a small, checkable memory for vision-language agents on 40 clips and 360 questions. It scored 75.6%. Plain observation history scored 76.4%. Here is what that taught me." />
+<meta property="og:url" content="https://awaisda.github.io/muhammad-awais-portfolio/blog/vision-language-agent-memory-simple-history-beat-it/" />
+<meta property="og:locale" content="en_PK" />
+<meta property="article:author" content="Awais Niaz" />
+<meta property="article:published_time" content="2026-12-30" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Vision-Language Agent Memory: I Built One and Simple History Beat It" />
+<meta name="twitter:description" content="I tested a small, checkable memory for vision-language agents on 40 clips and 360 questions. It scored 75.6%. Plain observation history scored 76.4%." />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"Vision-Language Agent Memory: I Built One and Simple History Beat It","description":"I tested a small, checkable memory for vision-language agents on 40 clips and 360 questions. It scored 75.6%. Plain observation history scored 76.4%. Here is what that taught me.","author":{"@type":"Person","name":"Awais Niaz","url":"https://awaisda.github.io/muhammad-awais-portfolio/"},"publisher":{"@type":"Person","name":"Awais Niaz"},"datePublished":"2026-12-30","dateModified":"2026-12-30","mainEntityOfPage":"https://awaisda.github.io/muhammad-awais-portfolio/blog/vision-language-agent-memory-simple-history-beat-it/"}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#060d18;--ink:#e8eef7;--ink-soft:#b9c7dc;--ink-dim:#7e90ab;--accent:#e0786a;--moon:#f4f1e6;--hair:rgba(158,186,226,.16)}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#040a14 0%,#071120 42%,#0a1a30 74%,var(--bg) 100%);color:var(--ink);font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--moon);text-decoration:underline;text-decoration-color:rgba(224,120,106,.65);text-underline-offset:3px}
+a:hover{color:#fff}
+.wrap{max-width:760px;margin:0 auto;padding:28px 22px 72px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:6px 0 34px;font-size:14px}
+.top .brand{text-decoration:none;color:var(--ink);font-weight:600;letter-spacing:.02em}
+.top nav a{color:var(--ink-soft);text-decoration:none;margin-left:18px}
+.top nav a:hover{color:#fff}
+.moon{width:15px;height:15px;border-radius:50%;background:var(--moon);display:inline-block;vertical-align:-2px;margin-right:9px;box-shadow:6px 0 0 0 var(--bg) inset}
+.kicker{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+h1{font-size:clamp(30px,5.4vw,46px);line-height:1.22;font-weight:300;margin:0 0 18px;color:#f2f6fc}
+.byline{color:var(--ink-dim);font-size:14.5px;margin:0 0 34px;padding-bottom:22px;border-bottom:1px solid var(--hair)}
+.byline b{color:var(--ink-soft);font-weight:600}
+h2{font-size:clamp(21px,3.4vw,27px);font-weight:400;line-height:1.35;color:#f2f6fc;margin:42px 0 14px}
+p{margin:0 0 18px;color:var(--ink-soft);font-size:17px}
+p.lead{color:var(--ink);font-size:18.5px}
+.table-wrap{overflow-x:auto;margin:24px 0;border:1px solid var(--hair);border-radius:16px;background:rgba(13,26,46,.55)}
+table{width:100%;border-collapse:collapse;min-width:430px;font-size:15.5px}
+th,td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--hair);color:var(--ink-soft)}
+th{color:#f2f6fc;font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;white-space:nowrap}
+tr.hl td{color:var(--ink);background:rgba(224,120,106,.08)}
+.foot{margin-top:52px;padding-top:24px;border-top:1px solid var(--hair);color:var(--ink-dim);font-size:15px}
+.foot a{margin-right:18px}
+@media(max-width:560px){p{font-size:16.5px}.top nav a{margin-left:12px}th,td{padding:11px 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="../../"><span class="moon" aria-hidden="true"></span>Awais Niaz</a>
+<nav aria-label="Site"><a href="../../#work">Work</a><a href="../../#writing">Writing</a><a href="../../#contact">Contact</a></nav>
+</header>
+<main>
+<article>
+<p class="kicker">Blog · Vision-language agents</p>
+<h1>Vision-Language Agent Memory: I Built One and Simple History Beat It</h1>
+<p class="byline">By <b>Awais Niaz</b> · <time datetime="2026-12-30">30 Dec 2026</time></p>
+<p class="lead">I recorded two identical mugs and asked my system which was which.</p>
+<p>It could not tell me. Not reliably, anyway.</p>
+<p>That one failure is the honest summary of <a href="../../#work">LockOn Memory</a>, the small project I built beside my research paper on memory for vision-language agents. I wanted an agent that does not just look at what is in front of it right now. I wanted it to remember what it saw a moment ago, and to show its working when it answered.</p>
+<h2>The problem I kept coming back to</h2>
+<p>A vision-language agent can look very capable in a short demo. Give it a longer task and a different question shows up: what does it still know from earlier, and what has it quietly forgotten?</p>
+<p>Most demos do not answer that. They show the good run. I wanted a test where forgetting would be visible, and where a wrong answer could be traced back to something specific instead of a shrug.</p>
+<h2>What I built</h2>
+<p>LockOn Memory is a small, checkable memory. That word, checkable, was the whole point.</p>
+<p>Before anything is written into memory, it is verified. Every entry keeps its evidence with it, so you can see why the system believes what it believes. If a new observation contradicts an old one, that contradiction is recorded instead of being smoothed over. And when the system does not have enough to answer, it is allowed to say the most useful sentence in this whole project: I don't know.</p>
+<p>The camera side is only an input adapter. It feeds observations in. It is not the interesting part, and I am not going to pretend otherwise. This is not a trained model. It is not a robot. It does not act on the world. It remembers, it answers questions about what it saw, and it can be checked.</p>
+<h2>How I tested it</h2>
+<p>I froze the test protocol before running the counted clips, so I could not quietly move the goalposts after seeing the results. Then I recorded 40 clips in four types, 10 of each: moved, returned, removed, and twins. After every clip, the system had to answer 9 questions. That gave me 360 questions in total.</p>
+<p>I did not only test my own memory design. I ran the same questions against simpler options too, because a number on its own means very little. What does the full memory score? What if you keep a plain history of observations and skip the memory structure altogether? What if the system only sees the current frame? And the uncomfortable one: what if it guesses without seeing anything at all?</p>
+<h2>The result I did not want, and kept anyway</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Condition</th><th scope="col" class="num">Correct</th><th scope="col" class="num">Accuracy</th></tr></thead>
+<tbody>
+<tr class="hl"><td>Full memory</td><td class="num">272/360</td><td class="num">75.6%</td></tr>
+<tr class="hl"><td>Plain observation history</td><td class="num">275/360</td><td class="num">76.4%</td></tr>
+<tr><td>Current frame only</td><td class="num">191/360</td><td class="num">53.1%</td></tr>
+<tr><td>Blind guess, no observation</td><td class="num">221/360</td><td class="num">61.4%</td></tr>
+</tbody>
+</table></div>
+<p>Read that table the way I had to. My full memory, the thing I designed and built, scored 75.6%. Plain observation history scored 76.4%. My memory did not beat the simple option. It came close, and close is not the same as better.</p>
+<p>The other rows matter too. With only the current frame, the score fell to 53.1%, so remembering something clearly helps. But a blind guess, with no observation at all, still reached 61.4%. That tells me some of my questions could be answered by guessing the common case, and any honest reading of these numbers has to carry that warning with it.</p>
+<h2>Where it broke: two identical mugs</h2>
+<p>The twins clips were the worst of it. Two objects that look the same, and the system has to keep track of which one is which as things move. On those questions the full memory got 32/90.</p>
+<p>That is the part I keep thinking about. Colour and position can carry you a long way when objects look different. When they do not, identity becomes the real problem. A memory that cannot tell two identical mugs apart is not remembering the objects. It is remembering a description, and hoping.</p>
+<p>I would rather know that now, from my own test, than find it out later from somebody else's.</p>
+<h2>What this is not</h2>
+<p>LockOn Memory is a companion to my <a href="../../#writing">research paper on memory for vision-language agents</a>. That paper is at version 24, still in preparation, and it has not been submitted yet. I am saying that plainly here for the same reason I kept the losing number in the table.</p>
+<p>This project is not evidence that my memory design is better than other approaches. The test says the opposite, at least against plain history. It is not a trained model, not a robot, and not a finished agent. The repository is private for now, so there is no public code link in this post and no clip footage either. What I can show you is the method, the numbers, and where it failed.</p>
+<h2>What I learned</h2>
+<p>I started this wanting a smarter memory. I ended it respecting a dumber baseline.</p>
+<p>Plain history is hard to beat when the history is short and the questions are kind. A structured memory has to earn its place against that baseline, on the same clips and the same questions, or it is decoration. Mine has not earned it yet.</p>
+<p>The twins result gave me the next real question, though. Identity, not storage. How does a system keep hold of which object is which when the objects refuse to look different? That is a better question than the one I started with, and I only got to it because the test was allowed to embarrass the design.</p>
+<p>If you build agents that remember, how do you test whether the memory is actually helping, and not just along for the ride?</p>
+</article>
+<footer class="foot">
+<p><a href="../../#work">LockOn Memory project</a><a href="../../#writing">Research paper</a><a href="../../#contact">Contact Awais Niaz</a></p>
+</footer>
+</main>
+</div>
+</body>
+</html>

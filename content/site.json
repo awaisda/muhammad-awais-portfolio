@@ -373,5 +373,12 @@
   "contact_heading": "Let's build something that works for your business.",
   "contact_note": "I am open to AI/ML and AI automation roles in Lahore, on-site or hybrid , and to client projects in AI systems, automation and websites. Tell me what is slow, manual or unclear in your business — I will reply with a clear, honest way to fix it.",
   "research_papers": [],
-  "blog_posts": []
+  "blog_posts": [
+    {
+      "title": "Vision-Language Agent Memory: I Built One and Simple History Beat It",
+      "date": "30 Dec 2026",
+      "body": "I tested a small, checkable memory for vision-language agents on 40 clips and 360 questions. It scored 75.6%. Plain observation history scored 76.4%. Here is what that taught me.",
+      "link": "blog/vision-language-agent-memory-simple-history-beat-it/"
+    }
+  ]
 }
