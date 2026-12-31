@@ -5349,5 +5349,127 @@ p,li{line-height:1.8}
   .work-grid .project{width:100%}
 }
 </style>
+
+<style id="v54-readability-testing">
+/* v54: readability / UX / frontend / design test pass + compact
+   "Choose a system to try" section. Small labels raised, tap targets
+   40px+, anchor offset clears the fixed header, long words cannot push
+   the page sideways, pipeline strip removed, demo width capped and
+   tightened, phones show the three systems in one row. */
+::selection{background:rgba(150,190,255,.4);color:#fff}
+section{scroll-margin-top:78px}
+p,h1,h2,h3,li{overflow-wrap:break-word}
+nav a{min-height:44px}
+.dots-btn{width:44px;height:44px}
+.mini-btn{min-height:42px}
+#work .project .mini-btn{min-height:40px}
+.cert-issuer{font-size:12.5px;letter-spacing:.08em}
+.portrait-tag{font-size:12px}
+.paper-preview-badge{font-size:12.5px}
+.play-hint{font-size:13px}
+#contact .cb-text strong,#contact .contact-btn.chosen .cb-text strong{font-size:13px}
+.story.reveal{opacity:1}
+.story button.tap-hint{background:none;border:0;font-family:inherit;cursor:pointer;
+  min-height:40px;padding:6px 2px;text-align:left;color:inherit}
+.story button.tap-hint:focus-visible{outline:2px solid var(--glow);outline-offset:3px;border-radius:6px}
+
+/* compact live demo */
+#live-demo{max-width:1240px;margin-left:auto;margin-right:auto;padding-top:clamp(44px,6vh,64px);padding-bottom:clamp(44px,6vh,64px)}
+#live-demo .sec-head{margin-bottom:26px}
+#live-demo h2{font-size:clamp(30px,3.6vw,44px)}
+#live-demo .sec-sub{margin-top:10px;font-size:16.5px;line-height:1.65;max-width:64ch}
+#live-demo .sec-rule{margin-top:16px}
+.ld-shell{border-radius:22px}
+.ld-pipe{display:none!important}
+.ld-step-head{font-size:15.5px;gap:9px}
+.ld-step-head .ld-step-num{font-size:11px;letter-spacing:.1em;padding:3px 10px}
+.ld-shell > .ld-step-head{padding:16px 20px 0}
+.ld-shell > .ld-step-help{padding:6px 20px 0}
+.ld-step-help{font-size:14.5px;line-height:1.6}
+.ld-tabs{padding:10px 20px 0;gap:8px;flex-wrap:nowrap}
+.ld-tab{flex:1 1 0;min-height:52px;padding:9px 14px;border-radius:14px}
+.ld-tab b{font-size:15.5px}
+.ld-tab span{margin-top:2px;font-size:12.5px;line-height:1.4}
+.ld-tab[aria-selected="true"]{background:rgba(232,238,247,.96);border-color:transparent;color:#33465f;box-shadow:0 10px 26px rgba(160,195,245,.2)}
+.ld-tab[aria-selected="true"] b{color:#0a1526}
+.ld-tab[aria-selected="true"] span{color:#3d526e}
+.ld-left,.ld-right{padding:20px 22px 22px}
+.ld-left .ld-step-head,.ld-right .ld-step-head{margin-bottom:10px}
+.ld-kicker{font-size:11.5px;letter-spacing:.12em}
+.ld-input{margin-top:8px;padding:12px 16px;border-radius:14px;font-size:16px;line-height:1.6}
+.ld-group{margin-top:16px}
+.ld-group-label > span{font-size:15px}
+.ld-opts{margin-top:8px;gap:7px}
+.ld-opt{min-height:42px;padding:7px 14px;font-size:14px}
+.ld-why{margin-top:7px;font-size:13.5px;line-height:1.5}
+.ld-result-top{gap:16px;align-items:center}
+.ld-orb,.ld-orb svg{width:104px;height:104px}
+.ld-moon{inset:13px}
+.ld-score{font-size:30px}
+.ld-orb-label{font-size:10px;max-width:72px}
+.ld-verdict{font-size:clamp(20px,2vw,24px);line-height:1.32}
+.ld-verdict-note{margin-top:7px;font-size:15px;line-height:1.6}
+.ld-why-head{margin-top:18px;font-size:16px}
+.ld-bars{margin-top:12px;gap:10px}
+.ld-bar-name{font-size:13.5px}
+.ld-bar-pts{font-size:12.5px}
+.ld-step4{margin-top:18px}
+.ld-approve-row{padding-top:12px;gap:12px}
+.ld-approve{min-height:46px;padding:10px 22px;font-size:14.5px}
+.ld-status{font-size:14px;line-height:1.6}
+.ld-foot{padding:0 22px 18px;font-size:13.5px;line-height:1.6}
+@media (max-width:640px){
+  #live-demo{padding-top:40px;padding-bottom:40px}
+  #live-demo .sec-head{margin-bottom:20px}
+  #live-demo .sec-sub{font-size:15.5px}
+  .ld-shell > .ld-step-head{padding:14px 14px 0}
+  .ld-shell > .ld-step-help{padding:6px 14px 0}
+  .ld-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:10px 14px 0;gap:7px}
+  .ld-tab{min-height:48px;padding:8px 8px;text-align:center}
+  .ld-tab b{font-size:14.5px;line-height:1.25}
+  .ld-tab span{display:none}
+  .ld-left,.ld-right{padding:16px 16px 18px}
+  .ld-input{font-size:15.5px;padding:11px 14px}
+  .ld-group{margin-top:14px}
+  .ld-result-top{flex-direction:row;gap:14px}
+  .ld-orb,.ld-orb svg{width:92px;height:92px}
+  .ld-moon{inset:12px}
+  .ld-score{font-size:27px}
+  .ld-orb-label{font-size:9.5px;max-width:64px}
+  .ld-verdict{font-size:20px}
+  .ld-verdict-note{font-size:14.5px}
+  .ld-approve{width:100%}
+  .ld-foot{padding:0 16px 16px}
+  .portrait-tag{font-size:11.5px}
+  #contact .cb-text strong,#contact .contact-btn.chosen .cb-text strong{font-size:12.5px}
+}
+@media (max-width:380px){
+  .ld-tab b{font-size:13.5px}
+}
+</style>
+<script>
+/* v54: story cards open by keyboard too — the tap hint becomes a real
+   button with aria-expanded; card click behaviour is unchanged. */
+(function(){
+  document.querySelectorAll(".story").forEach(function(card){
+    var hint = card.querySelector(".tap-hint");
+    if (!hint || hint.tagName === "BUTTON") return;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = hint.className;
+    btn.innerHTML = hint.innerHTML;
+    btn.setAttribute("aria-expanded", card.classList.contains("open") ? "true" : "false");
+    hint.parentNode.replaceChild(btn, hint);
+    btn.addEventListener("click", function(e){
+      e.stopPropagation();
+      var open = card.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    card.addEventListener("click", function(){
+      btn.setAttribute("aria-expanded", card.classList.contains("open") ? "true" : "false");
+    });
+  });
+})();
+</script>
 </body>
 </html>
