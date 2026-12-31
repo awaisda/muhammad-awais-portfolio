@@ -5334,5 +5334,20 @@ var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   render(false);
 })();
 </script>
+
+<style id="v53-readability">
+/* v53 readability: brighter, bolder, larger text; clearer cards; mobile work cards full width */
+:root{--ink:#f2f6fc;--ink-soft:#d6e1f0;--ink-dim:#aebfd8;--hair:rgba(170,200,240,.28);--hair-soft:rgba(170,200,240,.18)}
+body{font-weight:400;font-size:17px;line-height:1.75}
+p,li{line-height:1.8}
+.card,.project,.blog-card,.paper-card{background:linear-gradient(165deg,rgba(24,44,74,.88),rgba(10,22,40,.92));border-color:rgba(170,205,255,.28)}
+.card p,.project p,.blog-card p,.paper-card p{color:var(--ink-soft);font-size:16px}
+.work-note{color:var(--ink-soft);font-size:15.5px}
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .work-grid{grid-template-columns:1fr!important}
+  .work-grid .project{width:100%}
+}
+</style>
 </body>
 </html>
