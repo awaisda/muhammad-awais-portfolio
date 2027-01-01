@@ -212,9 +212,23 @@
     }
   ],
   "field_chips": "LeadPilot, RSA — Retail Sales App, E-commerce automation, Shopping automation, Client automation projects, NetSphere AI, SlotFinder",
-  "work_heading": "Selected work",
-  "work_sub": "Real systems, each built around one promise: the work gets done, and you can see how. Filter by the kind of system you need.",
+  "work_heading": "Real field work",
+  "work_sub": "Projects from real field experience — real systems, each built around one promise: the work gets done, and you can see how. Filter by the kind of system you need.",
   "work_cards": [
+    {
+      "title": "Driving Test Booking Automation",
+      "tag": "Real field work · Client automation",
+      "category": [
+        "automation"
+      ],
+      "demo_label": "Live field demo",
+      "body": "Real client field work, recorded live: the automation works through the driving test booking flow — security check, test centres and calendar — while every personal detail stays blurred and the code keeps running beside it.",
+      "chips": "Browser automation, Human-like cursor, Personal details blurred",
+      "video": "assets/driving-test-automation.mp4",
+      "video_link": "",
+      "poster": "assets/driving-test-poster.jpg",
+      "buttons": []
+    },
     {
       "title": "LeadPilot",
       "tag": "AI / ML · Explainable scoring",
@@ -241,7 +255,7 @@
         "ai",
         "automation"
       ],
-      "demo_label": "Project demo",
+      "demo_label": "Full working demo",
       "body": "A network operations platform for MSPs and ISPs. The AI investigates and proposes a fix — then a different, MFA-verified human must approve before anything is applied.",
       "chips": "AI proposes, MFA-verified approval, Network operations",
       "video": "assets/netsphere-demo.mp4",
@@ -300,7 +314,7 @@
         "websites",
         "analytics"
       ],
-      "demo_label": "Project demo",
+      "demo_label": "Real screen recording",
       "body": "A Django retail system shaped around real shop work — sales, stock and daily decisions in one clean place, so the business runs from facts, not guesswork.",
       "chips": "Django, Retail operations, Business dashboard",
       "video": "assets/rsa-demo.mp4",
@@ -334,7 +348,7 @@
       "category": [
         "analytics"
       ],
-      "demo_label": "Project demo",
+      "demo_label": "Real screen recording",
       "body": "Analytics that turns raw data into readable answers — SQL, Python and Power BI working together, with the reasoning shown alongside every result.",
       "chips": "SQL, Power BI, Python",
       "video": "assets/datalens-demo.mp4",
