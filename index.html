@@ -2588,7 +2588,18 @@
       <div class="sec-rule"></div>
     </div>
 
-    <div class="ld-shell" id="ld-shell">
+    <button type="button" class="ld-dropdown" id="ld-dropdown" aria-expanded="false" aria-controls="ld-shell">
+      <span class="ld-dropdown-moon" aria-hidden="true"></span>
+      <span class="ld-dropdown-text">
+        <b>Choose a system to try</b>
+        <small>LeadPilot &middot; NetSphere AI &middot; SlotFinder</small>
+      </span>
+      <span class="ld-dropdown-action" id="ld-dropdown-action">Open</span>
+      <span class="ld-dropdown-chev" aria-hidden="true">&#9662;</span>
+    </button>
+    <noscript><style>.ld-dropdown{display:none}.ld-shell{display:block !important}</style></noscript>
+
+    <div class="ld-shell" id="ld-shell" hidden>
       <p class="ld-step-head"><span class="ld-step-num">Step 1</span> Choose a system to try</p>
       <p class="ld-step-help">Pick one of my real systems below. You will see exactly how it reads a situation, scores it, and waits for a human before acting.</p>
       <div class="ld-tabs" role="tablist" aria-label="Choose a system to try">
@@ -5469,6 +5480,283 @@ nav a{min-height:44px}
       btn.setAttribute("aria-expanded", card.classList.contains("open") ? "true" : "false");
     });
   });
+})();
+</script>
+
+<style id="v55-appearance-dropdown">
+  /* ===== v52: appearance set. One finished look across the whole page,
+     keeping the night-and-moon identity, every section, every word and
+     every feature exactly as they were. What was unsettled: the header
+     floated bare over the sky and crowded on phones, the stars were
+     bright enough to fight the hero text, the hero buttons wrapped
+     unevenly on mobile with the social icons left orphaned, sections
+     blended into one another with no rhythm, cards differed slightly
+     from section to section, and scroll-reveal content sat invisible
+     until its animation fired, so the page could look blank in
+     patches. Now: a quiet glass header, calmer sky behind the text,
+     a balanced hero with a tidy button grid on phones, one section
+     rhythm and heading scale, one card surface everywhere, and
+     content that is always visible — the rise plays when a block
+     arrives, it never hides the block while waiting. ===== */
+
+  /* one page surface */
+  body{background:linear-gradient(180deg,#050c17 0%,#060d18 34%,#050b15 100%)}
+  main section{
+    max-width:1400px;
+    padding-top:clamp(72px,10vh,112px);padding-bottom:clamp(72px,10vh,112px);
+    background:radial-gradient(58% 34% at 50% 0%,rgba(90,140,230,.07),transparent 72%);
+  }
+  #live-demo{max-width:1240px;padding-top:clamp(52px,7vh,76px);padding-bottom:clamp(52px,7vh,76px)}
+  .sec-head{margin-bottom:clamp(34px,5vh,50px)}
+  h2{font-size:clamp(36px,4.2vw,54px);letter-spacing:-.012em}
+  .contact h2{font-size:clamp(38px,5vw,64px)}
+  .sec-sub{margin-top:14px}
+  .sec-rule{margin-top:22px}
+
+  /* header: quiet glass bar, same on every screen */
+  header{
+    padding-top:10px;padding-bottom:10px;
+    background:rgba(5,11,20,.62);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid rgba(170,200,238,.12);
+  }
+  header.scrolled{background:rgba(5,11,20,.9);border-bottom-color:rgba(170,200,238,.18);
+    padding-top:8px;padding-bottom:8px}
+  .brand-logo-img{width:52px;height:43px;border-radius:12px}
+  .brand{gap:12px;min-height:44px}
+  nav{gap:clamp(14px,2.4vw,30px)}
+  nav a{padding-top:8px;padding-bottom:8px}
+
+  /* hero: calmer sky, text clear of the stars, balanced spacing */
+  .stars,.stars-2{opacity:.5}
+  .star{box-shadow:0 0 5px 1px rgba(205,228,255,.55),0 0 11px 2px rgba(150,190,255,.22)}
+  .star.bright{box-shadow:0 0 7px 1.5px rgba(255,244,205,.7),0 0 16px 4px rgba(190,215,255,.3)}
+  .shooting-star{top:10%;left:84%}
+  .shooting-star.s2{top:6%;left:92%}
+  .shooting-star.s3{top:22%;left:94%}
+  .moon-wrap{top:88px;width:86px;height:86px}
+  .hero-main{padding-top:188px;padding-bottom:64px}
+  .hero-copy{max-width:920px}
+  h1{text-shadow:0 2px 34px rgba(3,8,16,.55)}
+  .role{margin-top:24px}
+  .hero-line{margin-top:20px;text-shadow:0 1px 18px rgba(3,8,16,.6)}
+  .hero-stack{margin-top:16px}
+  .hero-actions{margin-top:38px;gap:12px;align-items:center}
+  .hero-actions .btn{min-height:52px;padding:12px 28px;justify-content:center}
+  .hero-actions .socials{margin-left:2px;gap:10px}
+  .hero-actions .socials a{width:52px;height:52px;background:rgba(8,18,34,.5);backdrop-filter:blur(6px)}
+
+  /* one card surface in every section */
+  .card,.story,.exp,.project,.cert,.gap-box,.ld-shell{
+    border-color:rgba(150,190,255,.22);
+    box-shadow:inset 0 1px 0 rgba(220,238,255,.08),0 18px 42px rgba(0,0,0,.34);
+  }
+  .card,.story,.exp,.cert{border-radius:20px}
+  #methods .story,#skills .card{border-radius:21px}
+  .project{border-radius:20px}
+  .chips li{background:rgba(10,22,40,.42)}
+  .filters{gap:9px;margin-bottom:30px}
+  .filter-btn{min-height:44px;padding:9px 21px}
+  .journey-nodes{gap:18px}
+  .contact-stage{margin-top:46px}
+  footer{max-width:1400px;padding-top:26px;padding-bottom:34px}
+
+  /* content is always visible; the rise plays on arrival, never hides */
+  main .reveal,main .card.reveal,main .story.reveal,main .exp.reveal{
+    opacity:1;transform:none;transition:none}
+  main .reveal.in{animation:appearance-rise .7s var(--ease) both}
+  main .reveal.in.d1{animation-delay:.08s}
+  main .reveal.in.d2{animation-delay:.16s}
+  main .reveal.in.d3{animation-delay:.24s}
+  @keyframes appearance-rise{
+    from{opacity:.35;transform:translateY(16px)}
+    to{opacity:1;transform:none}
+  }
+  .story.reveal.in:hover,.story.reveal.in.open{animation:none;transform:translateY(-8px) scale(1.012)}
+  .card.reveal.in:hover{animation:none;transform:translateY(-7px)}
+  #skills .card.reveal.in:hover{animation:none;transform:translateY(-9px) scale(1.015)}
+  .exp.reveal.in:hover{animation:none;transform:translateY(-6px)}
+
+  @media (max-width:900px){
+    .moon-wrap{top:82px;width:70px;height:70px}
+    .hero-main{padding-top:172px;padding-bottom:56px}
+    main section{padding-top:clamp(60px,9vh,84px);padding-bottom:clamp(60px,9vh,84px)}
+  }
+  @media (max-width:640px){
+    header{padding:8px 14px;gap:8px}
+    .brand{gap:8px;padding:0}
+    .brand-logo-img{width:44px;height:36px;border-radius:10px}
+    .brand-name{font-size:10.5px;letter-spacing:.09em;white-space:nowrap;line-height:1.2}
+    .brand-name span{display:inline}
+    nav{gap:11px;margin-left:auto}
+    nav a{font-size:13px;padding:8px 1px;min-height:44px}
+    .dots-btn{width:42px;height:42px}
+    .moon-wrap{top:74px;width:62px;height:62px}
+    .hero-main{padding-top:156px;padding-bottom:52px}
+    h1{font-size:clamp(52px,13.6vw,64px)}
+    .role{font-size:13px;letter-spacing:.16em;line-height:1.85}
+    .hero-line{font-size:18px;line-height:1.62}
+    .hero-stack{font-size:13px;line-height:1.85}
+    /* buttons in one tidy two-by-two grid, socials centred under them */
+    .hero-actions{
+      display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+      width:min(430px,100%);margin-left:auto;margin-right:auto;gap:11px}
+    .hero-actions .btn{width:100%;min-height:52px;padding:11px 10px;font-size:13.5px;gap:7px;white-space:nowrap}
+    .hero-actions .socials{grid-column:1/-1;justify-content:center;margin:2px 0 0}
+    .hero-actions .socials a{width:50px;height:50px}
+    h2{font-size:clamp(32px,9vw,40px)}
+    .sec-head{margin-bottom:30px}
+    footer{flex-direction:column;align-items:flex-start;gap:12px}
+    footer .methods-line{width:auto;text-align:left}
+  }
+  @media (max-width:380px){
+    header{padding-left:10px;padding-right:10px}
+    .brand-logo-img{width:40px;height:33px}
+    .brand-name{font-size:9.5px;letter-spacing:.07em}
+    nav{gap:8px}
+    nav a{font-size:12px}
+    .dots-btn{width:40px;height:40px}
+    .hero-actions .btn{font-size:13.5px;padding-left:10px;padding-right:10px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    main .reveal.in{animation:none}
+    .story.reveal.in:hover,.story.reveal.in.open,.card.reveal.in:hover,
+    #skills .card.reveal.in:hover,.exp.reveal.in:hover{transform:none}
+  }
+
+  /* ===== v53: graphic / font / UI tester pass + compact dropdown.
+     Tested as a graphic designer (balance, alignment, colour, icon
+     consistency), a font designer (hierarchy, weight, size, spacing,
+     line length) and a UI designer (tap targets, states, feedback,
+     what appears first). Findings set here: the live demo sprawled
+     open at full height, so "Choose a system to try" is now one
+     compact dropdown bar and the whole demo opens only on click;
+     the Methods and Skills headings now align with their card grids
+     instead of floating wider than them; work, experience and
+     certificate cards share equal heights with their closing rows
+     on the bottom edge; card headings carry one weight; and every
+     tappable label meets a 40px target. ===== */
+
+  /* compact dropdown: one small bar, whole section opens on click */
+  #live-demo .sec-head{margin-bottom:22px}
+  .ld-dropdown{
+    display:flex;align-items:center;gap:14px;width:min(680px,100%);
+    min-height:64px;padding:11px 16px;border-radius:18px;cursor:pointer;
+    border:1px solid rgba(170,205,255,.36);text-align:left;font-family:inherit;
+    color:var(--ink);
+    background:linear-gradient(120deg,rgba(26,48,80,.72),rgba(8,18,34,.78));
+    box-shadow:inset 0 1px 0 rgba(220,238,255,.1),0 16px 38px rgba(0,0,0,.34);
+    transition:transform .45s var(--ease),border-color .45s ease,box-shadow .45s ease,background .45s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .ld-dropdown:hover,.ld-dropdown:focus-visible{
+    transform:translateY(-2px);border-color:rgba(205,228,255,.72);
+    box-shadow:inset 0 1px 0 rgba(220,238,255,.14),0 22px 46px rgba(0,0,0,.42),0 0 28px rgba(110,160,240,.16)}
+  .ld-dropdown:active{transform:translateY(0) scale(.995)}
+  .ld-dropdown[aria-expanded="true"]{border-color:rgba(240,145,127,.62)}
+  .ld-dropdown-moon{
+    flex:none;width:38px;height:38px;border-radius:50%;
+    background:
+      radial-gradient(circle at 62% 58%,rgba(192,198,206,.3) 0 11%,transparent 18%),
+      radial-gradient(circle at 42% 40%,#fdfbf2,#efe9d8 58%,#d9d2bd 100%);
+    box-shadow:0 0 18px 4px rgba(240,238,220,.34),0 0 42px 12px rgba(190,210,245,.16);
+  }
+  .ld-dropdown-text{flex:1;min-width:0;line-height:1.35}
+  .ld-dropdown-text b{display:block;font-size:16.5px;font-weight:650;letter-spacing:.01em;color:#f4f8fd}
+  .ld-dropdown-text small{display:block;margin-top:2px;font-size:13px;font-weight:500;color:var(--ink-soft)}
+  .ld-dropdown-action{
+    flex:none;padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:700;
+    letter-spacing:.1em;text-transform:uppercase;color:#0a1526;background:rgba(232,238,247,.96);
+  }
+  .ld-dropdown[aria-expanded="true"] .ld-dropdown-action{background:rgba(240,145,127,.92);color:#2a130e}
+  .ld-dropdown-chev{
+    flex:none;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    border:1px solid rgba(170,205,255,.4);color:var(--ink);font-size:16px;line-height:1;
+    transition:transform .5s var(--ease),border-color .4s ease,background .4s ease;
+  }
+  .ld-dropdown:hover .ld-dropdown-chev{border-color:rgba(205,228,255,.75);background:rgba(140,180,245,.14)}
+  .ld-dropdown[aria-expanded="true"] .ld-dropdown-chev{transform:rotate(180deg)}
+  .ld-shell{margin-top:18px}
+  .ld-shell[hidden]{display:none}
+  .ld-shell.ld-open{animation:ld-open .55s var(--ease) both}
+  @keyframes ld-open{
+    from{opacity:0;transform:translateY(16px) scale(.996)}
+    to{opacity:1;transform:none}
+  }
+
+  /* graphic alignment: headings sit on the same measure as their cards */
+  #methods .sec-head,#skills .sec-head{
+    width:clamp(784.3px,82.764%,1002.1px);max-width:100%;
+    margin-left:auto;margin-right:auto}
+  .cards,.exp-grid,.cert-grid,.work-grid{align-items:stretch}
+  .card,.exp,.cert{height:100%}
+  .project{display:flex;flex-direction:column;height:100%}
+  .project-body{display:flex;flex-direction:column;flex:1}
+  .project .card-btns{margin-top:auto;padding-top:14px}
+  .cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+  .cert{max-width:none}
+
+  /* font hierarchy: one heading weight, calm label spacing */
+  .card h3,.story h3,.exp h3,.cert h4{font-weight:650;letter-spacing:-.01em}
+  #work .project h3{font-weight:650}
+  .card p,.exp p,.cert p{max-width:62ch}
+  .q-list li{padding-top:16px;padding-bottom:16px}
+  .writing-grid h3{letter-spacing:-.01em}
+
+  /* UI targets and states */
+  .story .tap-hint{min-height:40px;align-items:center}
+  .mini-btn,.filter-btn,.ld-opt,.ld-tab{touch-action:manipulation}
+  .ld-dropdown:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+  .contact-btn:focus-visible{outline:2px solid var(--glow);outline-offset:4px;border-radius:18px}
+
+  @media (max-width:900px){
+    #methods .sec-head,#skills .sec-head{width:100%}
+  }
+  @media (max-width:640px){
+    .ld-dropdown{min-height:60px;padding:10px 13px;gap:11px;border-radius:16px}
+    .ld-dropdown-moon{width:34px;height:34px}
+    .ld-dropdown-text b{font-size:15.5px;white-space:nowrap}
+    .ld-dropdown-text small{font-size:12.5px;white-space:nowrap}
+    .ld-dropdown-action{display:none}
+    .ld-dropdown-chev{width:34px;height:34px}
+    .cert-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:380px){
+    .ld-dropdown-action{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .ld-shell.ld-open{animation:none}
+    .ld-dropdown,.ld-dropdown-chev{transition:none}
+    .ld-dropdown:hover,.ld-dropdown:focus-visible{transform:none}
+  }
+</style>
+<script>
+(function(){
+  "use strict";
+  /* Compact dropdown for "Choose a system to try": the whole live-demo
+     section stays closed in one small bar until it is clicked. The
+     hero and nav "live demo" links open it on the way in. */
+  var btn = document.getElementById("ld-dropdown");
+  var shell = document.getElementById("ld-shell");
+  var action = document.getElementById("ld-dropdown-action");
+  if (!btn || !shell) return;
+  function setOpen(open){
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    shell.hidden = !open;
+    shell.classList.toggle("ld-open", open);
+    if (action) action.textContent = open ? "Close" : "Open";
+  }
+  btn.addEventListener("click", function(){
+    setOpen(btn.getAttribute("aria-expanded") !== "true");
+  });
+  Array.prototype.forEach.call(
+    document.querySelectorAll('a[href="#live-demo"]'),
+    function(link){ link.addEventListener("click", function(){ setOpen(true); }); }
+  );
+  function openFromHash(){
+    if (window.location.hash === "#live-demo") setOpen(true);
+  }
+  window.addEventListener("hashchange", openFromHash);
+  openFromHash();
 })();
 </script>
 </body>
