@@ -6784,5 +6784,65 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{
   });
 })();
 </script>
+<style id="v71-expand-wide-popup-first-tap">
+/* v71 live port of preview v70: expand back to earlier wide extent, side gap gone, all sections same left/right line, no free space before Skills, How/Skills pop-up only from first tap. */
+  /* ===== v70: expand back to the earlier extent — every section,
+     not contract. The compact 1240px measure left a big empty
+     gap on both sides (headings started 184px in on a 1440px
+     screen). Now all sections — How working with me, Don't just
+     read my work, About me, Skills, Experience and education,
+     Real field work, Research & writing, Let's build — spread
+     to the earlier wide measure (1600px) with only a small side
+     padding, so every heading, sub-line, red rule and card row
+     starts on exactly the same left line, close to the screen
+     edge, and ends on the same right line. The big empty band
+     before Skills is gone: section top/bottom padding is cut
+     and the About-to-Skills join is tight. How/Skills detail
+     never opens inline: the hidden detail stays hidden in the
+     card itself, from the first tap the pop-up opens, the row
+     and the other cards keep their size, and opening the next
+     card replaces (closes) the previous one. ===== */
+  :root{--pad:clamp(20px,3.2vw,48px)}
+  main section,#methods,#live-demo,#about,#skills,#achievements,
+  #work,#writing,#contact{
+    width:100%;max-width:1600px;margin-left:auto;margin-right:auto;
+    padding-left:var(--pad);padding-right:var(--pad);
+    padding-top:clamp(34px,4.5vh,48px);padding-bottom:clamp(34px,4.5vh,48px)}
+  main section .sec-head,
+  #methods .sec-head,#live-demo .sec-head,#about .sec-head,
+  #skills .sec-head,#achievements .sec-head,#work .sec-head,
+  #writing .sec-head,#contact .sec-head{
+    width:100%;max-width:100%;margin-left:0;margin-right:0;text-align:left}
+  #methods .stories,
+  #live-demo .ld-dropdown,#live-demo .ld-shell,
+  #about .about-lead,#about .about-cols,#about .cards,#about .journey,
+  #skills .cards.two,
+  #achievements .exp-grid,#achievements .certs,
+  #achievements .cert-grid,#achievements .field-row,
+  #work .filters,#work .work-grid,#work .work-note,
+  #writing .writing-grid,#writing .blog-info,
+  #contact .contact-stage,#contact .play-stage{
+    width:100%;max-width:100%;margin-left:0;margin-right:0}
+  footer{max-width:1600px;padding-left:var(--pad);padding-right:var(--pad)}
+
+  /* no big free space before Skills */
+  #about{padding-bottom:24px}
+  #about .journey{margin-top:clamp(30px,4vh,44px);padding-bottom:0}
+  #skills{padding-top:24px}
+
+  /* pop-up only, from the first tap — never inline, row never grows */
+  #methods .stories{grid-auto-rows:1fr;align-items:stretch}
+  #methods .story{height:100%;align-self:stretch}
+  #methods .story .more{display:none !important}
+  #skills .cards.two{grid-auto-rows:1fr;align-items:stretch}
+  #skills .card{height:100%;align-self:stretch}
+  #skills .skill-more{display:none !important}
+
+  @media (max-width:640px){
+    #methods .stories,#skills .cards.two{width:100%;max-width:100%;margin:0}
+    #about{padding-bottom:20px}
+    #skills{padding-top:20px}
+  }
+</style>
 </body>
 </html>
