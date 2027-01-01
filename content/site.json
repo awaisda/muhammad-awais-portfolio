@@ -41,29 +41,29 @@
   "about_heading": "About me",
   "about_sub": "A developer who builds AI systems, automation systems and websites — for businesses that want work done properly, not just quickly.",
   "about_lead": "I am Awais Niaz , an AI/ML Engineer and AI Automation Engineer. I help businesses turn slow, manual work into systems that run on their own — and I make sure those systems stay clear, checked and under human control.",
-  "about_body": "Whether it is a model that scores your leads, automation that watches and books for you, or a website your customers actually enjoy using, my way of working stays the same: understand the real problem first, build it cleanly, verify it before it acts, and show you the reasoning behind every result. That is how trust is built — and why clients come back.",
+  "about_body": "That can mean a model that scores your leads, so your team knows who to call first. It can mean automation that watches for open slots and prepares the booking for you. Or it can mean a website your customers actually enjoy using.",
   "about_cards": [
     {
       "title": "AI Systems & Machine Learning",
-      "body": "Models that score, predict and decide — with the reasoning shown, so your team can trust the answer and act on it with confidence.",
+      "body": "Models that score, predict and decide — and show the reasoning behind every answer, so your team can check it, trust it, and act on it with confidence.",
       "chips": "Python, Machine Learning, Explainable AI",
       "used": "Proven in LeadPilot and NetSphere AI"
     },
     {
       "title": "AI Automation & Scraping",
-      "body": "Browser automation that watches, collects and prepares work for you — and always stops for your approval before the final step.",
+      "body": "Browser automation that watches pages, collects information and prepares the work for you — then stops and waits for your approval before the final step, every time.",
       "chips": "Selenium, Playwright, DrissionPage",
       "used": "Proven in SlotFinder and e-commerce automation"
     },
     {
       "title": "Websites & Web Apps",
-      "body": "Fast, clean business websites and Django web applications — dashboards, retail systems and tools your team will actually use.",
+      "body": "Fast, clean business websites and Django web applications — dashboards, retail systems and everyday tools that are easy for your team to learn and use.",
       "chips": "Django, Python, SQL",
       "used": "Proven in RSA — Retail Sales App"
     },
     {
       "title": "Data Analytics",
-      "body": "Raw data turned into clear answers — reports and dashboards that show not just the number, but what it means for your business.",
+      "body": "Raw data turned into clear answers — reports and dashboards that show the number, what changed, and what it means for your business.",
       "chips": "SQL, Power BI, Python",
       "used": "Proven in DataLens"
     }
@@ -75,7 +75,7 @@
     },
     {
       "label": "Study",
-      "value": "Software Engineering, 7th semester The Islamia University of Bahawalpur"
+      "value": "BS Software Engineering, 7th semester The Islamia University of Bahawalpur"
     },
     {
       "label": "Based",
@@ -223,7 +223,7 @@
   "certificates": [
     {
       "issuer": "DigiSkills.pk, an online educational institute",
-      "title": "UI/UX &WEBFLOW",
+      "title": "UI/UX & Webflow",
       "detail": "Issued Jul 2026"
     },
     {
@@ -247,7 +247,7 @@
       "detail": "Issued Jul 2025"
     }
   ],
-  "field_chips": "LeadPilot, RSA — Retail Sales App, E-commerce automation, Shopping automation, Client automation projects, NetSphere AI, SlotFinder",
+  "field_chips": "Driving Test Booking Automation, LeadPilot, RSA — Retail Sales App, E-commerce automation, Shopping automation, Client automation projects, NetSphere AI, SlotFinder",
   "work_heading": "Real field work",
   "work_sub": "Projects from real field experience — real systems, each built around one promise: the work gets done, and you can see how. Filter by the kind of system you need.",
   "work_cards": [
@@ -429,9 +429,9 @@
   "research_papers": [],
   "blog_posts": [
     {
-      "title": "Vision-Language Agent Memory: I Built One and Simple History Beat It",
-      "date": "30 Dec 2026",
-      "body": "I tested a small, checkable memory for vision-language agents on 40 clips and 360 questions. It scored 75.6%. Plain observation history scored 76.4%. Here is what that taught me.",
+      "title": "Vision-Language Agent Memory, I Built One and Simple History Beat It",
+      "date": "30 December 2026",
+      "body": "A simple blog post about my LockOn Memory work: I built a memory system for a vision-language agent and tested it honestly — 40 clips, 360 questions. The result surprised me: plain, simple history scored slightly better than the full memory system. The post explains what I built, how I tested it, and what the numbers actually showed.",
       "link": "blog/vision-language-agent-memory-simple-history-beat-it/"
     }
   ]
