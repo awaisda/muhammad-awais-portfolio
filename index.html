@@ -2916,6 +2916,7 @@
           <h3>NetSphere AI</h3>
           <p>A network operations platform for MSPs and ISPs. The AI investigates and proposes a fix — then a different, MFA-verified human must approve before anything is applied.</p>
           <ul class="chips"><li>AI proposes</li><li>MFA-verified approval</li><li>Network operations</li></ul>
+          <div class="card-btns"><a class="mini-btn" href="https://github.com/awaisda/netsphere-ai" target="_blank" rel="noopener">NetSphere AI on GitHub <span class="arr">→</span></a></div>
         </div>
       </article>
 
@@ -2930,7 +2931,7 @@
           <h3>LockOn Memory</h3>
           <p>Memory tests for vision-language agents — the working companion to my research paper on how agents remember, and how that memory holds up when tested honestly.</p>
           <ul class="chips"><li>Memory testing</li><li>Research companion</li><li>VLA agents</li></ul>
-          <div class="card-btns"><a class="mini-btn" href="https://github.com/awaisda/lockon-memory" target="_blank" rel="noopener">LockOn on GitHub <span class="arr">→</span></a></div>
+          <div class="card-btns"><a class="mini-btn" href="#" data-asset-href="assets/lockon-memory.pdf" target="_blank" rel="noopener">LockOn Memory PDF <span class="arr">→</span></a></div>
         </div>
       </article>
 
@@ -2945,6 +2946,7 @@
           <h3>SlotFinder</h3>
           <p>Browser automation that watches for open slots and prepares the booking for you — with a human approval gate before the final step is ever taken.</p>
           <ul class="chips"><li>Browser automation</li><li>Human approval gate</li><li>Verify before acting</li></ul>
+          <div class="card-btns"><a class="mini-btn" href="https://github.com/awaisda/slotfinder" target="_blank" rel="noopener">SlotFinder on GitHub <span class="arr">→</span></a></div>
         </div>
       </article>
 
@@ -2991,7 +2993,7 @@
         </div>
       </article>
 
-      <article class="project tilt spot reveal d1" data-cat="ai automation websites research analytics">
+      <article class="project tilt spot reveal d1" data-cat="">
         <div class="project-visual has-video">
           <span class="demo-tag"><span class="live-dot"></span>Project demo</span>
           <video data-asset-src="assets/github-demo.mp4" data-asset-poster="assets/github-poster.jpg" autoplay muted loop playsinline preload="none" aria-label="GitHub demo walkthrough: public repositories including LeadPilot, LockOn Memory, DataLens and RSA"></video>
@@ -3001,7 +3003,7 @@
         <span class="tag">More on GitHub</span>
           <h3>github.com/awaisda</h3>
           <p>Code, experiments and project repositories live on GitHub — the public work, shown as it is built, for anyone who wants to look closer.</p>
-          <ul class="chips"><li><a href="https://github.com/awaisda" target="_blank" rel="noopener" style="padding:4px 0;display:inline-block">Visit GitHub →</a></li></ul>
+          <ul class="chips"><li><a href="https://github.com/awaisda" target="_blank" rel="noopener" style="padding:10px 4px;display:inline-flex;align-items:center;min-height:40px">Visit GitHub →</a></li></ul>
         </div>
       </article>
     </div>
@@ -5759,5 +5761,45 @@ nav a{min-height:44px}
   openFromHash();
 })();
 </script>
+
+<style id="v56-each-thing-tested">
+/* v56: har cheez alag testing — mobile header saaf aur bara,
+   certificate spacing/alignment, contrast, tap targets, keyboard focus.
+   Content, Hero, characters, cards ka content, CMS/admin/SEO/Writing
+   bilkul waisay hi hain. */
+:root{--ink-dim:#c3d3e9}
+.cert{display:flex;flex-direction:column}
+.cert-issuer{align-self:flex-start}
+.cert-grid{gap:14px}
+.cert h4{margin-top:10px}
+.cert p{margin-top:auto;padding-top:8px;color:var(--ink-soft);font-size:13.5px}
+.chips li{font-size:12.5px;padding:5px 12px;color:var(--ink-soft)}
+.tag{color:var(--ink-soft)}
+.mini-btn{min-height:44px}
+#work .project .mini-btn{min-height:44px}
+#skills .mini-btn{min-height:40px}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{
+  outline:2px solid var(--glow);outline-offset:3px;border-radius:8px}
+.filter-btn:focus-visible,.mini-btn:focus-visible,.btn:focus-visible{border-radius:999px}
+@media (max-width:640px){
+  header{padding:9px 14px;gap:8px}
+  .brand{gap:9px;min-height:46px}
+  .brand-logo-img{width:46px;height:38px}
+  .brand-name{font-size:12px;letter-spacing:.06em;color:#fff}
+  nav{gap:10px}
+  nav a{font-size:13.5px;padding:8px 2px;min-height:44px}
+  .dots-btn{width:44px;height:44px;flex:none}
+  .cert-grid{gap:12px}
+}
+@media (max-width:380px){
+  header{padding-left:10px;padding-right:10px;gap:6px}
+  .brand{gap:7px}
+  .brand-logo-img{width:42px;height:35px}
+  .brand-name{font-size:11px;letter-spacing:.04em}
+  nav{gap:7px}
+  nav a{font-size:12.5px;padding-left:1px;padding-right:1px}
+  .dots-btn{width:42px;height:42px}
+}
+</style>
 </body>
 </html>

@@ -247,7 +247,12 @@
       "video": "assets/netsphere-demo.mp4",
       "video_link": "",
       "poster": "assets/netsphere-poster.jpg",
-      "buttons": []
+      "buttons": [
+        {
+          "label": "NetSphere AI on GitHub",
+          "link": "https://github.com/awaisda/netsphere-ai"
+        }
+      ]
     },
     {
       "title": "LockOn Memory",
@@ -264,8 +269,8 @@
       "poster": "assets/lockon-poster.jpg",
       "buttons": [
         {
-          "label": "LockOn on GitHub",
-          "link": "https://github.com/awaisda/lockon-memory"
+          "label": "LockOn Memory PDF",
+          "link": "assets/lockon-memory.pdf"
         }
       ]
     },
@@ -281,7 +286,12 @@
       "video": "assets/slotfinder-demo.mp4",
       "video_link": "",
       "poster": "assets/slotfinder-poster.jpg",
-      "buttons": []
+      "buttons": [
+        {
+          "label": "SlotFinder on GitHub",
+          "link": "https://github.com/awaisda/slotfinder"
+        }
+      ]
     },
     {
       "title": "RSA — Retail Sales App",
@@ -335,13 +345,7 @@
     {
       "title": "github.com/awaisda",
       "tag": "More on GitHub",
-      "category": [
-        "ai",
-        "automation",
-        "websites",
-        "research",
-        "analytics"
-      ],
+      "category": [],
       "demo_label": "Project demo",
       "body": "Code, experiments and project repositories live on GitHub — the public work, shown as it is built, for anyone who wants to look closer.",
       "chips": "",
