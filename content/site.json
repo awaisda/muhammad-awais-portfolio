@@ -16,25 +16,25 @@
     {
       "label": "Example · LeadPilot",
       "title": "You see exactly why — before you decide",
-      "body": "When LeadPilot scores a lead, it does not hide behind a number. Intent, urgency, budget signal and property type are shown openly, so your team knows who to call first and why. That is how every system I build for you will behave: clear enough for a newcomer, honest enough for an expert.",
+      "body": "LeadPilot shows intent, urgency, budget signal and property type beside every score, so your team knows who to call first — and why. Every system I build works the same way: clear, honest, and easy to check.",
       "more": "LeadPilot in practice: A property team receiving hundreds of messages a day cannot read them all. LeadPilot reads intent, urgency, budget signal and property type first, ranks the list 0–100, and shows the reason beside every score — so the first call of the morning goes to the lead most likely to buy, not the one who messaged last."
     },
     {
       "label": "Example · SlotFinder & NetSphere AI",
       "title": "Automation does the waiting, you keep the control",
-      "body": "SlotFinder watches for open slots so you do not have to. NetSphere AI investigates a network problem and proposes the fix. In both, the final step waits for a verified human to approve. You save the hours; you never lose the control.",
+      "body": "SlotFinder watches for open slots so you do not have to. NetSphere AI investigates a network problem and proposes the fix. The final step always waits for your approval — hours saved, control kept.",
       "more": "SlotFinder & NetSphere in practice: SlotFinder keeps checking booking centres and prepares everything up to the final click, then waits for your approval. NetSphere AI reads the network, finds the fault and proposes the fix — a different, MFA-verified human approves before it is applied. Hours saved, control kept."
     },
     {
       "label": "Example · Client automation",
       "title": "Checked before it acts, checked after",
-      "body": "In client automation work, a silent failure is the most expensive kind. My systems verify the state of the page before touching anything and confirm the result afterwards — so a booking, an order or a data run never quietly goes wrong on your business.",
+      "body": "My systems verify the page before touching anything and confirm the result afterwards. A booking, order or data run never quietly goes wrong — if something looks off, it stops and tells you.",
       "more": "Client automation in practice: Before touching a page, the system checks it is on the right screen, in the right state, with the right data. After acting, it confirms the result and reports it. If anything looks wrong, it stops and tells you instead of pushing through."
     },
     {
       "label": "Example · RSA & e-commerce",
       "title": "Built around how your business really runs",
-      "body": "RSA was shaped around real retail work — sales, stock and daily decisions in one place. E-commerce automation was shaped around real shopping flows. I start from your day-to-day, not from a template, so the result fits your business instead of forcing your business to fit it.",
+      "body": "RSA was shaped around real retail work; e-commerce automation around real shopping flows. I start from your day-to-day, not a template, so the system fits your business — not the other way round.",
       "more": "RSA & e-commerce in practice: RSA follows a real shop day: sales, stock and decisions in one dashboard. E-commerce automation follows real shopping flows step by step, with careful human-like cursor movement. The system is shaped around your work, not the other way round."
     }
   ],
@@ -91,7 +91,7 @@
   "skills_cards": [
     {
       "title": "Python & Django",
-      "body": "The backbone of everything I ship — AI services, automation engines and complete business web applications, built clean and ready to grow.",
+      "body": "The backbone of everything I ship: AI services, automation engines and complete business web applications — built clean, checked properly, and ready to grow.",
       "chips": "Python, Django, SQL",
       "used": "Field: AI products & web apps · Used in LeadPilot, RSA, SlotFinder",
       "buttons": [
@@ -102,12 +102,24 @@
         {
           "label": "SlotFinder PDF",
           "link": "assets/slotfinder.pdf"
+        },
+        {
+          "label": "▶ LeadPilot video",
+          "link": "assets/leadpilot-demo.mp4"
+        },
+        {
+          "label": "▶ RSA video",
+          "link": "assets/rsa-demo.mp4"
+        },
+        {
+          "label": "▶ SlotFinder video",
+          "link": "assets/slotfinder-demo.mp4"
         }
       ]
     },
     {
       "title": "Machine Learning & Explainable AI",
-      "body": "Models that do not just give an answer — they show their reasoning, so your team can check it, trust it and defend the decision.",
+      "body": "Models that do not just give an answer — they show the reasoning behind it, so your team can check the result, trust it, and defend the decision.",
       "chips": "Machine Learning, Explainable AI, Vision-language agents",
       "used": "Field: scoring, decisions & research · Used in LeadPilot, NetSphere AI, LockOn Memory",
       "buttons": [
@@ -118,40 +130,64 @@
         {
           "label": "LockOn Memory PDF",
           "link": "assets/lockon-memory.pdf"
+        },
+        {
+          "label": "▶ LeadPilot video",
+          "link": "assets/leadpilot-demo.mp4"
+        },
+        {
+          "label": "▶ NetSphere AI video",
+          "link": "assets/netsphere-demo.mp4"
+        },
+        {
+          "label": "▶ LockOn Memory video",
+          "link": "assets/lockon-demo.mp4"
         }
       ]
     },
     {
       "title": "Browser Automation & Scraping",
-      "body": "Automation that moves like a careful human — watching pages, collecting data and preparing bookings, with a human approval gate before anything final.",
+      "body": "Driving test booking automation leads this work: automation that moves like a careful human — watching pages, collecting data and preparing bookings, with a human approval gate before anything final.",
       "chips": "Selenium, Playwright, DrissionPage, Web scraping",
-      "used": "Field: automation & data collection · Used in SlotFinder, e-commerce & client automation",
+      "used": "Field: automation & data collection · Used in Driving Test Booking Automation, SlotFinder, e-commerce & client automation",
       "buttons": [
         {
-          "label": "SlotFinder PDF",
-          "link": "assets/slotfinder.pdf"
+          "label": "▶ Driving test booking video",
+          "link": "assets/driving-test-automation.mp4"
+        },
+        {
+          "label": "▶ SlotFinder video",
+          "link": "assets/slotfinder-demo.mp4"
+        },
+        {
+          "label": "▶ E-commerce video",
+          "link": "assets/ecommerce-demo.mp4"
         },
         {
           "label": "Watch the demo video",
-          "link": "#work"
+          "link": "assets/driving-test-automation.mp4"
         }
       ]
     },
     {
       "title": "Data Analytics",
-      "body": "Messy data cleaned, questioned and presented as dashboards and reports a manager can read in one sitting — and act on the same day.",
+      "body": "Messy data cleaned, questioned and presented as clear dashboards and reports — the kind a manager can read in one sitting and act on the same day.",
       "chips": "SQL, Power BI, Python",
       "used": "Field: reporting & business insight · Used in DataLens and data analyst work",
       "buttons": [
         {
-          "label": "DataLens on GitHub",
+          "label": "▶ DataLens video",
+          "link": "assets/datalens-demo.mp4"
+        },
+        {
+          "label": "GitHub profile",
           "link": "https://github.com/awaisda"
         }
       ]
     }
   ],
   "experience_heading": "Experience and education",
-  "experience_sub": "Training, employment, research and real client work — the path behind the systems above, in plain words.",
+  "experience_sub": "Training, employment, study, research and certificates — the path behind the systems above, in plain words.",
   "experience_cards": [
     {
       "when": "Aug – Nov 2026 · Completed",
@@ -169,9 +205,9 @@
       "body": "Real automation for real clients: e-commerce and shopping flows, booking automation and data collection — delivered with approval gates and verification, not shortcuts."
     },
     {
-      "when": "Now · 7th semester",
-      "title": "Software Engineering",
-      "body": "The Islamia University of Bahawalpur. Strong foundations in how software is designed, built and maintained — applied daily in client and product work."
+      "when": "Education · Now · 7th semester",
+      "title": "BS Software Engineering",
+      "body": "BS Software Engineering at The Islamia University of Bahawalpur, currently in the 7th semester. Strong foundations in how software is designed, built and maintained — applied daily in client and product work."
     },
     {
       "when": "Research · In preparation",
@@ -372,7 +408,7 @@
   "research_heading": "Research & writing",
   "research_title": "Memory for vision-language agents",
   "research_status": "Version 24",
-  "research_body": "Vision-language agents can see a screen and act on it — but what they remember from one moment to the next is rarely tested honestly. An agent can look capable in a short demo and still forget what matters over a longer task. This paper studies that gap: what agent memory really is, where it breaks, and how to test it without fooling yourself.\n\nThe paper is complete at version 24 and is being prepared for publication. It has not been submitted yet — that status is stated plainly here, the same way the paper itself states its limits.\n\nLockOn Memory is its companion project, where the memory tests are built and run, so the claims in the paper can be checked against a working system rather than taken on trust.",
+  "research_body": "Vision-language agents can see a screen and act on it — but what they remember from one moment to the next is rarely tested honestly. This paper studies that gap: what agent memory really is, and how to test it without fooling yourself.\n\nComplete at version 24 and being prepared for publication — not submitted yet, stated plainly. LockOn Memory is its companion project, where the memory tests run against a working system.",
   "research_pdf": "assets/research-paper-v24.pdf",
   "research_questions": [
     {
