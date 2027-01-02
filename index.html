@@ -7036,5 +7036,43 @@ if (buddy){ buddy.innerHTML = "<svg class=\"contact-phase-moon\" id=\"contact-ph
     padding-left:5%;padding-right:5%}
   .contact-moon{right:5%}
 </style>
+<style id="v75-systematic-card-sizes-research-parent-fix">
+/* v75: systematic card sizes, width of every card stays as it
+   was (the zoom that grows the inside text and logos is offset
+   by the card width), only height grows by the named percent:
+   How working with me and About me height +5, inside text and
+   logos +2; Skills height +7, inside +4; Experience height +5,
+   inside +3; Education height +5, inside +4; certificates
+   height +7, inside +4. The rest of the height beyond the
+   inside growth is added as top and bottom card padding.
+   Research & writing parent fix: the paper and blog cards no
+   longer use the zoom with 111 percent width that pushed their
+   words past the right edge of the screen; both cards now sit
+   at exactly 100 percent of their parent inside the section's
+   5 percent side space, every inner column can shrink, and no
+   word goes outside the screen. */
+  #methods .story{zoom:.918;width:98.04%;padding-top:26.3px;padding-bottom:23.3px}
+  #about .card{zoom:.918;width:98.04%;padding-top:23.5px;padding-bottom:21.5px}
+  #skills .card{zoom:.936;width:96.15%;padding-top:20.2px;padding-bottom:18.2px}
+  #achievements .exp{zoom:.927;width:97.09%;padding-top:20px;padding-bottom:18px}
+  #achievements .exp-grid .exp:nth-child(4){zoom:.936;width:96.15%;padding-top:19px;padding-bottom:17px}
+  #achievements .cert{zoom:.936;width:96.15%;padding-top:18.5px;padding-bottom:16.5px}
+  @media (max-width:640px){
+    #methods .story{padding-top:24px;padding-bottom:21px}
+    #about .card{padding-top:21px;padding-bottom:19px}
+    #skills .card{padding-top:18px;padding-bottom:16px}
+    #achievements .exp{padding-top:18px;padding-bottom:16px}
+    #achievements .exp-grid .exp:nth-child(4){padding-top:17px;padding-bottom:15px}
+    #achievements .cert{padding-top:18px;padding-bottom:16px}
+  }
+  #writing .writing-grid,#writing .blog-info{
+    width:100%;max-width:100%;min-width:0;margin-left:0;margin-right:0}
+  #writing .writing-left,#writing .blog-info{
+    zoom:1;width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+  #writing .writing-left>*,#writing .blog-info>*,
+  #writing .gap-box,#writing .gap-box p,#writing .paper-note,
+  #writing .blog-info .blog-about{min-width:0;max-width:100%;overflow-wrap:break-word}
+  #writing .paper-actions,#writing .paper-meta{display:flex;flex-wrap:wrap;min-width:0}
+</style>
 </body>
 </html>
