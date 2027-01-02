@@ -6844,5 +6844,182 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{
     #skills{padding-top:20px}
   }
 </style>
+<style id="v72-research-short-moon-month">
+/* v72 live port of preview v71+v72: Research & writing paper and blog cards much shorter, same content and buttons; Let's build moon lives through a real lunar month, day 1 thin crescent to day 15 full moon to day 30 crescent, 30 seconds, a second a day. */
+  /* ===== v71: Research & writing cards much shorter.
+     Same two complete cards, same words and buttons — only the
+     height comes down. Inside each full-width card the content
+     now sits in two columns instead of one tall stack: paper
+     title, meta pills and both buttons on the left, the gap box
+     and note on the right; blog title, date and read button on
+     the left, the about text on the right. Tighter padding and
+     gaps, text using the full column width. On narrow screens
+     each card stacks again, still compact. ===== */
+  #writing .writing-left{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
+    grid-template-areas:"kicker gap" "title gap" "meta note" "actions note";
+    column-gap:clamp(24px,3vw,44px);row-gap:10px;align-items:start;
+    padding:20px 24px;border-radius:18px}
+  #writing .writing-left .writing-kicker{grid-area:kicker;margin:0}
+  #writing .writing-left>h3{grid-area:title}
+  #writing .writing-left .paper-meta{grid-area:meta;margin-top:2px}
+  #writing .writing-left .gap-box{
+    grid-area:gap;margin:0;padding:15px 18px;border-radius:14px;
+    display:grid;grid-template-columns:auto minmax(0,1fr);
+    column-gap:12px;align-items:center}
+  #writing .gap-box .card-icon{width:36px;height:36px;margin:0}
+  #writing .gap-box .card-icon svg{width:18px;height:18px}
+  #writing .gap-box p{grid-column:1/-1;margin-top:9px;max-width:none}
+  #writing .writing-left .paper-note{
+    grid-area:note;margin:0;max-width:none;align-self:start}
+  #writing .writing-left .paper-actions{
+    grid-area:actions;margin-top:4px;align-self:end}
+
+  #writing .blog-info{
+    display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);
+    grid-template-areas:"kicker about" "title about" "meta about" "read about";
+    column-gap:clamp(24px,3vw,44px);row-gap:8px;align-items:start;
+    margin-top:12px;padding:18px 24px;border-radius:18px}
+  #writing .blog-info .blog-kicker{grid-area:kicker}
+  #writing .blog-info h3{grid-area:title;margin:0}
+  #writing .blog-info .blog-meta-line{grid-area:meta;margin:0}
+  #writing .blog-info .blog-about{
+    grid-area:about;margin:0;max-width:none;align-self:center}
+  #writing .blog-info .blog-read{
+    grid-area:read;margin-top:4px;justify-self:start;align-self:end}
+
+  @media (max-width:900px){
+    #writing .writing-left{
+      grid-template-columns:minmax(0,1fr);
+      grid-template-areas:"kicker" "title" "meta" "gap" "note" "actions";
+      row-gap:10px;padding:18px 20px}
+    #writing .blog-info{
+      grid-template-columns:minmax(0,1fr);
+      grid-template-areas:"kicker" "title" "meta" "about" "read";
+      row-gap:8px;padding:16px 20px}
+    #writing .blog-info .blog-about{align-self:start}
+  }
+  @media (max-width:640px){
+    #writing .writing-left{padding:16px 18px}
+    #writing .writing-left .gap-box{padding:13px 15px}
+    #writing .blog-info{padding:15px 18px}
+  }
+
+  /* ===== v72: the Let's build moon lives through a real lunar
+     month — first-day thin crescent, growing night by night to
+     the full moon, then waning back to the thirtieth-day
+     crescent, on a slow arc across its spot with the glow
+     following how much of it is lit. Same place, same size,
+     same tap-for-a-message behaviour as before. ===== */
+  .moon-buddy .contact-phase-moon{
+    display:block;width:100%;height:auto;pointer-events:none;overflow:visible;
+    will-change:transform;
+    filter:drop-shadow(0 0 var(--moon-glow-size,14px) rgba(244,241,230,var(--moon-glow-alpha,.35)))
+           drop-shadow(0 14px 22px rgba(0,0,0,.45))}
+  .moon-buddy:focus-visible .contact-phase-moon{
+    filter:drop-shadow(0 0 28px rgba(244,241,230,.8))
+           drop-shadow(0 16px 26px rgba(0,0,0,.45))}
+</style>
+<script>
+(function(){
+"use strict";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var buddy = document.getElementById("moon-buddy");
+if (buddy){ buddy.innerHTML = "<svg class=\"contact-phase-moon\" id=\"contact-phase-moon\" viewBox=\"0 0 100 100\" aria-hidden=\"true\" focusable=\"false\"><defs><radialGradient id=\"contact-moon-grad\" cx=\".38\" cy=\".34\" r=\".9\"><stop offset=\"0\" stop-color=\"#fffef7\" /><stop offset=\".55\" stop-color=\"#f6f0dc\" /><stop offset=\"1\" stop-color=\"#ddd2b4\" /></radialGradient><clipPath id=\"contact-moon-clip\"><path id=\"contact-moon-clip-path\" d=\"\" /></clipPath></defs><circle cx=\"50\" cy=\"50\" r=\"46\" fill=\"rgba(190,210,245,.045)\" stroke=\"rgba(205,228,255,.18)\" stroke-width=\".8\" /><path id=\"contact-moon-lit\" fill=\"url(#contact-moon-grad)\" d=\"M50.00 4.00 L53.61 4.14 L57.20 4.57 L60.74 5.27 L64.21 6.25 L67.60 7.50 L70.88 9.01 L74.03 10.78 L77.04 12.79 L79.87 15.02 L82.53 17.47 L84.98 20.13 L87.21 22.96 L89.22 25.97 L90.99 29.12 L92.50 32.40 L93.75 35.79 L94.73 39.26 L95.43 42.80 L95.86 46.39 L96.00 50.00 L95.86 53.61 L95.43 57.20 L94.73 60.74 L93.75 64.21 L92.50 67.60 L90.99 70.88 L89.22 74.03 L87.21 77.04 L84.98 79.87 L82.53 82.53 L79.87 84.98 L77.04 87.21 L74.03 89.22 L70.88 90.99 L67.60 92.50 L64.21 93.75 L60.74 94.73 L57.20 95.43 L53.61 95.86 L50.00 96.00 L53.50 95.86 L56.97 95.43 L60.40 94.73 L63.77 93.75 L67.05 92.50 L70.23 90.99 L73.28 89.22 L76.19 87.21 L78.94 84.98 L81.51 82.53 L83.88 79.87 L86.05 77.04 L87.99 74.03 L89.70 70.88 L91.16 67.60 L92.37 64.21 L93.32 60.74 L94.01 57.20 L94.42 53.61 L94.55 50.00 L94.42 46.39 L94.01 42.80 L93.32 39.26 L92.37 35.79 L91.16 32.40 L89.70 29.12 L87.99 25.97 L86.05 22.96 L83.88 20.13 L81.51 17.47 L78.94 15.02 L76.19 12.79 L73.28 10.78 L70.23 9.01 L67.05 7.50 L63.77 6.25 L60.40 5.27 L56.97 4.57 L53.50 4.14 L50.00 4.00 Z\" /><g clip-path=\"url(#contact-moon-clip)\" fill=\"rgba(171,158,124,.20)\"><circle cx=\"38\" cy=\"36\" r=\"7\" /><circle cx=\"62\" cy=\"30\" r=\"5\" /><circle cx=\"58\" cy=\"58\" r=\"9\" /><circle cx=\"36\" cy=\"64\" r=\"5.5\" /><circle cx=\"70\" cy=\"70\" r=\"4\" /><circle cx=\"48\" cy=\"48\" r=\"3.5\" /></g></svg>";
+  buddy.setAttribute("aria-label", "Moon emblem \u2014 tap for a message");
+  buddy.setAttribute("title", "Tap for a message"); }
+  /* ---------- Let's build moon: one real lunar month, day 1 to
+     day 30, in thirty seconds — a second a day. It starts as the
+     first-day thin crescent lit on the right, grows through the
+     quarter to the full moon around day 15, then wanes lit on
+     the left back to the thirtieth-day crescent and begins
+     again, drifting slowly along a shallow arc (rising as it
+     waxes, sinking as it wanes) with its glow following how
+     much of it is lit. It only runs while the section is on
+     screen, so the month is seen from the first day. ---------- */
+  var contactMoon = document.getElementById("contact-phase-moon");
+  var contactMoonLit = document.getElementById("contact-moon-lit");
+  var contactMoonClip = document.getElementById("contact-moon-clip-path");
+  if (contactMoon && contactMoonLit && contactMoonClip){
+    var MOON_CYCLE = 30000; /* thirty days, a second a day */
+    function drawContactMoon(t){
+      /* t: 0..1 across the month; p: phase, 0 new, .5 full, 1 new */
+      var p = 0.05 + 0.90 * t;
+      var k = 0.5 - 0.5 * Math.cos(2 * Math.PI * p); /* lit fraction */
+      var waxing = p < 0.5;
+      var pts = [], i, a;
+      for (i = 0; i <= 40; i++){ /* outer lit limb */
+        a = -Math.PI / 2 + (i / 40) * Math.PI;
+        pts.push((50 + (waxing ? 1 : -1) * 46 * Math.cos(a)).toFixed(2) + " " +
+                 (50 + 46 * Math.sin(a)).toFixed(2));
+      }
+      for (i = 0; i <= 40; i++){ /* terminator curve back up */
+        a = Math.PI / 2 - (i / 40) * Math.PI;
+        pts.push((50 + (waxing ? 1 : -1) * (1 - 2 * k) * 46 * Math.cos(a)).toFixed(2) + " " +
+                 (50 + 46 * Math.sin(a)).toFixed(2));
+      }
+      var d = "M" + pts.join(" L") + " Z";
+      contactMoonLit.setAttribute("d", d);
+      contactMoonClip.setAttribute("d", d);
+      /* slow arc across its spot, a gentle tilt, full moon a
+         touch larger, glow following the lit fraction */
+      var x = -8 + 16 * t;
+      var y = -10 * Math.sin(Math.PI * t);
+      var tilt = -9 + 18 * t;
+      var scale = 0.97 + 0.07 * k;
+      contactMoon.style.transform =
+        "translate(" + x.toFixed(2) + "px," + y.toFixed(2) + "px) " +
+        "rotate(" + tilt.toFixed(2) + "deg) scale(" + scale.toFixed(3) + ")";
+      contactMoon.style.setProperty("--moon-glow-size", (12 + 18 * k).toFixed(1) + "px");
+      contactMoon.style.setProperty("--moon-glow-alpha", (0.30 + 0.36 * k).toFixed(3));
+    }
+    if (reduced){
+      drawContactMoon(0.1); /* a quiet waxing crescent, held still */
+    } else {
+      drawContactMoon(0);
+      var moonElapsed = 0, moonLast = null, moonOnScreen = false, moonDrawn = 0;
+      if ("IntersectionObserver" in window){
+        new IntersectionObserver(function(en){
+          moonOnScreen = en[0].isIntersecting;
+        }, {threshold: 0.2}).observe(contactMoon);
+      } else {
+        moonOnScreen = true;
+      }
+      (function contactMoonLoop(ts){
+        if (moonLast === null) moonLast = ts;
+        if (moonOnScreen && !document.hidden){
+          moonElapsed += ts - moonLast;
+          if (ts - moonDrawn > 33){
+            moonDrawn = ts;
+            drawContactMoon((moonElapsed % MOON_CYCLE) / MOON_CYCLE);
+          }
+        }
+        moonLast = ts;
+        requestAnimationFrame(contactMoonLoop);
+      })(performance.now());
+    }
+  }
+})();
+</script>
+<style id="v73-cards-ten-percent-smaller">
+/* v73 live port of preview: space and section width stay as they
+   are, every section's cards are an even 10 percent smaller in
+   height and width with the text inside them, the leftover room
+   in multi-card rows becomes gap, and text outside the cards is
+   not changed. The full-width Research & writing cards keep the
+   section's left and right line: their inner layout is widened
+   by the inverse of the scale so only height and inside text
+   come down, not the section measure. */
+  #methods .story,
+  #about .card,
+  #skills .card,
+  #achievements .exp,
+  #achievements .cert,
+  #work .project{
+    zoom:.9;justify-self:center;width:100%}
+  #writing .writing-left,
+  #writing .blog-info{
+    zoom:.9;width:111.112%;max-width:none}
+</style>
 </body>
 </html>
