@@ -7021,5 +7021,20 @@ if (buddy){ buddy.innerHTML = "<svg class=\"contact-phase-moon\" id=\"contact-ph
   #writing .blog-info{
     zoom:.9;width:111.112%;max-width:none}
 </style>
+<style id="v74-five-percent-side-space">
+/* v74 live port of preview: from below the hero to the very end,
+   everything leaves exactly 5 percent space on the left and
+   5 percent on the right. The hero (and the header over it) is
+   untouched. Every section under the hero and the footer now run
+   the full width with 5 percent side padding and no width cap,
+   so headings, card rows and footer content all start on the
+   same 5 percent left line and end on the same 5 percent right
+   line, at every screen width. */
+  main section,#methods,#live-demo,#about,#skills,#achievements,
+  #work,#writing,#contact,footer{
+    width:100%;max-width:none;margin-left:0;margin-right:0;
+    padding-left:5%;padding-right:5%}
+  .contact-moon{right:5%}
+</style>
 </body>
 </html>
