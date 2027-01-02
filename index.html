@@ -2862,8 +2862,15 @@
                 <stop offset=".6" stop-color="#f4f1e6" />
                 <stop offset="1" stop-color="#d9d2bd" />
               </radialGradient>
+              <clipPath id="phase-clip"><path id="phase-clip-path" d="" /></clipPath>
             </defs>
+            <circle cx="50" cy="50" r="48" fill="rgba(190,210,245,.05)" stroke="rgba(205,228,255,.16)" stroke-width=".8" />
             <path id="phase-path" fill="url(#phase-moon-grad)" d="" />
+            <g clip-path="url(#phase-clip)" fill="rgba(171,158,124,.20)">
+              <circle cx="38" cy="36" r="7" /><circle cx="62" cy="30" r="5" />
+              <circle cx="58" cy="58" r="9" /><circle cx="36" cy="64" r="5.5" />
+              <circle cx="70" cy="70" r="4" /><circle cx="48" cy="48" r="3.5" />
+            </g>
           </svg>
         </div>
       </div>
@@ -3029,7 +3036,11 @@
       <button type="button" class="filter-btn" data-filter="analytics" aria-pressed="false">Analytics</button>
     </div>
 
-    <div class="work-grid" id="work-grid">
+    <div class="work-nav">
+      <button type="button" class="work-scroll-btn" id="work-prev" aria-label="Scroll projects left">&#8249;</button>
+      <button type="button" class="work-scroll-btn" id="work-next" aria-label="Scroll projects right">&#8250;</button>
+    </div>
+    <div class="work-grid" id="work-grid" tabindex="0" role="region" aria-label="Projects — scroll sideways to see more">
       <article class="project tilt spot reveal" data-cat="automation">
         <div class="project-visual has-video">
           <span class="demo-tag"><span class="live-dot"></span>Live field demo</span>
@@ -3694,15 +3705,26 @@
     card.addEventListener("click", function(){ card.classList.toggle("open"); });
   });
 
-  /* ---------- moon journey: a real moon shape travelling over the
-     Role / Study / Based / Open line, first-day crescent to last-day crescent.
-     Only the lit portion is drawn — no black disc, no eclipse, no dates. ---------- */
+  /* ---------- About moon: it moves the way the real moon does.
+     It rises low on the left, climbs in one smooth arc to its
+     highest point over the middle of the Role / Study / Based /
+     Open line, then sinks low on the right and sets — steady
+     speed the whole way, no wobble, no bobbing over each stop.
+     As it crosses, the crescent slowly turns the way the real
+     moon's horns turn across the sky, and it fades in as it
+     rises and out as it sets, so it never jumps back. The lit
+     shape still runs first-day crescent to full to last-day
+     crescent, with craters on the lit part and the faint
+     earthshine disc behind it, and the glow follows how much
+     of it is lit. It only moves while About is on screen, and
+     picks up exactly where it left off. ---------- */
   var stage = document.getElementById("moon-stage");
   var phaseMoon = document.getElementById("phase-moon");
   var phasePath = document.getElementById("phase-path");
+  var phaseClipPath = document.getElementById("phase-clip-path");
   var journeyNodes = document.querySelectorAll(".jnode");
   if (stage && phaseMoon && phasePath){
-    var CYCLE = 18000;
+    var CYCLE = 30000; /* one slow crossing, half a minute */
     function moonShape(t){
       /* t: 0..1 across the cycle; k: illuminated fraction */
       var k = 0.5 - 0.5 * Math.cos(2 * Math.PI * t);
@@ -3720,33 +3742,61 @@
         y = 50 + 48 * Math.sin(a);
         pts.push(x.toFixed(2) + " " + y.toFixed(2));
       }
-      phasePath.setAttribute("d", "M" + pts.join(" L") + " Z");
+      var d = "M" + pts.join(" L") + " Z";
+      phasePath.setAttribute("d", d);
+      if (phaseClipPath) phaseClipPath.setAttribute("d", d);
+      return k;
     }
     function placeMoon(t){
       var w = stage.clientWidth;
       var size = phaseMoon.offsetWidth;
-      var x = w * (0.035 + 0.93 * t); /* Role -> Study -> Based -> Open */
-      var y = 36 - 10 * Math.sin(Math.PI * t) - 4 * Math.sin(4 * Math.PI * t); /* rises over each stop */
-      phaseMoon.style.transform = "translate(" + (x - size / 2) + "px," + (y - size / 2) + "px)";
-      moonShape(0.035 + 0.93 * t); /* first-day crescent -> full -> last-day crescent */
+      /* steady crossing, Role -> Study -> Based -> Open */
+      var x = w * (0.035 + 0.93 * t);
+      /* one smooth arc: low at rising, highest in the middle,
+         low again at setting — the real moon's path */
+      var y = 45 - 19 * Math.sin(Math.PI * t);
+      /* the crescent turns slowly as it crosses the sky */
+      var tilt = -16 + 32 * t;
+      /* fade in while rising, fade out while setting */
+      var fade = Math.min(1, Math.min(t, 1 - t) / 0.06);
+      phaseMoon.style.transform =
+        "translate(" + (x - size / 2).toFixed(2) + "px," +
+        (y - size / 2).toFixed(2) + "px) rotate(" + tilt.toFixed(2) + "deg)";
+      phaseMoon.style.opacity = fade.toFixed(3);
+      var k = moonShape(0.035 + 0.93 * t);
+      phaseMoon.style.setProperty("--about-moon-glow", (7 + 13 * k).toFixed(1) + "px");
+      phaseMoon.style.setProperty("--about-moon-alpha", (0.26 + 0.34 * k).toFixed(3));
       var idx = Math.min(3, Math.floor(t * 4));
       journeyNodes.forEach(function(n, i){ n.classList.toggle("moon-near", i === idx); });
     }
     if (reduced){
-      placeMoon(0.5);
+      placeMoon(0.5); /* held still at its highest, full */
+      phaseMoon.style.opacity = "1";
     } else {
-      var start = null, moonVisible = true;
+      var moonElapsed = 0, moonLast = null, moonVisible = false, moonDrawn = 0;
       if ("IntersectionObserver" in window){
-        new IntersectionObserver(function(en){ moonVisible = en[0].isIntersecting; }, {threshold: 0.05}).observe(stage);
+        new IntersectionObserver(function(en){
+          moonVisible = en[0].isIntersecting;
+        }, {threshold: 0.05}).observe(stage);
+      } else {
+        moonVisible = true;
       }
+      placeMoon(0);
       (function moonLoop(ts){
-        if (start === null) start = ts;
-        if (moonVisible) placeMoon(((ts - start) % CYCLE) / CYCLE);
+        if (moonLast === null) moonLast = ts;
+        if (moonVisible && !document.hidden){
+          moonElapsed += ts - moonLast;
+          if (ts - moonDrawn > 33){
+            moonDrawn = ts;
+            placeMoon((moonElapsed % CYCLE) / CYCLE);
+          }
+        }
+        moonLast = ts;
         requestAnimationFrame(moonLoop);
       })(performance.now());
-      window.addEventListener("resize", function(){ placeMoon(0.5); });
     }
   }
+
 
   /* ---------- Let's build trio: press reaction ----------
      Press a contact character: it lifts gently (the link still opens
@@ -7074,5 +7124,184 @@ if (buddy){ buddy.innerHTML = "<svg class=\"contact-phase-moon\" id=\"contact-ph
   #writing .blog-info .blog-about{min-width:0;max-width:100%;overflow-wrap:break-word}
   #writing .paper-actions,#writing .paper-meta{display:flex;flex-wrap:wrap;min-width:0}
 </style>
+<style id="v76-v77-research-parent-work-row-paper-short-about-moon">
+/* v76+v77 live port of preview: Research & writing paper and blog
+   boxes parent-checked inside the left/right 5 percent lines, no
+   word cut; Real field work all cards in one line, four in view,
+   rest by left/right scroll, swipe or arrow buttons; research
+   paper card height set down; About moon moves like the real
+   moon in one smooth arc, no wobble, no jump. */
+  /* ===== v76: Research & writing parent-proof set.
+     Parent chain checked end to end: html > body > main >
+     section#writing (5% padding each side) > .writing-grid >
+     .writing-left (paper card) and section > .blog-info
+     (blog card). The cards were sized only against their
+     parent, so whenever the parent ran wider than the screen
+     the right-hand text ran off the right edge and words were
+     cut. Now both cards are also capped against the screen
+     itself: never wider than the space between the section's
+     5% left and 5% right lines (90vw), whatever the parent
+     does. Every column and child can shrink (min-width:0),
+     every line of text wraps inside its box, and the section
+     itself can never exceed the screen width. ===== */
+  html,body{overflow-x:clip}
+  #writing{
+    width:100%;max-width:min(100%,100vw);min-width:0;
+    box-sizing:border-box;overflow-x:clip}
+  #writing .sec-head{width:100%;max-width:min(100%,90vw);min-width:0}
+  #writing .writing-grid,#writing .blog-info{
+    width:min(100%,90vw);max-width:min(100%,90vw);min-width:0;
+    box-sizing:border-box;margin-left:0;margin-right:0}
+  #writing .writing-left{
+    width:100%;max-width:100%;min-width:0;box-sizing:border-box;
+    margin-left:0;margin-right:0;overflow:hidden;
+    grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+  #writing .blog-info{
+    overflow:hidden;
+    grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr)}
+  #writing .writing-left > *,#writing .blog-info > *,
+  #writing .gap-box,#writing .gap-box > *,
+  #writing .paper-meta,#writing .paper-actions{
+    min-width:0;max-width:100%;box-sizing:border-box}
+  #writing .writing-kicker,#writing .blog-kicker,
+  #writing .writing-left h3,#writing .blog-info h3,
+  #writing .gap-box h4,#writing .gap-box p,
+  #writing .paper-note,#writing .blog-meta-line,
+  #writing .blog-about{
+    max-width:100%;overflow-wrap:break-word;word-break:normal}
+  #writing .paper-meta,#writing .paper-actions{flex-wrap:wrap}
+  #writing .paper-meta span,#writing .paper-actions .btn,
+  #writing .blog-info .blog-read{
+    max-width:100%;white-space:normal;overflow-wrap:break-word}
+  #writing img,#writing svg{max-width:100%}
+  @media (max-width:900px){
+    #writing .writing-left,#writing .blog-info{
+      grid-template-columns:minmax(0,1fr)}
+  }
+
+  /* ===== v77: Real field work in one line, paper card shorter,
+     About moon moves like the real moon.
+     Real field work: all nine cards sit in a single row —
+     exactly four in view, the rest reached by scrolling the
+     row left/right (swipe, trackpad, or the arrow buttons).
+     One line instead of three stacked rows, so the section
+     takes a third of the space. Filters still work: hidden
+     cards leave the row and the rest slide together.
+     Research paper card: tighter padding, gaps and text so
+     its height comes down while every word stays.
+     About moon: glow follows the lit fraction (set from JS). */
+  #work .work-nav{
+    display:flex;justify-content:flex-end;gap:8px;
+    margin:-22px 0 14px}
+  #work .work-scroll-btn{
+    width:42px;height:42px;border-radius:50%;cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;
+    border:1px solid rgba(170,205,255,.4);
+    background:rgba(10,22,40,.55);color:var(--ink);
+    font-family:inherit;font-size:19px;line-height:1;
+    transition:border-color .35s ease,background .35s ease,
+      opacity .35s ease,transform .35s ease}
+  #work .work-scroll-btn:hover:not(:disabled),
+  #work .work-scroll-btn:focus-visible{
+    border-color:rgba(205,228,255,.85);
+    background:rgba(140,180,245,.16);transform:translateY(-1px)}
+  #work .work-scroll-btn:disabled{opacity:.32;cursor:default}
+  #work .work-grid{
+    display:grid;grid-auto-flow:column;grid-template-columns:none;
+    grid-auto-columns:calc((100% - 42px)/4);
+    column-gap:14px;row-gap:0;align-items:stretch;
+    overflow-x:auto;overflow-y:hidden;
+    scroll-snap-type:x proximity;scroll-behavior:smooth;
+    scroll-padding-inline:2px;
+    padding:8px 2px 16px;
+    scrollbar-width:thin;
+    scrollbar-color:rgba(140,180,245,.45) rgba(140,180,245,.08)}
+  #work .work-grid::-webkit-scrollbar{height:6px}
+  #work .work-grid::-webkit-scrollbar-track{
+    background:rgba(140,180,245,.08);border-radius:999px}
+  #work .work-grid::-webkit-scrollbar-thumb{
+    background:rgba(140,180,245,.45);border-radius:999px}
+  #work .project{scroll-snap-align:start;min-width:0;height:100%}
+  #work .work-note{margin-top:14px}
+  @media (max-width:900px){
+    #work .work-grid{grid-auto-columns:calc((100% - 14px)/2)}
+  }
+  @media (max-width:640px){
+    #work .work-grid{grid-auto-columns:86%;column-gap:12px;
+      justify-content:start}
+    #work .work-nav{margin-top:-14px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    #work .work-grid{scroll-behavior:auto}
+    #work .work-scroll-btn{transition:none}
+  }
+
+  /* Research paper card: height set down, words all kept.
+     The gap box now spans the kicker/title/meta rows and the
+     note sits beside the buttons, so neither column leaves
+     empty space under the other. */
+  #writing .writing-left{
+    padding:14px 20px;row-gap:6px;
+    column-gap:clamp(20px,2.4vw,36px);
+    grid-template-areas:"kicker gap" "title gap" "meta gap" "actions note";
+    align-content:start}
+  #writing .writing-left .paper-note{align-self:center}
+  #writing .writing-left .paper-actions{align-self:center}
+  @media (max-width:900px){
+    #writing .writing-left{
+      grid-template-columns:minmax(0,1fr);
+      grid-template-areas:"kicker" "title" "meta" "gap" "note" "actions"}
+  }
+  #writing .writing-kicker{font-size:10px}
+  #writing .writing-grid h3{font-size:clamp(19px,1.9vw,22.5px);line-height:1.25}
+  #writing .paper-meta{margin-top:0;gap:6px}
+  #writing .paper-meta span{font-size:10.5px;padding:4px 10px}
+  #writing .writing-left .gap-box{padding:10px 14px;column-gap:10px}
+  #writing .gap-box .card-icon{width:28px;height:28px}
+  #writing .gap-box .card-icon svg{width:14px !important;height:14px !important}
+  #writing .gap-box h4{font-size:10.5px}
+  #writing .gap-box p{margin-top:6px;font-size:12.5px;line-height:1.55}
+  #writing .writing-left .paper-note{font-size:12.5px;line-height:1.55}
+  #writing .paper-actions{margin-top:2px;gap:8px}
+  #writing .paper-actions .btn{min-height:36px;padding:7px 16px;font-size:12.5px}
+  @media (max-width:640px){
+    #writing .writing-left{padding:14px 16px;row-gap:8px}
+  }
+
+  /* About moon: soft glow that follows how much is lit */
+  #about .phase-moon svg{
+    filter:drop-shadow(0 0 var(--about-moon-glow,10px)
+      rgba(244,241,230,var(--about-moon-alpha,.35)))}
+</style>
+<script>
+(function(){
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* ---------- Real field work row: left / right buttons ---------- */
+  var workGrid = document.getElementById("work-grid");
+  var workPrev = document.getElementById("work-prev");
+  var workNext = document.getElementById("work-next");
+  if (workGrid && workPrev && workNext){
+    function workStep(){
+      var card = workGrid.querySelector(".project:not(.hidden)");
+      return card ? card.offsetWidth + 14 : workGrid.clientWidth;
+    }
+    function workNavState(){
+      var max = workGrid.scrollWidth - workGrid.clientWidth;
+      workPrev.disabled = workGrid.scrollLeft <= 2;
+      workNext.disabled = workGrid.scrollLeft >= max - 2;
+    }
+    workPrev.addEventListener("click", function(){
+      workGrid.scrollBy({left: -workStep(), behavior: reduced ? "auto" : "smooth"});
+    });
+    workNext.addEventListener("click", function(){
+      workGrid.scrollBy({left: workStep(), behavior: reduced ? "auto" : "smooth"});
+    });
+    workGrid.addEventListener("scroll", workNavState, {passive: true});
+    window.addEventListener("resize", workNavState);
+    workNavState();
+  }
+
+})();
+</script>
 </body>
 </html>
